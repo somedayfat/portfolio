@@ -8,6 +8,7 @@ import { PROJECTS } from "@/data/projects";
 import { useApp } from "./AppProvider";
 import { SystemDiagram } from "./SystemDiagram";
 import { ExternalLink } from "./ExternalLink";
+import { ScreenshotGallery } from "./ScreenshotGallery";
 
 interface CaseStudyViewProps {
   project: CaseStudy;
@@ -92,6 +93,20 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
           </div>
         </div>
       </header>
+
+      {/* Visual Screenshot Preview Gallery */}
+      {project.screenshots.length > 0 && (
+        <section className="py-8 border-b border-[var(--border)] animate-rise-delay-2">
+          <div className="mb-3 font-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+            {locale === "id" ? "PRATINJAU ANTARMUKA & TANGKAPAN LAYAR" : "VISUAL PREVIEW & SCREENSHOTS"}
+          </div>
+          <ScreenshotGallery
+            screenshots={project.screenshots}
+            projectTitle={t(project.title)}
+            liveUrl={project.liveUrl}
+          />
+        </section>
+      )}
 
       {/* Impact Metrics Strip */}
       <section className="py-8 border-b border-[var(--border)] animate-rise-delay-2">

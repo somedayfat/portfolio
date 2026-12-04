@@ -579,6 +579,75 @@ function KalzStudioBlueprint() {
   );
 }
 
+function ClientWebBlueprint() {
+  const { locale } = useApp();
+  const checks = [
+    {
+      code: "01",
+      title: { id: "Arsitektur Edge & Speed", en: "Edge Speed & Core Web Vitals" },
+      detail: {
+        id: "Static/SSR Next.js di Edge CDN sehingga halaman katalog terbuka cepat di jaringan seluler lapangan.",
+        en: "Edge-cached Next.js rendering keeping product catalogs fast on mobile field connections.",
+      },
+    },
+    {
+      code: "02",
+      title: { id: "Pencarian Katalog & SEO Lokal", en: "Catalog Discovery & Local SEO" },
+      detail: {
+        id: "Struktur kategori B2B, metadata geografis Cikarang–Bekasi, dan pencarian SKU langsung di header.",
+        en: "B2B product taxonomy, Cikarang–Bekasi geographic metadata, and prominent SKU search.",
+      },
+    },
+    {
+      code: "03",
+      title: { id: "Konversi RFQ / WhatsApp", en: "Direct RFQ / WhatsApp Funnel" },
+      detail: {
+        id: "Jalur permintaan penawaran 1-klik yang cocok dengan alur belanja divisi GA & Purchasing.",
+        en: "One-click quotation and WhatsApp flows tailored for GA & Purchasing teams.",
+      },
+    },
+    {
+      code: "04",
+      title: { id: "Kepemilikan Penuh & Maintainable", en: "Full Ownership & Maintainability" },
+      detail: {
+        id: "Kode bersih TypeScript tanpa plugin berat, mudah diperluas seiring bertambahnya lini produk klien.",
+        en: "Clean TypeScript architecture free of plugin bloat, ready to scale with client inventory.",
+      },
+    },
+  ];
+
+  return (
+    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-4 sm:p-5">
+      <div className="flex items-center justify-between pb-3 mb-4 border-b border-[var(--border)]">
+        <span className="font-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+          B2B WEB DELIVERY BLUEPRINT · KALZ STUDIO
+        </span>
+        <span className="font-tech text-[11px] text-[var(--status-live)]">
+          PRODUCTION LIVE
+        </span>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {checks.map((c) => (
+          <div
+            key={c.code}
+            className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3"
+          >
+            <div className="font-tech text-[10px] text-[var(--accent)]">
+              {c.code}
+            </div>
+            <div className="mt-0.5 text-[13.5px] font-semibold">
+              {locale === "id" ? c.title.id : c.title.en}
+            </div>
+            <p className="mt-1 text-[12px] leading-relaxed text-[var(--ink-secondary)]">
+              {locale === "id" ? c.detail.id : c.detail.en}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function SystemDiagram({ type }: SystemDiagramProps) {
   switch (type) {
     case "network":
@@ -593,5 +662,7 @@ export function SystemDiagram({ type }: SystemDiagramProps) {
       return <InventoryBlueprint />;
     case "kalz":
       return <KalzStudioBlueprint />;
+    case "clientWeb":
+      return <ClientWebBlueprint />;
   }
 }

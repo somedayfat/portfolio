@@ -7,7 +7,16 @@ export type DiagramType =
   | "dashboard"
   | "inventory"
   | "network"
-  | "kalz";
+  | "kalz"
+  | "clientWeb";
+
+export interface ProjectScreenshot {
+  src: string;
+  label: LocalizedText;
+  caption: LocalizedText;
+  urlBar: string;
+  kind: "live" | "interface";
+}
 
 export interface ImpactMetric {
   value: string;
@@ -35,6 +44,7 @@ export interface CaseStudy {
   role: LocalizedText;
   scope: LocalizedText;
   liveUrl?: string;
+  screenshots: ProjectScreenshot[];
   stack: string[];
   problem: {
     headline: LocalizedText;
@@ -90,6 +100,28 @@ export const PROJECTS: CaseStudy[] = [
       id: "Workflow Engine, RBAC, Audit Trail, PDF Generator",
       en: "Workflow Engine, RBAC, Audit Trail, PDF Generator",
     },
+    screenshots: [
+      {
+        src: "/screenshots/eform-main.png",
+        label: { id: "Portal Pengajuan", en: "Requests Portal" },
+        caption: {
+          id: "Antrean pengajuan lintas divisi lengkap dengan indikator progres approval berjenjang dan SLA real-time.",
+          en: "Cross-department submission queue with live multi-tier approval progress and SLA visibility.",
+        },
+        urlBar: "intranet.internal/eform",
+        kind: "interface",
+      },
+      {
+        src: "/screenshots/eform-detail.png",
+        label: { id: "Detail & Audit Trail", en: "Detail & Audit Trail" },
+        caption: {
+          id: "Detail dokumen bernomor otomatis beserta riwayat persetujuan permanen (timestamp & aktor) dan ekspor PDF terverifikasi.",
+          en: "Auto-numbered request detail with immutable actor/timestamp approval history and verified PDF export.",
+        },
+        urlBar: "intranet.internal/eform/EF-2025-0412",
+        kind: "interface",
+      },
+    ],
     stack: [
       "Next.js",
       "TypeScript",
@@ -142,7 +174,7 @@ export const PROJECTS: CaseStudy[] = [
         },
         {
           id: "Timeline status transparan (Draft → Submitted → Reviewed → Approved → Completed) disertai cap waktu dan identitas approver.",
-          en: "Transparent status timeline (Draft → Submitted → Reviewed → Approved → Completed) with cryptographic-style timestamps and actor logs.",
+          en: "Transparent status timeline (Draft → Submitted → Reviewed → Approved → Completed) with timestamps and actor logs.",
         },
         {
           id: "Penomoran dokumen otomatis (auto-numbering) dan cetak PDF terstandar untuk kebutuhan arsip atau lampiran eksternal.",
@@ -265,6 +297,28 @@ export const PROJECTS: CaseStudy[] = [
       id: "Token Issuance, QR Scanner Redemption, Quota Rules, Finance Report",
       en: "Token Issuance, QR Scanner Redemption, Quota Rules, Finance Report",
     },
+    screenshots: [
+      {
+        src: "/screenshots/coupon-main.png",
+        label: { id: "Konsol Distribusi & Shift", en: "Issuance & Shift Control" },
+        caption: {
+          id: "Pemantauan kuota kupon per shift, feed penukaran langsung, dan ringkasan settlement vendor tanpa selisih.",
+          en: "Live shift quota monitoring, real-time redemption ledger, and zero-variance vendor settlement.",
+        },
+        urlBar: "intranet.internal/coupon/console",
+        kind: "interface",
+      },
+      {
+        src: "/screenshots/coupon-scanner.png",
+        label: { id: "QR Pass & Atomic Lock", en: "QR Pass & Atomic Lock" },
+        caption: {
+          id: "Tampilan kartu kupon QR digital dan terminal operator yang memblokir scan ulang secara atomik (< 2 detik).",
+          en: "Digital QR voucher pass paired with operator scanner terminal rejecting duplicate redemptions atomically.",
+        },
+        urlBar: "intranet.internal/coupon/verify",
+        kind: "interface",
+      },
+    ],
     stack: [
       "Next.js",
       "TypeScript",
@@ -432,6 +486,28 @@ export const PROJECTS: CaseStudy[] = [
       id: "Data Aggregation, Interactive Charts, Drill-Down Filters, Alerting",
       en: "Data Aggregation, Interactive Charts, Drill-Down Filters, Alerting",
     },
+    screenshots: [
+      {
+        src: "/screenshots/dashboard-main.png",
+        label: { id: "Ringkasan Eksekutif", en: "Executive Overview" },
+        caption: {
+          id: "Layar komando KPI live yang menggabungkan E-Form SLA, akurasi stok, rekonsiliasi kupon, dan uptime jaringan.",
+          en: "Unified KPI command screen consolidating E-Form SLA, stock accuracy, coupon settlement, and network uptime.",
+        },
+        urlBar: "intranet.internal/ops-dashboard",
+        kind: "interface",
+      },
+      {
+        src: "/screenshots/dashboard-dept.png",
+        label: { id: "Drill-Down Divisi", en: "Department SLA Drill-Down" },
+        caption: {
+          id: "Perbandingan SLA antar divisi dengan ekspor PDF rapat otomatis dan penghematan waktu rekap mingguan.",
+          en: "Cross-department SLA breakdown with automated management PDF export and saved weekly reporting hours.",
+        },
+        urlBar: "intranet.internal/ops-dashboard/departments",
+        kind: "interface",
+      },
+    ],
     stack: [
       "Next.js",
       "React",
@@ -599,6 +675,28 @@ export const PROJECTS: CaseStudy[] = [
       id: "Stock Ledger, Asset Custody, Minimum Threshold Alerts, Opname Mode",
       en: "Stock Ledger, Asset Custody, Minimum Threshold Alerts, Opname Mode",
     },
+    screenshots: [
+      {
+        src: "/screenshots/inventory-main.png",
+        label: { id: "Buku Besar Stok", en: "Stock Ledger" },
+        caption: {
+          id: "Saldo SKU yang diturunkan otomatis dari mutasi masuk/keluar, lengkap dengan peringatan safety stock.",
+          en: "SKU balances derived automatically from append-only inbound/outbound movements with safety-stock alerts.",
+        },
+        urlBar: "intranet.internal/inventory/ledger",
+        kind: "interface",
+      },
+      {
+        src: "/screenshots/inventory-custody.png",
+        label: { id: "QR Asset & Opname", en: "QR Asset & Opname" },
+        caption: {
+          id: "Identitas label QR untuk perangkat jaringan/IT, chain-of-custody pemegang aset, dan hasil verifikasi opname.",
+          en: "QR hardware label tagging, digital chain-of-custody records, and zero-variance physical stock-take verification.",
+        },
+        urlBar: "intranet.internal/inventory/opname-qr",
+        kind: "interface",
+      },
+    ],
     stack: [
       "Next.js",
       "TypeScript",
@@ -766,6 +864,28 @@ export const PROJECTS: CaseStudy[] = [
       id: "Firewall Architecture, VLAN Design, Switching Backbone, Wireless Mesh & Cutover",
       en: "Firewall Architecture, VLAN Design, Switching Backbone, Wireless Mesh & Cutover",
     },
+    screenshots: [
+      {
+        src: "/screenshots/network-topology.png",
+        label: { id: "Topologi FortiGate & VLAN", en: "FortiGate & VLAN Fabric" },
+        caption: {
+          id: "Blueprint produksi: Dual-WAN SD-WAN FortiGate NGFW, L3 Core Switch, L2 Access PoE+, dan isolasi 6 zona 802.1Q VLAN.",
+          en: "Production topology: Dual-WAN SD-WAN FortiGate NGFW, L3 Core Switch, L2 PoE+ Access Switches, and 6 isolated VLAN zones.",
+        },
+        urlBar: "noc.internal/topology/production-fabric",
+        kind: "interface",
+      },
+      {
+        src: "/screenshots/network-wireless.png",
+        label: { id: "RF Survey Huawei Mesh AP", en: "Huawei Mesh RF Survey" },
+        caption: {
+          id: "Pemetaan sinyal floorplan 5 titik Huawei Enterprise AP (Mesh) dengan seamless roaming dan binding Multi-SSID ke VLAN.",
+          en: "Floorplan RF coverage across 5 Huawei Enterprise Mesh APs with seamless roaming and Multi-SSID to VLAN mapping.",
+        },
+        urlBar: "noc.internal/wireless/huawei-mesh-survey",
+        kind: "interface",
+      },
+    ],
     stack: [
       "FortiGate NGFW",
       "802.1Q VLAN",
@@ -931,8 +1051,8 @@ export const PROJECTS: CaseStudy[] = [
       en: "An engineer-led studio I operate to build fast web platforms, bespoke internal factory apps, and white-label Next.js systems for APAC clients.",
     },
     highlightTag: {
-      id: "kalzstudio.com · Cikarang & APAC",
-      en: "kalzstudio.com · Cikarang & APAC",
+      id: "kalzstudio.com · Live",
+      en: "kalzstudio.com · Live",
     },
     role: {
       id: "Founder, Principal Engineer & Delivery Lead",
@@ -943,6 +1063,28 @@ export const PROJECTS: CaseStudy[] = [
       en: "Corporate Web, Custom Internal Apps, White-Label Next.js, Industrial IT",
     },
     liveUrl: "https://kalzstudio.com",
+    screenshots: [
+      {
+        src: "/screenshots/kalz-live.png",
+        label: { id: "Beranda Live", en: "Live Homepage" },
+        caption: {
+          id: "Tangkapan layar langsung kalzstudio.com — positioning studio engineer-led di Cikarang–Bekasi untuk website, ERP kustom, & SEO.",
+          en: "Live screenshot of kalzstudio.com — engineer-led Cikarang studio positioning across web, custom ERP, and SEO.",
+        },
+        urlBar: "kalzstudio.com",
+        kind: "live",
+      },
+      {
+        src: "/screenshots/kalz-portofolio.png",
+        label: { id: "Halaman Showcase", en: "Interactive Showcase" },
+        caption: {
+          id: "Halaman /portofolio Kalz Studio menampilkan 12 simulasi antarmuka produk interaktif (Dashboard KPI, Approval PO, Mobile Sales, Stok Gudang).",
+          en: "Kalz Studio /portofolio showcasing 12 interactive product UI simulations (KPI Dashboards, PO Approval, Mobile Sales, Warehouse Stock).",
+        },
+        urlBar: "kalzstudio.com/portofolio",
+        kind: "live",
+      },
+    ],
     stack: [
       "Next.js App Router",
       "React & TypeScript",
@@ -1072,6 +1214,326 @@ export const PROJECTS: CaseStudy[] = [
         detail: {
           id: "Alur pengiriman transparan, code review bersih, hingga dukungan onsite Cikarang–Bekasi.",
           en: "Transparent Git-driven delivery, clean handover, plus onsite availability across Cikarang–Bekasi.",
+        },
+      },
+    ],
+  },
+  {
+    index: "07",
+    slug: "pt-selaras-mitra-utama",
+    year: "2025",
+    category: "venture",
+    categoryLabel: {
+      id: "Klien Kalz Studio",
+      en: "Kalz Studio Client",
+    },
+    diagramType: "clientWeb",
+    title: {
+      id: "PT Selaras Mitra Utama — B2B Industrial Supply Portal",
+      en: "PT Selaras Mitra Utama — B2B Industrial Supply Portal",
+    },
+    subtitle: {
+      id: "Platform katalog pengadaan material industri, PPE/K3, dan permintaan penawaran (RFQ) B2B",
+      en: "Industrial procurement catalog for PPE/K3 safety gear, MRO tools, and direct B2B RFQs",
+    },
+    oneLiner: {
+      id: "Website katalog B2B dan alur RFQ cepat untuk perusahaan general trading & supplier material pabrik di bawah bendera Kalz Studio.",
+      en: "Fast B2B product catalog and direct WhatsApp RFQ workflow built via Kalz Studio for an industrial trading & safety supplier.",
+    },
+    highlightTag: {
+      id: "smuindustrial.com · Live",
+      en: "smuindustrial.com · Live",
+    },
+    role: {
+      id: "Lead Web Engineer (Kalz Studio)",
+      en: "Lead Web Engineer (Kalz Studio)",
+    },
+    scope: {
+      id: "B2B Catalog Architecture, Search & Filter, RFQ Funnel, Technical SEO",
+      en: "B2B Catalog Architecture, Search & Filter, RFQ Funnel, Technical SEO",
+    },
+    liveUrl: "https://smuindustrial.com",
+    screenshots: [
+      {
+        src: "/screenshots/selaras-live.png",
+        label: { id: "Tampilan Live Website", en: "Live Production Site" },
+        caption: {
+          id: "Tangkapan layar langsung smuindustrial.com — katalog produk K3/PPE, fire safety, mechanical spare parts, dan RFQ cepat.",
+          en: "Live screenshot of smuindustrial.com — industrial PPE/K3, fire safety, spare parts catalog, and direct RFQ funnel.",
+        },
+        urlBar: "smuindustrial.com",
+        kind: "live",
+      },
+    ],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "B2B Product Catalog",
+      "RFQ / WhatsApp Funnel",
+      "Technical SEO",
+      "Edge Hosting",
+    ],
+    problem: {
+      headline: {
+        id: "Tim purchasing pabrik kesulitan menelusuri katalog material K3 & spare part secara cepat sebelum meminta penawaran.",
+        en: "Factory procurement teams lacked a fast, credible online catalog to verify SNI-certified safety gear and request quotes.",
+      },
+      narrative: {
+        id: "Sebagai penyedia general trading, APD/PPE berstandar SNI, fire safety, hingga mechanical & electrical supplies, PT Selaras Mitra Utama sebelumnya mengandalkan brosur PDF statis dan perkenalan manual. Saat buyer atau kontraktor proyek mengecek kredibilitas vendor secara daring, belum ada katalog terstruktur yang mudah dicari dan langsung terhubung ke alur Request for Quotation (RFQ).",
+        en: "Supplying SNI-certified PPE, fire safety equipment, industrial tools, and mechanical/electrical parts, PT Selaras Mitra Utama relied on static PDF catalogs and manual outreach. Corporate buyers vetting suppliers online had no searchable catalog or streamlined RFQ workflow.",
+      },
+      painPoints: [
+        {
+          id: "Katalog PDF besar lambat dibuka di ponsel staf purchasing lapangan dan sulit diindeks mesin pencari.",
+          en: "Heavy PDF catalogs loaded poorly on mobile and stayed invisible to search engines.",
+        },
+        {
+          id: "Proses verifikasi legalitas serta kelengkapan lini produk oleh buyer B2B memakan waktu tanya-jawab berulang.",
+          en: "Vendor vetting required repetitive back-and-forth messaging to confirm product lines.",
+        },
+      ],
+    },
+    solution: {
+      headline: {
+        id: "Portal katalog B2B berkecepatan tinggi dengan pencarian instan, kategori industri jelas, dan keranjang RFQ langsung ke sales.",
+        en: "A high-speed B2B catalog with instant product search, clear industrial taxonomy, and direct RFQ quote routing.",
+      },
+      narrative: {
+        id: "Melalui Kalz Studio, saya membangun smuindustrial.com dengan arsitektur web modern yang langsung menampilkan pencarian produk di bilah atas, kategorisasi lengkap (PPE, Fire Safety, Industrial Tools, Mechanical Spare Parts, Electrical Supplies), serta tombol Request Penawaran dan Chat WhatsApp yang mengurangi friksi buyer industri.",
+        en: "Through Kalz Studio, I built smuindustrial.com around industrial buyer speed: prominent header search, structured categories (PPE, Fire Safety, Tools, Spare Parts, Electrical), and low-friction RFQ & WhatsApp quote triggers.",
+      },
+      keyDecisions: [
+        {
+          id: "Navigasi berorientasi pencarian langsung agar tim procurement cepat menemukan spesifikasi barang K3/spare part.",
+          en: "Search-first header navigation tailored for procurement officers hunting exact K3/MRO SKUs.",
+        },
+        {
+          id: "Identitas visual korporat tegas (deep navy + safety amber) yang memancarkan kredibilitas supplier industri.",
+          en: "Authoritative industrial color hierarchy (deep navy + safety amber) reinforcing corporate trust.",
+        },
+      ],
+    },
+    benefits: {
+      headline: {
+        id: "Kredibilitas vendor meningkat dan permintaan penawaran masuk lebih terstruktur sejak hari pertama.",
+        en: "Stronger B2B vendor credibility and structured quote inquiries from day one.",
+      },
+      narrative: {
+        id: "Klien kini memiliki etalase digital profesional yang siap ditautkan pada company profile tender maupun profil vendor pabrik, mempermudah tim sales melayani permintaan penawaran proyek secara cepat.",
+        en: "The company now shares a fast, credible digital catalog during factory vendor onboarding and tenders, helping sales respond faster with clearer inquiry context.",
+      },
+      metrics: [
+        {
+          value: "Live B2B",
+          label: { id: "Katalog Terindeks", en: "Indexed Catalog" },
+          detail: {
+            id: "Seluruh kategori K3, fire safety, dan spare part dapat ditemukan cepat via web & Google.",
+            en: "Full PPE, fire safety, and spare-part lines searchable on web and Google.",
+          },
+        },
+        {
+          value: "1-Klik RFQ",
+          label: { id: "Alur Penawaran", en: "Quote Funnel" },
+          detail: {
+            id: "Memangkas jalur dari pencarian barang hingga permintaan penawaran ke tim sales.",
+            en: "Shortened the path from product discovery to sales quotation.",
+          },
+        },
+        {
+          value: "Edge Fast",
+          label: { id: "Performa Mobile", en: "Mobile Speed" },
+          detail: {
+            id: "Ringan diakses langsung oleh tim purchasing dan proyek dari lapangan.",
+            en: "Lightweight load performance for field procurement and project teams.",
+          },
+        },
+      ],
+      outcomes: [
+        {
+          id: "Meningkatkan kepercayaan calon klien manufaktur dan kontraktor saat proses evaluasi vendor.",
+          en: "Boosted buyer confidence during manufacturing and contractor vendor evaluations.",
+        },
+        {
+          id: "Menggantikan pengiriman file brosur PDF statis yang cepat usang.",
+          en: "Replaced outdated static PDF brochures with a maintainable live catalog.",
+        },
+      ],
+    },
+    architecture: [
+      {
+        layer: "01 · B2B Catalog & Taxonomy",
+        tech: "Next.js + Structured Categories",
+        detail: {
+          id: "Pengelompokan rapi untuk PPE, Fire Safety, Tools, Mechanical & Electrical supplies.",
+          en: "Structured catalog grouping PPE, Fire Safety, Tools, Mechanical & Electrical supplies.",
+        },
+      },
+      {
+        layer: "02 · Direct RFQ Conversion",
+        tech: "Cart / Quote Inquiry + WhatsApp",
+        detail: {
+          id: "Menghubungkan item yang dicari buyer langsung ke saluran respons cepat tim penjualan.",
+          en: "Routes buyer product interest directly into rapid sales quote channels.",
+        },
+      },
+    ],
+  },
+  {
+    index: "08",
+    slug: "zahra-stationary",
+    year: "2025",
+    category: "venture",
+    categoryLabel: {
+      id: "Klien Kalz Studio",
+      en: "Kalz Studio Client",
+    },
+    diagramType: "clientWeb",
+    title: {
+      id: "Zahra Stationary — Grosir Tinta, Toner & ATK B2B Cikarang",
+      en: "Zahra Stationary — Corporate Ink, Toner & Stationery Portal",
+    },
+    subtitle: {
+      id: "Katalog pengadaan toner original & ATK korporasi dengan optimasi SEO lokal Cikarang–Bekasi",
+      en: "Original printer toner & corporate stationery catalog engineered for Cikarang–Bekasi local SEO",
+    },
+    oneLiner: {
+      id: "Membangun katalog B2B dan mesin akuisisi pencarian lokal untuk supplier tinta/toner original di kawasan Lippo Cikarang, Jababeka, & MM2100.",
+      en: "Built a fast B2B catalog and local search engine presence for a corporate ink, toner & stationery supplier serving Lippo Cikarang, Jababeka & MM2100.",
+    },
+    highlightTag: {
+      id: "grosirtintacikarang.com · Live",
+      en: "grosirtintacikarang.com · Live",
+    },
+    role: {
+      id: "Lead Web & Local SEO Engineer (Kalz Studio)",
+      en: "Lead Web & Local SEO Engineer (Kalz Studio)",
+    },
+    scope: {
+      id: "B2B Storefront, Local SEO Architecture, Fast Quote Flow, Brand Trust",
+      en: "B2B Storefront, Local SEO Architecture, Fast Quote Flow, Brand Trust",
+    },
+    liveUrl: "https://www.grosirtintacikarang.com",
+    screenshots: [
+      {
+        src: "/screenshots/zahra-live.png",
+        label: { id: "Tampilan Live Website", en: "Live Production Site" },
+        caption: {
+          id: "Tangkapan layar langsung grosirtintacikarang.com — katalog tinta, toner LaserJet, printer & ATK untuk perusahaan area Cikarang–Bekasi.",
+          en: "Live screenshot of grosirtintacikarang.com — original LaserJet toner, printer ink, and corporate stationery catalog for Cikarang–Bekasi.",
+        },
+        urlBar: "grosirtintacikarang.com",
+        kind: "live",
+      },
+    ],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Local SEO Cikarang",
+      "Product Search UX",
+      "WhatsApp B2B Quote",
+      "Edge CDN",
+    ],
+    problem: {
+      headline: {
+        id: "Perusahaan di kawasan industri mencari supplier toner original lokal via Google, namun katalog toko belum terstruktur online.",
+        en: "Industrial offices searched Google for reliable local original-toner suppliers, but product stock wasn't structured online.",
+      },
+      narrative: {
+        id: "Kantor dan pabrik di Lippo Cikarang, Jababeka, dan MM2100 membutuhkan suplai rutin cartridge & toner original (HP, Canon, Brother) serta ATK dengan pengiriman cepat dan garansi resmi. Tanpa website katalog yang teroptimasi secara lokal, banyak permintaan B2B potensial lepas ke marketplace generik atau supplier luar kota.",
+        en: "Offices and factories across Lippo Cikarang, Jababeka, and MM2100 need dependable original toner/ink supply (HP, Canon, Brother) with fast local delivery. Without a locally optimized B2B web catalog, recurring corporate demand leaked to out-of-town marketplaces.",
+      },
+      painPoints: [
+        {
+          id: "Calon buyer perusahaan kesulitan mengecek ketersediaan seri cartridge/toner tertentu tanpa menelepon satu per satu.",
+          en: "Corporate buyers couldn't quickly verify exact cartridge/toner SKUs before calling.",
+        },
+        {
+          id: "Belum memanfaatkan pencarian lokal berintent tinggi seperti grosir tinta & toner Cikarang/Bekasi.",
+          en: "High-intent local search queries in Cikarang/Bekasi were previously untapped.",
+        },
+      ],
+    },
+    solution: {
+      headline: {
+        id: "Website katalog cepat berfokus B2B lokal dengan pencarian SKU instan, sinyal garansi original, dan tombol penawaran langsung.",
+        en: "A fast local B2B storefront combining instant SKU search, original-warranty trust cues, and direct quotation flows.",
+      },
+      narrative: {
+        id: "Melalui Kalz Studio, saya membangun grosirtintacikarang.com dengan struktur SEO lokal yang menargetkan kawasan industri Cikarang–Bekasi, bilah pencarian produk yang dominan untuk mencari kode toner/cartridge, serta CTA Minta Penawaran & WhatsApp yang disesuaikan dengan pola belanja tim GA/Purchasing.",
+        en: "Through Kalz Studio, I engineered grosirtintacikarang.com with local SEO targeting Cikarang–Bekasi industrial estates, a prominent SKU search bar for exact toner models, and direct GA/Purchasing quotation CTAs.",
+      },
+      keyDecisions: [
+        {
+          id: "Pesan kepercayaan jelas di atas lipatan (100% produk original garansi resmi + pengantaran langsung kawasan industri).",
+          en: "Above-the-fold trust signals emphasizing 100% original distributor warranty and direct industrial-zone delivery.",
+        },
+        {
+          id: "Arsitektur halaman kategori & metadata SEO lokal yang terindeks rapi di Google.",
+          en: "Clean category architecture and local SEO metadata built to rank on regional B2B search.",
+        },
+      ],
+    },
+    benefits: {
+      headline: {
+        id: "Menangkap permintaan B2B lokal secara organik dan mempercepat repeat order dari kantor & pabrik sekitar.",
+        en: "Capturing high-intent local B2B demand organically and accelerating corporate repeat orders.",
+      },
+      narrative: {
+        id: "Zahra Stationary kini hadir secara profesional di hasil pencarian Google kawasan Cikarang–Bekasi, memudahkan divisi GA & Purchasing memverifikasi produk original serta meminta penawaran pengadaan berkala.",
+        en: "Zahra Stationary now stands out professionally in Cikarang–Bekasi Google searches, making it effortless for GA and purchasing teams to verify original supplies and request recurring quotes.",
+      },
+      metrics: [
+        {
+          value: "Local SEO",
+          label: { id: "Jangkauan Industri", en: "Industrial Reach" },
+          detail: {
+            id: "Menargetkan kawasan Lippo Cikarang, Jababeka, MM2100 & Bekasi secara organik.",
+            en: "Organically targeting Lippo Cikarang, Jababeka, MM2100, and Bekasi corporate demand.",
+          },
+        },
+        {
+          value: "SKU Search",
+          label: { id: "Akses Katalog", en: "Catalog Discovery" },
+          detail: {
+            id: "Pembeli langsung menemukan tipe tinta, toner, printer, maupun ATK dalam detik.",
+            en: "Buyers locate exact ink, toner, printer, or stationery models in seconds.",
+          },
+        },
+        {
+          value: "Direct B2B",
+          label: { id: "Konversi Penawaran", en: "Quote Conversion" },
+          detail: {
+            id: "Terhubung langsung ke tombol Minta Penawaran & WhatsApp tanpa perantara.",
+            en: "Direct quote request and WhatsApp triggers without marketplace friction.",
+          },
+        },
+      ],
+      outcomes: [
+        {
+          id: "Meningkatkan kepercayaan buyer korporasi terhadap keaslian produk toner & cartridge.",
+          en: "Reinforced corporate buyer confidence in genuine distributor-backed toner supplies.",
+        },
+        {
+          id: "Memperkuat saluran akuisisi klien B2B mandiri di luar ketergantungan marketplace.",
+          en: "Established an owned B2B client acquisition channel independent of marketplace fees.",
+        },
+      ],
+    },
+    architecture: [
+      {
+        layer: "01 · Local SEO & Storefront",
+        tech: "Next.js + Semantic Metadata",
+        detail: {
+          id: "Struktur halaman ringan dengan sinyal geografis Cikarang–Bekasi untuk intent B2B.",
+          en: "Lightweight pages with Cikarang–Bekasi geographic signals tuned for B2B search.",
+        },
+      },
+      {
+        layer: "02 · Instant Quotation Flow",
+        tech: "SKU Search + Direct WhatsApp / RFQ",
+        detail: {
+          id: "Memudahkan staf GA & Purchasing mengirim daftar kebutuhan rutin dalam satu klik.",
+          en: "Lets GA and purchasing staff send recurring supply lists in one click.",
         },
       },
     ],
