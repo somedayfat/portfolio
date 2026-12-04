@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CaseStudy } from "@/data/projects";
 import { PROJECTS } from "@/data/projects";
 import { useApp } from "./AppProvider";
@@ -24,66 +24,64 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
     currentIdx < PROJECTS.length - 1 ? PROJECTS[currentIdx + 1] : PROJECTS[0];
 
   return (
-    <article className="editorial-container pt-10 pb-20">
-      {/* Back navigation */}
-      <div className="mb-8 animate-rise">
+    <article className="reveal space-y-12">
+      {/* Quiet Back Link */}
+      <div>
         <Link
           href="/#work"
-          className="inline-flex items-center gap-1.5 font-tech text-[12px] text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
+          className="inline-flex items-center gap-1.5 text-[13px] text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          {locale === "id" ? "Kembali ke semua karya" : "Back to selected work"}
+          {locale === "id" ? "Semua karya" : "All projects"}
         </Link>
       </div>
 
       {/* Case Study Header */}
-      <header className="pb-8 border-b border-[var(--border)] animate-rise-delay-1">
-        <div className="flex flex-wrap items-center gap-2 font-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-          <span>{project.index}</span>
-          <span>/</span>
-          <span>{t(project.categoryLabel)}</span>
-          <span>·</span>
-          <span>{project.year}</span>
+      <header className="space-y-4">
+        <div className="font-editorial-label text-[var(--ink-muted)]">
+          {t(project.categoryLabel)} · {project.year}
         </div>
 
-        <h1 className="mt-3 font-editorial text-3xl sm:text-[38px] leading-[1.14] text-[var(--ink)]">
+        <h1 className="font-display text-[25px] sm:text-[30px] font-medium leading-[1.2] text-[var(--ink)] tracking-[-0.025em]">
           {t(project.title)}
         </h1>
 
-        <p className="mt-3 text-[16px] sm:text-[17px] leading-relaxed text-[var(--ink-secondary)]">
+        <p className="text-[15.5px] leading-[1.68] text-[var(--ink-secondary)]">
           {t(project.subtitle)}
         </p>
 
-        {/* Metadata bar */}
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t border-[var(--border)] text-[13px]">
+        {/* Clean boarding-pass metadata strip */}
+        <div className="pt-5 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-3 gap-4 text-[13px]">
           <div>
-            <div className="font-tech text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+            <div className="font-editorial-label text-[var(--ink-muted)]">
               {locale === "id" ? "Peran" : "Role"}
             </div>
             <div className="mt-1 font-medium text-[var(--ink)]">
               {t(project.role)}
             </div>
           </div>
+
           <div>
-            <div className="font-tech text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+            <div className="font-editorial-label text-[var(--ink-muted)]">
               {locale === "id" ? "Cakupan" : "Scope"}
             </div>
             <div className="mt-1 text-[var(--ink-secondary)]">
               {t(project.scope)}
             </div>
           </div>
+
           <div>
-            <div className="font-tech text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
-              {locale === "id" ? "Ringkasan Hasil" : "Key Outcome"}
+            <div className="font-editorial-label text-[var(--ink-muted)]">
+              {locale === "id" ? "Ringkasan" : "Outcome"}
             </div>
             <div className="mt-1 flex items-center justify-between gap-2">
-              <span className="font-tech text-[12px] text-[var(--accent)]">
+              <span className="text-[var(--ink)] font-medium">
                 {t(project.highlightTag)}
               </span>
               {project.liveUrl && (
                 <ExternalLink
                   href={project.liveUrl}
-                  className="inline-flex items-center gap-1 font-tech text-[11.5px] text-[var(--ink)] hover:text-[var(--accent)] underline underline-offset-4"
+                  className="inline-flex items-center gap-0.5 text-[12.5px] text-[var(--accent)] hover:underline shrink-0"
                 >
                   Live
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -94,12 +92,9 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
         </div>
       </header>
 
-      {/* Visual Screenshot Preview Gallery */}
+      {/* Visual Gallery */}
       {project.screenshots.length > 0 && (
-        <section className="py-8 border-b border-[var(--border)] animate-rise-delay-2">
-          <div className="mb-3 font-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-            {locale === "id" ? "PRATINJAU ANTARMUKA & TANGKAPAN LAYAR" : "VISUAL PREVIEW & SCREENSHOTS"}
-          </div>
+        <section>
           <ScreenshotGallery
             screenshots={project.screenshots}
             projectTitle={t(project.title)}
@@ -108,53 +103,51 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
         </section>
       )}
 
-      {/* Impact Metrics Strip */}
-      <section className="py-8 border-b border-[var(--border)] animate-rise-delay-2">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {project.benefits.metrics.map((metric) => (
-            <div
-              key={metric.value}
-              className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-4"
-            >
-              <div className="font-editorial text-2xl sm:text-[26px] text-[var(--ink)] leading-tight">
-                {metric.value}
-              </div>
-              <div className="mt-1 font-tech text-[11px] uppercase tracking-wider text-[var(--accent)]">
-                {t(metric.label)}
-              </div>
-              <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
-                {t(metric.detail)}
-              </p>
+      {/* Clean Typographic Metrics Strip */}
+      <section className="py-7 border-y border-[var(--border)] grid grid-cols-1 sm:grid-cols-3 gap-6">
+        {project.benefits.metrics.map((metric) => (
+          <div key={metric.value}>
+            <div className="font-display text-[20px] font-medium text-[var(--ink)] leading-snug">
+              {metric.value}
             </div>
-          ))}
-        </div>
+            <div className="mt-1 font-editorial-label text-[var(--ink-muted)]">
+              {t(metric.label)}
+            </div>
+            <p className="mt-1.5 text-[13px] leading-[1.6] text-[var(--ink-secondary)]">
+              {t(metric.detail)}
+            </p>
+          </div>
+        ))}
       </section>
 
       {/* Interactive Blueprint */}
-      <section className="py-8 border-b border-[var(--border)] animate-rise-delay-3">
+      <section>
         <SystemDiagram type={project.diagramType} />
       </section>
 
-      {/* 01 · The Problem */}
-      <section className="py-9 border-b border-[var(--border)]">
-        <div className="font-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-          01 / {locale === "id" ? "MASALAH DI LAPANGAN" : "THE PROBLEM"}
+      {/* Problem */}
+      <section className="space-y-4">
+        <div className="font-editorial-label text-[var(--ink-muted)]">
+          {locale === "id" ? "Masalah di lapangan" : "The problem"}
         </div>
-        <h2 className="mt-2 font-editorial text-2xl sm:text-3xl leading-snug text-[var(--ink)]">
+        <h2 className="font-display text-[20px] font-medium leading-snug text-[var(--ink)]">
           {t(project.problem.headline)}
         </h2>
-        <p className="mt-3.5 text-[15px] leading-[1.75] text-[var(--ink-secondary)]">
+        <p className="text-[14.5px] leading-[1.72] text-[var(--ink-secondary)]">
           {t(project.problem.narrative)}
         </p>
 
-        <ul className="mt-5 space-y-2.5">
+        <ul className="pt-1 space-y-2.5">
           {project.problem.painPoints.map((point, idx) => (
             <li
               key={idx}
-              className="flex items-start gap-3 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)]/45 px-3.5 py-2.5 text-[14px] leading-relaxed text-[var(--ink-secondary)]"
+              className="flex items-start gap-2.5 text-[14px] leading-[1.65] text-[var(--ink-secondary)]"
             >
-              <span className="font-tech text-[11px] text-[var(--ink-muted)] mt-0.5">
-                —
+              <span
+                aria-hidden="true"
+                className="mt-[7px] text-[8px] text-[var(--ink-muted)] shrink-0"
+              >
+                ◆
               </span>
               <span>{t(point)}</span>
             </li>
@@ -162,91 +155,89 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
         </ul>
       </section>
 
-      {/* 02 · The Solution */}
-      <section className="py-9 border-b border-[var(--border)]">
-        <div className="font-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-          02 / {locale === "id" ? "PENDEKATAN & SOLUSI" : "THE SOLUTION"}
+      {/* Solution */}
+      <section className="pt-10 border-t border-[var(--border)] space-y-4">
+        <div className="font-editorial-label text-[var(--ink-muted)]">
+          {locale === "id" ? "Pendekatan & solusi" : "The solution"}
         </div>
-        <h2 className="mt-2 font-editorial text-2xl sm:text-3xl leading-snug text-[var(--ink)]">
+        <h2 className="font-display text-[20px] font-medium leading-snug text-[var(--ink)]">
           {t(project.solution.headline)}
         </h2>
-        <p className="mt-3.5 text-[15px] leading-[1.75] text-[var(--ink-secondary)]">
+        <p className="text-[14.5px] leading-[1.72] text-[var(--ink-secondary)]">
           {t(project.solution.narrative)}
         </p>
 
-        <div className="mt-5 space-y-3">
+        <ol className="pt-1 space-y-3">
           {project.solution.keyDecisions.map((decision, idx) => (
-            <div
+            <li
               key={idx}
-              className="flex items-start gap-3 text-[14.5px] leading-relaxed text-[var(--ink)]"
+              className="flex items-start gap-3 text-[14px] leading-[1.65] text-[var(--ink-secondary)]"
             >
-              <span className="font-tech text-[11px] text-[var(--accent)] mt-1 shrink-0">
+              <span className="font-code text-[12px] text-[var(--ink-muted)] mt-0.5 shrink-0">
                 0{idx + 1}
               </span>
-              <span className="text-[var(--ink-secondary)]">{t(decision)}</span>
-            </div>
+              <span>{t(decision)}</span>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      {/* 03 · Architecture & Stack */}
-      <section className="py-9 border-b border-[var(--border)]">
-        <div className="font-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-          03 / {locale === "id" ? "ARSITEKTUR & TEKNOLOGI" : "ARCHITECTURE & STACK"}
+      {/* Architecture & Stack */}
+      <section className="pt-10 border-t border-[var(--border)] space-y-5">
+        <div className="font-editorial-label text-[var(--ink-muted)]">
+          {locale === "id" ? "Arsitektur & stack" : "Architecture & stack"}
         </div>
 
-        <div className="mt-4 space-y-2.5">
+        <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
           {project.architecture.map((layer) => (
             <div
               key={layer.layer}
-              className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2"
+              className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4"
             >
-              <div className="sm:w-5/12">
-                <div className="font-tech text-[11px] text-[var(--ink-muted)]">
-                  {layer.layer}
-                </div>
-                <div className="mt-0.5 text-[14px] font-semibold text-[var(--ink)]">
+              <div className="sm:col-span-5">
+                <div className="text-[14px] font-medium text-[var(--ink)]">
                   {layer.tech}
                 </div>
+                <div className="text-[12px] text-[var(--ink-muted)] mt-0.5">
+                  {layer.layer}
+                </div>
               </div>
-              <p className="sm:w-7/12 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+              <p className="sm:col-span-7 text-[13.5px] leading-[1.62] text-[var(--ink-secondary)]">
                 {t(layer.detail)}
               </p>
             </div>
           ))}
         </div>
 
-        <div className="mt-5 flex flex-wrap gap-1.5">
-          {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-md border border-[var(--border)] bg-[var(--bg-elevated)]/60 px-2.5 py-1 font-tech text-[11px] text-[var(--ink-secondary)]"
-            >
-              {tech}
-            </span>
-          ))}
+        <div className="text-[12.5px] text-[var(--ink-muted)] leading-relaxed">
+          {project.stack.join(" · ")}
         </div>
       </section>
 
-      {/* 04 · Benefits & Real-World Impact */}
-      <section className="py-9 border-b border-[var(--border)]">
-        <div className="font-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-          04 / {locale === "id" ? "MANFAAT & DAMPAK NYATA" : "BENEFITS & OUTCOMES"}
+      {/* Benefits & Outcomes */}
+      <section className="pt-10 border-t border-[var(--border)] space-y-4">
+        <div className="font-editorial-label text-[var(--ink-muted)]">
+          {locale === "id" ? "Dampak nyata" : "Outcomes"}
         </div>
-        <h2 className="mt-2 font-editorial text-2xl sm:text-3xl leading-snug text-[var(--ink)]">
+        <h2 className="font-display text-[20px] font-medium leading-snug text-[var(--ink)]">
           {t(project.benefits.headline)}
         </h2>
-        <p className="mt-3.5 text-[15px] leading-[1.75] text-[var(--ink-secondary)]">
+        <p className="text-[14.5px] leading-[1.72] text-[var(--ink-secondary)]">
           {t(project.benefits.narrative)}
         </p>
 
-        <ul className="mt-5 space-y-2.5">
+        <ul className="pt-1 space-y-2.5">
           {project.benefits.outcomes.map((outcome, idx) => (
             <li
               key={idx}
-              className="flex items-start gap-2.5 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]"
+              className="flex items-start gap-2.5 text-[14px] leading-[1.65] text-[var(--ink-secondary)]"
             >
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[var(--status-live)] shrink-0" />
+              <span
+                aria-hidden="true"
+                className="mt-[7px] text-[8px] text-[var(--accent)] shrink-0"
+              >
+                ◆
+              </span>
               <span>{t(outcome)}</span>
             </li>
           ))}
@@ -256,31 +247,31 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
       {/* Prev / Next Navigation */}
       <nav
         aria-label="Case study pagination"
-        className="pt-8 grid grid-cols-1 sm:grid-cols-2 gap-3"
+        className="pt-8 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-6"
       >
         <Link
           href={`/work/${prevProject.slug}`}
-          className="group rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-4 hover:border-[var(--border-strong)] transition-colors"
+          className="group block space-y-1"
         >
-          <div className="font-tech text-[10.5px] uppercase tracking-wider text-[var(--ink-muted)] flex items-center gap-1">
+          <div className="inline-flex items-center gap-1 text-[12px] text-[var(--ink-muted)]">
             <ArrowLeft className="h-3 w-3 transition-transform group-hover:-translate-x-0.5" />
             {locale === "id" ? "Sebelumnya" : "Previous"}
           </div>
-          <div className="mt-1 text-[14.5px] font-medium text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-            {prevProject.index} · {t(prevProject.title)}
+          <div className="font-display text-[14.5px] font-medium text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+            {t(prevProject.title)}
           </div>
         </Link>
 
         <Link
           href={`/work/${nextProject.slug}`}
-          className="group rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-4 text-left sm:text-right hover:border-[var(--border-strong)] transition-colors"
+          className="group block space-y-1 sm:text-right"
         >
-          <div className="font-tech text-[10.5px] uppercase tracking-wider text-[var(--ink-muted)] flex items-center sm:justify-end gap-1">
+          <div className="inline-flex items-center sm:justify-end gap-1 text-[12px] text-[var(--ink-muted)]">
             {locale === "id" ? "Berikutnya" : "Next"}
             <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
           </div>
-          <div className="mt-1 text-[14.5px] font-medium text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-            {nextProject.index} · {t(nextProject.title)}
+          <div className="font-display text-[14.5px] font-medium text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+            {t(nextProject.title)}
           </div>
         </Link>
       </nav>

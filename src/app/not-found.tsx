@@ -2,19 +2,19 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="editorial-container py-24">
-      <div className="font-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-        404 / NOT FOUND
+    <div className="reveal py-12 space-y-4">
+      <div className="font-editorial-label text-[var(--ink-muted)]">
+        404 · Not found
       </div>
-      <h1 className="mt-3 font-editorial text-4xl sm:text-5xl text-[var(--ink)]">
+      <h1 className="font-display text-[24px] font-medium text-[var(--ink)]">
         Halaman tidak ditemukan.
       </h1>
-      <p className="mt-3 text-[15px] text-[var(--ink-secondary)]">
+      <p className="text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
         Tautan yang Anda buka mungkin sudah dipindahkan atau belum tersedia.
       </p>
-      <div className="mt-6">
-        <Link href="/" className="link-editorial text-[14px] font-medium">
-          Kembali ke beranda →
+      <div className="pt-2">
+        <Link href="/" className="link-quiet text-[14px] text-[var(--ink)]">
+          Kembali ke ringkasan →
         </Link>
       </div>
     </div>

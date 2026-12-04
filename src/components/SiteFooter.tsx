@@ -1,14 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { useApp } from "./AppProvider";
-import { AsciiSkyCanvas } from "./AsciiSkyCanvas";
 import { ExternalLink } from "./ExternalLink";
+import { KoiPondFooter } from "./KoiPondFooter";
 
 export function SiteFooter() {
-  const { locale, t } = useApp();
+  const { locale } = useApp();
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -17,96 +18,129 @@ export function SiteFooter() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback noop
+      // noop
     }
   };
 
   return (
-    <footer id="contact" className="editorial-container pt-14 pb-12">
-      <div className="border-t border-[var(--border)] pt-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <div className="font-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-              {locale === "id" ? "TERHUBUNG" : "GET IN TOUCH"}
+    <footer
+      id="contact"
+      className="border-t border-[var(--border)] bg-[var(--footer-bg)] transition-colors duration-200"
+    >
+      <div className="max-w-[940px] mx-auto px-5 sm:px-8 py-12 sm:py-14">
+        <div className="flex flex-col md:flex-row md:items-start gap-8 md:gap-14">
+          {/* Left column aligning with sidebar */}
+          <div className="w-full md:w-[186px] shrink-0">
+            <div className="font-editorial-label text-[var(--ink-muted)]">
+              {locale === "id" ? "Kontak" : "Connect"}
             </div>
-            <h2 className="mt-2 font-editorial text-2xl sm:text-[30px] leading-snug text-[var(--ink)]">
+            <p className="mt-2 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
               {locale === "id"
-                ? "Ada sistem atau jaringan yang perlu dirapikan?"
-                : "Have a system or network worth untangling?"}
-            </h2>
-            <p className="mt-2 max-w-[540px] text-[14px] leading-relaxed text-[var(--ink-secondary)]">
-              {t(PROFILE.availability)}
+                ? "Terbuka untuk diskusi sistem internal, jaringan, & proyek web."
+                : "Open for internal software, network architecture, & web builds."}
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            className="self-start sm:self-end inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-3.5 py-2 font-tech text-[11.5px] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
-          >
-            {copied ? (
-              <>
-                <Check className="h-3.5 w-3.5 text-[var(--status-live)]" />
-                {locale === "id" ? "Email disalin" : "Email copied"}
-              </>
-            ) : (
-              <>
-                <Copy className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
-                hello@kalzstudio.com
-              </>
-            )}
-          </button>
-        </div>
+          {/* Right column aligning with main stream */}
+          <div className="flex-1 max-w-[660px]">
+            <p className="text-[14.5px] leading-[1.65] text-[var(--ink-secondary)]">
+              {locale === "id" ? (
+                <>
+                  Ada proses manual atau jaringan kantor yang ingin dirapikan?
+                  Kirim email ke{" "}
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-1 font-medium text-[var(--ink)] link-quiet cursor-pointer"
+                  >
+                    hello@kalzstudio.com
+                    {copied ? (
+                      <Check className="h-3.5 w-3.5 text-[var(--status-ok)]" />
+                    ) : (
+                      <Copy className="h-3 w-3 opacity-55" />
+                    )}
+                  </button>{" "}
+                  <span className="text-[var(--accent)]">atau</span> sapa langsung
+                  lewat tautan di bawah.
+                </>
+              ) : (
+                <>
+                  Have a messy workflow or office network worth untangling?
+                  Drop a note at{" "}
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-1 font-medium text-[var(--ink)] link-quiet cursor-pointer"
+                  >
+                    hello@kalzstudio.com
+                    {copied ? (
+                      <Check className="h-3.5 w-3.5 text-[var(--status-ok)]" />
+                    ) : (
+                      <Copy className="h-3 w-3 opacity-55" />
+                    )}
+                  </button>{" "}
+                  <span className="text-[var(--accent)]">or</span> reach out
+                  below.
+                </>
+              )}
+            </p>
 
-        {/* Contact links grid */}
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 border-y border-[var(--border)] py-5 text-[13.5px]">
-          {PROFILE.contacts.map((contact) =>
-            contact.external ? (
-              <ExternalLink
-                key={contact.label}
-                href={contact.href}
-                className="group flex items-center justify-between py-1 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
-              >
-                <span className="font-tech text-[11.5px] text-[var(--ink-muted)]">
-                  {contact.label}
-                </span>
-                <span className="inline-flex items-center gap-1 font-medium group-hover:text-[var(--accent)] transition-colors">
-                  {contact.value}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
-              </ExternalLink>
-            ) : (
-              <a
-                key={contact.label}
-                href={contact.href}
-                className="group flex items-center justify-between py-1 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
-              >
-                <span className="font-tech text-[11.5px] text-[var(--ink-muted)]">
-                  {contact.label}
-                </span>
-                <span className="inline-flex items-center gap-1 font-medium group-hover:text-[var(--accent)] transition-colors">
-                  {contact.value}
-                </span>
-              </a>
-            )
-          )}
-        </div>
+            {/* Minimal pill links inspired by thanhdatnguyen.com */}
+            <div className="mt-5 flex flex-wrap gap-2">
+              {PROFILE.contacts.map((contact) =>
+                contact.external ? (
+                  <ExternalLink
+                    key={contact.label}
+                    href={contact.href}
+                    className="inline-flex items-center gap-1 rounded-full bg-[var(--surface)] px-3.5 py-1.5 text-[13px] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors duration-150"
+                  >
+                    <span>{contact.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 opacity-65" />
+                  </ExternalLink>
+                ) : (
+                  <a
+                    key={contact.label}
+                    href={contact.href}
+                    className="inline-flex items-center gap-1 rounded-full bg-[var(--surface)] px-3.5 py-1.5 text-[13px] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors duration-150"
+                  >
+                    <span>{contact.value}</span>
+                  </a>
+                )
+              )}
+            </div>
 
-        {/* Living Footer Horizon Canvas */}
-        <div className="mt-8">
-          <AsciiSkyCanvas variant="footer" showControls={false} />
-        </div>
+            {/* Interactive pixel fish-feeding pond */}
+            <div className="mt-8">
+              <KoiPondFooter />
+            </div>
 
-        {/* Colophon */}
-        <div className="mt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-tech text-[11px] text-[var(--ink-muted)]">
-          <span suppressHydrationWarning>
-            © 2026 {PROFILE.displayName} · {PROFILE.location}
-          </span>
-          <span>
-            {locale === "id"
-              ? "Dibangun dengan Next.js & procedural ASCII/Pixel sky"
-              : "Built with Next.js & procedural ASCII/Pixel sky"}
-          </span>
+            {/* Quiet colophon */}
+            <div className="mt-8 pt-6 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-[12px] text-[var(--ink-muted)]">
+              <span suppressHydrationWarning>
+                © 2026 {PROFILE.displayName} · Cikarang, Bekasi
+              </span>
+              <div className="flex items-center gap-4">
+                <Link
+                  href="/diary"
+                  className="hover:text-[var(--ink)] transition-colors"
+                >
+                  /diary
+                </Link>
+                <Link
+                  href="/photos"
+                  className="hover:text-[var(--ink)] transition-colors"
+                >
+                  /photos
+                </Link>
+                <Link
+                  href="/books"
+                  className="hover:text-[var(--ink)] transition-colors"
+                >
+                  /books
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

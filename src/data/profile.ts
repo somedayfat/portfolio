@@ -76,13 +76,6 @@ export const PROFILE = {
       id: "Melayani pembuatan website korporasi/multilingual berkecepatan tinggi (Next.js, React, Edge), aplikasi internal pabrik pengganti spreadsheet tanpa jebakan biaya per-user, serta kolaborasi white-label Figma-to-Next.js bagi agensi digital di kawasan APAC (Australia & Malaysia).",
       en: "Delivering high-speed corporate & multilingual websites (Next.js, React, Edge), bespoke factory internal apps that replace spreadsheets without per-seat SaaS lock-in, and white-label Figma-to-Next.js overflow builds for APAC agencies (Australia & Malaysia).",
     } satisfies LocalizedText,
-    clients: [
-      "PT Adiyasra Utama Solution",
-      "PT Anugerah Ladang Sejahtera",
-      "PT Selaras Mitra Utama",
-      "Zahra Stationary",
-      "APAC Partner Agencies (AU & MY)",
-    ],
   },
   capabilities: [
     {

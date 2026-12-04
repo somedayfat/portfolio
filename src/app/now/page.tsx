@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { NowClient } from "@/components/NowClient";
+import { DiaryClient } from "@/components/DiaryClient";
 import { PROFILE } from "@/data/profile";
 
 export const metadata: Metadata = {
-  title: `Now & Playground — ${PROFILE.displayName}`,
+  title: `Now & IT Ops Diary — ${PROFILE.displayName}`,
   description:
-    "Catatan fokus saat ini dan laboratorium langit interaktif berbasis ASCII & Pixel Canvas.",
+    "Catatan keseharian dan fokus terkini sebagai IT Systems & Network Engineer.",
 };
 
 export default function NowPage() {
-  return <NowClient />;
+  return <DiaryClient />;
 }
