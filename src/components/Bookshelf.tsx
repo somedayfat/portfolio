@@ -1,57 +1,51 @@
 "use client";
 
 import React, { useState } from "react";
-import { BOOKS, type BookItem } from "@/data/journal";
+import { BOOKS } from "@/data/journal";
 import { useApp } from "./AppProvider";
 
 interface BookshelfProps {
   defaultOpenId?: string | null;
 }
 
-function SpineAccentTop({ book }: { book: BookItem }) {
-  if (book.spineStyle === "band") {
-    return (
-      <div className="w-full space-y-[2px] px-[2px] shrink-0">
-        <span
-          aria-hidden="true"
-          className="block w-full h-[2.5px] opacity-85"
-          style={{ backgroundColor: book.accentColor }}
-        />
-        <span
-          aria-hidden="true"
-          className="block w-full h-[1px] opacity-45"
-          style={{ backgroundColor: book.accentColor }}
-        />
-      </div>
-    );
-  }
-  return <span aria-hidden="true" className="h-1 shrink-0" />;
+interface ShelfPose {
+  heightScale: number;
+  tiltDeg: number;
+  leanMarginLeftPx?: number;
+  leanMarginRightPx?: number;
 }
 
-function SpineAccentBottom({ book }: { book: BookItem }) {
-  if (book.spineStyle === "split") {
-    return (
-      <span
-        aria-hidden="true"
-        className="w-full py-1 text-center font-code text-[8px] font-bold tracking-wider shrink-0"
-        style={{
-          backgroundColor: book.accentColor,
-          color: book.spineBg,
-        }}
-      >
-        {book.publisherMark}
-      </span>
-    );
-  }
-  return (
-    <span
-      className="text-[7.5px] font-code opacity-65 tracking-wider select-none shrink-0"
-      style={{ color: book.spineSubText }}
-    >
-      {book.publisherMark}
-    </span>
-  );
-}
+// Curated natural bookshelf poses: subtle paperback/hardcover height variation
+// and a few books leaning organically against their neighbors without colliding.
+const SHELF_POSES: Record<string, ShelfPose> = {
+  sapiens: { heightScale: 1.0, tiltDeg: 0 },
+  "atomic-habits": { heightScale: 0.96, tiltDeg: -1.4, leanMarginLeftPx: 2 },
+  "psychology-of-money": { heightScale: 0.92, tiltDeg: 0.9 },
+  "building-a-ship": { heightScale: 0.98, tiltDeg: 0 },
+  "filosofi-teras": {
+    heightScale: 0.91,
+    tiltDeg: -5.5,
+    leanMarginLeftPx: 10,
+    leanMarginRightPx: 4,
+  },
+  "how-to-win-friends": { heightScale: 0.95, tiltDeg: 0.7 },
+  winning: { heightScale: 0.99, tiltDeg: 0 },
+  "mans-search-for-meaning": {
+    heightScale: 0.88,
+    tiltDeg: -3.8,
+    leanMarginLeftPx: 7,
+    leanMarginRightPx: 2,
+  },
+  "zero-to-one": { heightScale: 0.94, tiltDeg: 0.5 },
+  copywriting: { heightScale: 0.91, tiltDeg: 1.4, leanMarginRightPx: 2 },
+  pengasuhan: { heightScale: 1.0, tiltDeg: 0 },
+  "subtle-art": {
+    heightScale: 0.93,
+    tiltDeg: -9.5,
+    leanMarginLeftPx: 18,
+    leanMarginRightPx: 6,
+  },
+};
 
 export function Bookshelf({ defaultOpenId = "sapiens" }: BookshelfProps) {
   const { t } = useApp();
@@ -61,11 +55,20 @@ export function Bookshelf({ defaultOpenId = "sapiens" }: BookshelfProps) {
 
   return (
     <div className="space-y-3.5">
-      {/* Uniform flush horizontal row inspired directly by thanhdatnguyen.com */}
-      <div className="overflow-x-auto no-scrollbar py-2 -mx-1 px-1">
-        <div className="inline-flex items-stretch gap-[6px] min-w-max h-[204px] sm:h-[224px]">
+      {/* Natural home bookshelf row: bottom-aligned, varied book heights, organic leaning poses */}
+      <div className="overflow-x-auto no-scrollbar pt-4 pb-1 -mx-1 px-1">
+        <div className="[--shelf-h:204px] sm:[--shelf-h:224px] inline-flex items-end gap-[5px] min-w-max h-[var(--shelf-h)] px-1 pb-[1px] border-b border-[var(--border)]">
           {BOOKS.map((book) => {
             const isOpen = selectedId === book.id;
+            const pose = SHELF_POSES[book.id] ?? {
+              heightScale: 0.95,
+              tiltDeg: 0,
+            };
+
+            const bookHeight = `calc(var(--shelf-h) * ${pose.heightScale})`;
+            const bookWidth = isOpen
+              ? `calc(var(--shelf-h) * ${pose.heightScale} * ${book.coverAspect})`
+              : `${book.widthPx}px`;
 
             return (
               <button
@@ -75,64 +78,50 @@ export function Bookshelf({ defaultOpenId = "sapiens" }: BookshelfProps) {
                 aria-expanded={isOpen}
                 aria-label={`${book.title} — ${book.author}`}
                 style={{
-                  width: isOpen ? "152px" : `${book.widthPx}px`,
+                  height: bookHeight,
+                  width: bookWidth,
+                  marginLeft: isOpen ? "2px" : `${pose.leanMarginLeftPx ?? 0}px`,
+                  marginRight: isOpen
+                    ? "2px"
+                    : `${pose.leanMarginRightPx ?? 0}px`,
+                  transform: isOpen
+                    ? "rotate(0deg)"
+                    : `rotate(${pose.tiltDeg}deg)`,
+                  transformOrigin:
+                    pose.tiltDeg < 0
+                      ? "bottom left"
+                      : pose.tiltDeg > 0
+                        ? "bottom right"
+                        : "bottom center",
                   backgroundColor: book.spineBg,
                   color: book.spineText,
                 }}
-                className={`group relative h-full shrink-0 rounded-[1.5px] overflow-hidden text-left transition-[width,box-shadow,filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer border border-black/[0.08] dark:border-white/[0.1] ${
+                className={`group relative shrink-0 rounded-t-[2px] rounded-b-[1px] overflow-hidden text-left transition-[width,height,margin,transform,box-shadow,filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer border border-black/[0.08] dark:border-white/[0.1] ${
                   isOpen
-                    ? "shadow-[0_8px_22px_-6px_rgba(0,0,0,0.28)] z-10"
-                    : "shadow-[1px_3px_8px_rgba(0,0,0,0.09)] hover:brightness-[0.97]"
+                    ? "shadow-[0_10px_24px_-8px_rgba(0,0,0,0.32)] z-20"
+                    : "shadow-[1px_4px_10px_-3px_rgba(0,0,0,0.16)] hover:brightness-[0.96] hover:-translate-y-1 hover:z-10"
                 }`}
               >
                 {!isOpen ? (
-                  /* Crisp vertical spine flush with neighbors */
-                  <div className="relative h-full w-full flex flex-col items-center justify-between py-2.5 px-0.5">
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 book-spine-sheen"
-                    />
-
-                    <div className="relative z-10 w-full flex justify-center">
-                      <SpineAccentTop book={book} />
-                    </div>
-
-                    <div className="relative z-10 flex-1 flex flex-col items-center justify-center overflow-hidden gap-2 py-1">
-                      <span
-                        className={`writing-vertical leading-none select-none truncate max-h-[158px] ${
-                          book.spineStyle === "editorial"
-                            ? "font-display text-[11px] font-medium tracking-[-0.01em]"
-                            : book.spineStyle === "mono"
-                              ? "font-code text-[9.5px] font-semibold tracking-[0.06em]"
-                              : "font-accent text-[9.5px] font-semibold tracking-[0.07em]"
-                        }`}
-                      >
-                        {book.spineTitle}
-                      </span>
-
-                      {book.spineStyle === "circle" && (
-                        <span
-                          aria-hidden="true"
-                          className="h-3.5 w-3.5 rounded-full shrink-0"
-                          style={{ backgroundColor: book.accentColor }}
-                        />
-                      )}
-                    </div>
-
-                    <div className="relative z-10 w-full flex justify-center">
-                      <SpineAccentBottom book={book} />
-                    </div>
-                  </div>
+                  /* High-res cover-matched printed book spine */
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={book.spineImage}
+                    alt={`${book.title} spine`}
+                    loading="lazy"
+                    draggable={false}
+                    className="h-full w-full object-fill select-none block"
+                  />
                 ) : (
-                  /* Full flush front cover right inline (thanhdatnguyen.com look) */
+                  /* Full flush front cover rendered at exact 1:1 natural aspect ratio — zero zoom/crop */
                   <div className="relative h-full w-full bg-[var(--surface)]">
-                    {/* Subtle realistic paper crease along spine edge */}
+                    {/* Subtle realistic paper crease along left spine edge */}
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[8px]"
+                      className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[7px]"
                       style={{
                         background:
-                          "linear-gradient(90deg, rgba(0,0,0,0.24) 0%, rgba(255,255,255,0.18) 45%, rgba(0,0,0,0.08) 78%, transparent 100%)",
+                          "linear-gradient(90deg, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.16) 45%, rgba(0,0,0,0.06) 78%, transparent 100%)",
                       }}
                     />
 
@@ -141,7 +130,8 @@ export function Bookshelf({ defaultOpenId = "sapiens" }: BookshelfProps) {
                       <img
                         src={book.coverImage}
                         alt={book.title}
-                        className="h-full w-full object-cover"
+                        draggable={false}
+                        className="h-full w-full object-contain block select-none"
                       />
                     ) : (
                       <div

@@ -36,7 +36,7 @@ export function BooksClient() {
                 src={book.coverImage}
                 alt={book.title}
                 loading="lazy"
-                className="h-[64px] w-[44px] rounded-[3px] object-cover border border-black/10 dark:border-white/15 shrink-0 shadow-[0_2px_6px_rgba(0,0,0,0.08)]"
+                className="h-[68px] w-auto rounded-[3px] object-contain border border-black/10 dark:border-white/15 shrink-0 shadow-[0_2px_6px_rgba(0,0,0,0.08)]"
               />
             ) : (
               <div
@@ -44,7 +44,7 @@ export function BooksClient() {
                   backgroundColor: book.spineBg,
                   color: book.spineText,
                 }}
-                className="h-[64px] w-[44px] rounded-[3px] border border-black/10 dark:border-white/15 shrink-0 p-1 flex items-end text-[7px] font-medium leading-tight"
+                className="h-[68px] w-[45px] rounded-[3px] border border-black/10 dark:border-white/15 shrink-0 p-1 flex items-end text-[7px] font-medium leading-tight"
               >
                 <span className="line-clamp-3">{book.spineTitle}</span>
               </div>
