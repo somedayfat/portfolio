@@ -96,6 +96,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
       {project.screenshots.length > 0 && (
         <section>
           <ScreenshotGallery
+            key={project.slug}
             screenshots={project.screenshots}
             projectTitle={t(project.title)}
             liveUrl={project.liveUrl}
@@ -120,15 +121,19 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
         ))}
       </section>
 
-      {/* Interactive Blueprint */}
-      <section>
-        <SystemDiagram type={project.diagramType} />
-      </section>
+      {/* Clean factual blueprints only (network Before/After, CAPEX breakdown, studio pillars) */}
+      {(project.diagramType === "network" ||
+        project.diagramType === "upcycling" ||
+        project.diagramType === "kalz") && (
+        <section>
+          <SystemDiagram type={project.diagramType} />
+        </section>
+      )}
 
-      {/* Problem */}
+      {/* S · SITUATION */}
       <section className="space-y-4">
         <div className="font-editorial-label text-[var(--ink-muted)]">
-          {locale === "id" ? "Masalah awalnya" : "What needed fixing"}
+          {locale === "id" ? "S · Situasi" : "S · Situation"}
         </div>
         <h2 className="font-display text-[20px] font-medium leading-snug text-[var(--ink)]">
           {t(project.problem.headline)}
@@ -155,69 +160,101 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
         </ul>
       </section>
 
-      {/* Solution */}
+      {/* T · TASK */}
       <section className="pt-10 border-t border-[var(--border)] space-y-4">
         <div className="font-editorial-label text-[var(--ink-muted)]">
-          {locale === "id" ? "Cara saya membereskannya" : "How I built it"}
+          {locale === "id" ? "T · Tantangan & Target" : "T · Task"}
         </div>
         <h2 className="font-display text-[20px] font-medium leading-snug text-[var(--ink)]">
-          {t(project.solution.headline)}
+          {t(project.task.headline)}
         </h2>
         <p className="text-[14.5px] leading-[1.72] text-[var(--ink-secondary)]">
-          {t(project.solution.narrative)}
+          {t(project.task.narrative)}
         </p>
 
-        <ol className="pt-1 space-y-3">
-          {project.solution.keyDecisions.map((decision, idx) => (
+        <ul className="pt-1 space-y-2.5">
+          {project.task.goals.map((goal, idx) => (
             <li
               key={idx}
-              className="flex items-start gap-3 text-[14px] leading-[1.65] text-[var(--ink-secondary)]"
+              className="flex items-start gap-2.5 text-[14px] leading-[1.65] text-[var(--ink-secondary)]"
             >
-              <span className="font-code text-[12px] text-[var(--ink-muted)] mt-0.5 shrink-0">
-                0{idx + 1}
+              <span
+                aria-hidden="true"
+                className="mt-[7px] text-[8px] text-[var(--ink-muted)] shrink-0"
+              >
+                ◆
               </span>
-              <span>{t(decision)}</span>
+              <span>{t(goal)}</span>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
 
-      {/* Architecture & Stack */}
+      {/* A · ACTION */}
       <section className="pt-10 border-t border-[var(--border)] space-y-5">
-        <div className="font-editorial-label text-[var(--ink-muted)]">
-          {locale === "id" ? "Arsitektur & stack" : "Architecture & stack"}
+        <div className="space-y-4">
+          <div className="font-editorial-label text-[var(--ink-muted)]">
+            {locale === "id" ? "A · Eksekusi" : "A · Action"}
+          </div>
+          <h2 className="font-display text-[20px] font-medium leading-snug text-[var(--ink)]">
+            {t(project.solution.headline)}
+          </h2>
+          <p className="text-[14.5px] leading-[1.72] text-[var(--ink-secondary)]">
+            {t(project.solution.narrative)}
+          </p>
+
+          <ol className="pt-1 space-y-3">
+            {project.solution.keyDecisions.map((decision, idx) => (
+              <li
+                key={idx}
+                className="flex items-start gap-3 text-[14px] leading-[1.65] text-[var(--ink-secondary)]"
+              >
+                <span className="font-code text-[12px] text-[var(--ink-muted)] mt-0.5 shrink-0">
+                  0{idx + 1}
+                </span>
+                <span>{t(decision)}</span>
+              </li>
+            ))}
+          </ol>
         </div>
 
-        <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
-          {project.architecture.map((layer) => (
-            <div
-              key={layer.layer}
-              className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4"
-            >
-              <div className="sm:col-span-5">
-                <div className="text-[14px] font-medium text-[var(--ink)]">
-                  {layer.tech}
+        {/* Architecture & Stack integrated cleanly under Action */}
+        <div className="pt-4 space-y-4">
+          <div className="font-editorial-label text-[var(--ink-muted)]">
+            {locale === "id" ? "Arsitektur & stack" : "Architecture & stack"}
+          </div>
+
+          <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+            {project.architecture.map((layer) => (
+              <div
+                key={layer.layer}
+                className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4"
+              >
+                <div className="sm:col-span-5">
+                  <div className="text-[14px] font-medium text-[var(--ink)]">
+                    {layer.tech}
+                  </div>
+                  <div className="text-[12px] text-[var(--ink-muted)] mt-0.5">
+                    {layer.layer}
+                  </div>
                 </div>
-                <div className="text-[12px] text-[var(--ink-muted)] mt-0.5">
-                  {layer.layer}
-                </div>
+                <p className="sm:col-span-7 text-[13.5px] leading-[1.62] text-[var(--ink-secondary)]">
+                  {t(layer.detail)}
+                </p>
               </div>
-              <p className="sm:col-span-7 text-[13.5px] leading-[1.62] text-[var(--ink-secondary)]">
-                {t(layer.detail)}
-              </p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        <div className="text-[12.5px] text-[var(--ink-muted)] leading-relaxed">
-          {project.stack.join(" · ")}
+          <div className="text-[12.5px] text-[var(--ink-muted)] leading-relaxed">
+            {project.stack.join(" · ")}
+          </div>
         </div>
       </section>
 
-      {/* Benefits & Outcomes */}
+      {/* R · RESULT */}
       <section className="pt-10 border-t border-[var(--border)] space-y-4">
         <div className="font-editorial-label text-[var(--ink-muted)]">
-          {locale === "id" ? "Hasil yang terasa" : "What changed"}
+          {locale === "id" ? "R · Hasil & Dampak" : "R · Result"}
         </div>
         <h2 className="font-display text-[20px] font-medium leading-snug text-[var(--ink)]">
           {t(project.benefits.headline)}

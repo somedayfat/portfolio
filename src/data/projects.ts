@@ -4,7 +4,7 @@ export type ProjectCategory = "software" | "infrastructure" | "venture";
 export type DiagramType =
   | "eform"
   | "coupon"
-  | "dashboard"
+  | "upcycling"
   | "inventory"
   | "network"
   | "kalz"
@@ -16,6 +16,7 @@ export interface ProjectScreenshot {
   caption: LocalizedText;
   urlBar: string;
   kind: "live" | "interface";
+  fit?: "cover" | "contain";
 }
 
 export interface ImpactMetric {
@@ -51,6 +52,11 @@ export interface CaseStudy {
     narrative: LocalizedText;
     painPoints: LocalizedText[];
   };
+  task: {
+    headline: LocalizedText;
+    narrative: LocalizedText;
+    goals: LocalizedText[];
+  };
   solution: {
     headline: LocalizedText;
     narrative: LocalizedText;
@@ -68,8 +74,227 @@ export interface CaseStudy {
 export const PROJECTS: CaseStudy[] = [
   {
     index: "01",
+    slug: "digital-coupon-system",
+    year: "2026",
+    category: "software",
+    categoryLabel: {
+      id: "Sistem Internal",
+      en: "Internal System",
+    },
+    diagramType: "coupon",
+    title: {
+      id: "Sistem Kupon Makan Digital RFID (Kiosk Tap Mandiri)",
+      en: "RFID Digital Meal Coupon Kiosk",
+    },
+    subtitle: {
+      id: "Digitalisasi kupon makan kantin dengan tap ID Card RFID, validasi sesi real-time, dan optimasi PO katering berbasis data aktual",
+      en: "Self-service RFID ID card meal tap kiosk with live session validation and data-driven catering PO control",
+    },
+    oneLiner: {
+      id: "Mengganti kupon kertas HVS dan patokan PO katering tetap menjadi kiosk tap RFID mandiri — memangkas pemborosan PO ~14% dan menghemat sekitar IDR 87.400.000 per tahun.",
+      en: "Replaced cut paper meal slips and flat daily catering POs with a self-service RFID tap kiosk — cutting PO waste by ~14% and saving ~IDR 87,400,000 per year.",
+    },
+    highlightTag: {
+      id: "Hemat ~IDR 87.400.000/thn · 100% Running",
+      en: "~IDR 87,400,000/yr Saved · 100% Running",
+    },
+    role: {
+      id: "System Architect & Full-Stack Engineer",
+      en: "System Architect & Full-Stack Engineer",
+    },
+    scope: {
+      id: "Kiosk Tap RFID, Validasi Jam Sesi, Rekap Otomatis, Analisis PO Katering",
+      en: "RFID Tap Kiosk, Session-Window Validation, Auto Recap, Catering PO Analytics",
+    },
+    screenshots: [
+      {
+        src: "/screenshots/coupon-after-kiosk.jpg",
+        label: { id: "Sesudah · Kiosk Tap RFID", en: "After · RFID Tap Kiosk" },
+        caption: {
+          id: "Unit Kiosk Tap RFID Mandiri yang berdiri di kantin pabrik — monitor vertikal + pembaca ID Card RFID + box rakitan Carpenter internal.",
+          en: "Self-service RFID tap kiosk running live in the factory canteen — vertical display, RFID card reader, and custom in-house carpenter housing.",
+        },
+        urlBar: "intranet/kupon-rfid/kiosk",
+        kind: "live",
+        fit: "contain",
+      },
+      {
+        src: "/screenshots/coupon-before-paper.jpg",
+        label: { id: "Sebelum · Kupon Kertas HVS", en: "Before · Cut Paper Coupon" },
+        caption: {
+          id: "Kupon makan kertas HVS lama yang anonim, mudah dioper, dan harus dipotong serta dihitung manual setiap bulan.",
+          en: "Legacy cut HVS paper meal slip that was anonymous, easily passed around, and counted manually each month.",
+        },
+        urlBar: "before/paper-coupon",
+        kind: "live",
+        fit: "contain",
+      },
+    ],
+    stack: [
+      "Web App (Intranet)",
+      "USB RFID Reader",
+      "Session-Window Validation",
+      "PostgreSQL / SQL",
+      "Automated Dept Recap",
+      "Internal Linux Server",
+    ],
+    problem: {
+      headline: {
+        id: "PO katering dipatok tanpa data kehadiran riil, kupon kertas mudah dioper, dan rekap sobekan menyita waktu admin.",
+        en: "Catering POs ran blind without real attendance data, paper slips changed hands freely, and stub-counting burned admin hours.",
+      },
+      narrative: {
+        id: "Di ruang makan khusus, PO katering Sesi 1 sebelumnya selalu dipatok pada angka tetap setiap hari tanpa data kehadiran aktual. Setiap bulan admin harus mencetak dan memotong ratusan lembar kertas HVS menjadi kupon, lalu tim Personalia dan PIC kantin menghitung manual tumpukan sobekan kertas untuk mencocokkan tagihan vendor.",
+        en: "In the special dining room, Session 1 catering orders were placed at a fixed daily quota with no actual attendance baseline. Every month, admins printed and cut hundreds of paper vouchers, while HR and canteen staff manually counted torn paper stubs to verify vendor billing.",
+      },
+      painPoints: [
+        {
+          id: "PO katering harian dipatok tetap tanpa basis data konsumsi aktual sehingga rutin terjadi kelebihan porsi.",
+          en: "Daily catering POs stayed fixed without an actual attendance baseline, creating recurring over-ordering.",
+        },
+        {
+          id: "Kupon kertas bersifat anonim dan mudah dioper ke orang lain saat pemiliknya tidak makan.",
+          en: "Anonymous paper vouchers were easily passed to others whenever the assigned employee skipped a meal.",
+        },
+        {
+          id: "Proses cetak, potong, distribusi, dan hitung manual sobekan kupon menghabiskan ~20 jam kerja admin setiap bulan.",
+          en: "Printing, cutting, distributing, and counting paper stubs burned ~20 hours of cross-department admin time every month.",
+        },
+      ],
+    },
+    task: {
+      headline: {
+        id: "Mengukur konsumsi makan secara akurat per ID Card, menghilangkan kupon kertas, dan memangkas pemborosan PO tanpa membuat karyawan kekurangan makanan.",
+        en: "Measure actual meal attendance per personal ID card, eliminate paper vouchers, and trim PO waste without ever running short of meals.",
+      },
+      narrative: {
+        id: "Targetnya membangun mekanisme tap mandiri yang cepat dipakai di jam makan siang, tidak menambah antrean, terikat langsung ke ID Card karyawan, serta menghasilkan data kehadiran akurat sebagai dasar revisi PO — lalu menyiapkan ekspansi ke ruang makan reguler (400+ karyawan).",
+        en: "The goal was a fast self-service tap flow during lunch rushes that avoided queues, bound meal rights to each personal ID card, produced indisputable daily headcount data to right-size vendor POs, and scaled cleanly to the 400+ employee regular dining hall in Phase 2.",
+      },
+      goals: [
+        {
+          id: "Terapkan aturan ketat 1 tap/sesi per ID Card pribadi dengan validasi jam sesi otomatis.",
+          en: "Enforce strict 1-tap-per-session rules tied to personal RFID ID cards with automatic session-window checks.",
+        },
+        {
+          id: "Kumpulkan data tap aktual sebagai dasar objektif menurunkan kuota PO sambil tetap menjaga buffer aman di atas angka puncak.",
+          en: "Collect live tap data to objectively right-size daily POs while keeping a comfortable safety buffer above peak demand.",
+        },
+        {
+          id: "Sediakan rekap otomatis per departemen & sesi untuk menggantikan proses hitung kertas bulanan.",
+          en: "Deliver automated per-department and per-session recaps to replace manual paper counting.",
+        },
+      ],
+    },
+    solution: {
+      headline: {
+        id: "Kiosk tap mandiri pakai ID Card RFID pribadi — 1 tap per sesi, nol kertas, dan penyesuaian PO berbasis data aktual.",
+        en: "Self-service RFID ID card tapping — 1 tap per session, zero paper, and PO sizing backed by live tap data.",
+      },
+      narrative: {
+        id: "Saya membangun sistem Kiosk Tap RFID Mandiri yang berjalan di server intranet internal. Karyawan cukup menempelkan ID Card RFID pribadinya di titik makan; sistem memvalidasi jam sesi dan memastikan kuota hanya berlaku 1 tap/sesi per ID Card. Dari data tap riil periode observasi awal, terlihat selisih signifikan antara kuota PO lama dengan konsumsi puncak harian — menjadi dasar objektif memangkas PO harian ~14% sambil tetap menyisakan buffer aman di atas angka puncak.",
+        en: "I built a self-service RFID tap kiosk hosted on our internal Linux server. Employees tap their personal RFID ID card at the dining entrance; the system validates the active meal window and enforces a strict 1-tap-per-session lock per card. Live observation data revealed a clear gap between legacy fixed orders and peak actual attendance — giving management hard evidence to trim daily POs by ~14% while preserving a safe buffer above peak demand.",
+      },
+      keyDecisions: [
+        {
+          id: "Validasi jam sesi otomatis dan kunci 1 tap/sesi yang melekat langsung ke ID Card pribadi untuk menutup celah oper kupon liar.",
+          en: "Automatic session-time validation and 1-tap/session binding to each personal RFID ID card to eliminate unauthorized voucher hand-offs.",
+        },
+        {
+          id: "Penyesuaian PO harian (~14% lebih ramping) berbasis data tap aktual sambil menjaga buffer aman di atas konsumsi puncak.",
+          en: "Data-backed daily PO reduction (~14% leaner) based on live tap logs while preserving a safety buffer above peak demand.",
+        },
+        {
+          id: "Rekapitulasi otomatis per divisi dan per sesi langsung siap untuk verifikasi tagihan katering tanpa kertas.",
+          en: "Automated per-department and per-session summaries ready for instant vendor invoice checks with zero paper stubs.",
+        },
+        {
+          id: "Roadmap Fase 2 disiapkan untuk ruang makan reguler (400+ karyawan) guna memetakan pola konsumsi harian dan optimasi lanjutan.",
+          en: "Phase 2 roadmap designed for the regular dining hall (400+ employees) to map daily consumption patterns and unlock further savings.",
+        },
+      ],
+    },
+    benefits: {
+      headline: {
+        id: "Terbukti menghemat ~IDR 87.400.000/tahun pada Fase 1, dengan potensi tambahan > IDR 100.000.000/tahun di Fase 2.",
+        en: "Proven ~IDR 87,400,000/year savings in Phase 1, with > IDR 100,000,000/year additional upside in Phase 2.",
+      },
+      narrative: {
+        id: "Sistem berjalan 100% stabil di operasional harian. Gabungan efisiensi PO katering, eliminasi kertas & tinta kupon, serta penghematan ~20 jam/bulan waktu admin menghasilkan total dampak terukur sekitar IDR 87.400.000 per tahun hanya dari Fase 1.",
+        en: "Running 100% live in daily plant operations. Combined savings from right-sized catering POs, eliminated paper/ink printing, and ~20 hours/month of reclaimed admin time deliver ~IDR 87,400,000 in verified annual value from Phase 1 alone.",
+      },
+      metrics: [
+        {
+          value: "~IDR 87,400,000",
+          label: { id: "Penghematan / Tahun", en: "Annual Savings" },
+          detail: {
+            id: "Gabungan efisiensi PO katering, eliminasi kertas/tinta, dan penghematan ~20 jam/bln waktu admin.",
+            en: "Combined catering PO optimization, paper/ink elimination, and ~20 hrs/mo reclaimed admin time.",
+          },
+        },
+        {
+          value: "~14% PO Cut",
+          label: { id: "Optimasi PO Harian", en: "Daily PO Right-Sizing" },
+          detail: {
+            id: "Penyesuaian kuota harian berbasis data tap aktual sambil menjaga buffer aman di atas peak.",
+            en: "Data-backed daily quota reduction while keeping a safety buffer above peak attendance.",
+          },
+        },
+        {
+          value: "> IDR 100,000,000",
+          label: { id: "Potensi Fase 2 / Thn", en: "Phase 2 Annual Upside" },
+          detail: {
+            id: "Proyeksi ekspansi ke ruang makan reguler (400+ karyawan & eliminasi ribuan kupon kertas/bln).",
+            en: "Projected rollout to the regular dining hall (400+ staff & thousands of monthly paper slips).",
+          },
+        },
+      ],
+      outcomes: [
+        {
+          id: "Penghematan langsung bulanan dari pemangkasan ~14% porsi PO berlebih tanpa pernah kekurangan makanan.",
+          en: "Direct recurring monthly cash savings from trimming ~14% excess daily catering orders with zero meal shortages.",
+        },
+        {
+          id: "Menghilangkan cetak & potong ribuan kupon kertas setiap bulan di ruang makan khusus.",
+          en: "Eliminated printing and cutting thousands of paper vouchers every month in the special dining room.",
+        },
+        {
+          id: "Menghemat ~20 jam kerja/bulan lintas tim Personalia, admin departemen, dan PIC kantin.",
+          en: "Reclaimed ~20 work hours/month across HR, department admins, and canteen coordinators.",
+        },
+      ],
+    },
+    architecture: [
+      {
+        layer: "01 · Self-Service RFID Kiosk",
+        tech: "USB RFID Reader + Audio Feedback",
+        detail: {
+          id: "Terminal tap mandiri membaca UID ID Card karyawan dalam hitungan milidetik dengan umpan balik suara jelas.",
+          en: "Self-service terminal reads employee RFID UIDs in milliseconds with instant audio confirmation.",
+        },
+      },
+      {
+        layer: "02 · Session & Anti-Duplicate Engine",
+        tech: "Time-Window Rules + 1-Tap Lock",
+        detail: {
+          id: "Memvalidasi jam sesi makan aktif dan mengunci transaksi agar 1 kartu hanya bisa tap 1 kali per sesi.",
+          en: "Enforces active session schedules and locks each card to strictly one meal tap per session.",
+        },
+      },
+      {
+        layer: "03 · Automated Catering Ledger",
+        tech: "Intranet DB + Dept/Session Export",
+        detail: {
+          id: "Menyusun rekap otomatis per departemen dan tren harian untuk dasar penentuan PO katering.",
+          en: "Compiles per-department summaries and daily attendance curves for accurate vendor PO planning.",
+        },
+      },
+    ],
+  },
+  {
+    index: "02",
     slug: "e-form-workflow",
-    year: "2025",
+    year: "2026",
     category: "software",
     categoryLabel: {
       id: "Sistem Internal",
@@ -77,755 +302,665 @@ export const PROJECTS: CaseStudy[] = [
     },
     diagramType: "eform",
     title: {
-      id: "E-Form & Digital Approval Engine",
-      en: "E-Form & Digital Approval Engine",
+      id: "Standardisasi Formulir Persetujuan & Sentralisasi Arsip",
+      en: "Approval Form Builder & Centralized Archive",
     },
     subtitle: {
-      id: "Digitalisasi pengajuan operasional dan persetujuan berjenjang tanpa kertas",
-      en: "Paperless operational requests and multi-tier approval automation",
+      id: "Aplikasi web Dual-Panel untuk 18+ formulir resmi, hitung pajak otomatis, lampiran terpusat, dan cetak A4 siap tanda tangan basah",
+      en: "Dual-panel web builder standardizing 18+ official forms with auto tax math, centralized attachments, and crisp A4 printing",
     },
     oneLiner: {
-      id: "Mengganti tumpukan formulir kertas dan follow-up chat manual menjadi alur persetujuan digital yang terlacak penuh.",
-      en: "Replaced paper request forms and ad-hoc chat follow-ups with a fully auditable multi-stage approval workflow.",
+      id: "Menyeragamkan 18+ form (Approval, Kas Bon, PO, Surat Jalan, Lembur, Perbaikan GA) dengan preview A4 live, kalkulasi PPN 11%/PPh 23 otomatis, dan cari arsip audit < 10 detik.",
+      en: "Standardized 18+ factory forms (Approval, Petty Cash, PO, Delivery Note, Overtime, GA Repair) with live A4 preview, auto PPN 11%/PPh 23 math, and < 10s audit search.",
     },
     highlightTag: {
-      id: "100% Paperless · Approval Real-Time",
-      en: "100% Paperless · Real-Time Tracking",
+      id: "18+ Template · Audit < 10 Detik · Trial 90%",
+      en: "18+ Templates · < 10s Audit · 90% Trial",
     },
     role: {
       id: "System Architect & Full-Stack Developer",
       en: "System Architect & Full-Stack Developer",
     },
     scope: {
-      id: "Workflow Engine, RBAC, Audit Trail, PDF Generator",
-      en: "Workflow Engine, RBAC, Audit Trail, PDF Generator",
+      id: "Dual-Panel Builder, Auto PPN 11%/PPh 23 & Terbilang, Arsip Lampiran, Cetak A4",
+      en: "Dual-Panel Builder, Auto PPN 11%/PPh 23 & Words, Attachment Vault, A4 Print",
     },
     screenshots: [
       {
-        src: "/screenshots/eform-main.png",
-        label: { id: "Portal Pengajuan", en: "Requests Portal" },
+        src: "/screenshots/eform-after-builder.png",
+        label: { id: "Sesudah · Dual-Panel Builder", en: "After · Dual-Panel Builder" },
         caption: {
-          id: "Antrean pengajuan lintas divisi lengkap dengan indikator progres approval berjenjang dan SLA real-time.",
-          en: "Cross-department submission queue with live multi-tier approval progress and SLA visibility.",
+          id: "Aplikasi Web Approval Form Builder: input terstruktur di kiri, preview cetak A4 presisi di kanan, log pengajuan, dan 1-klik Cetak / PDF.",
+          en: "Live Dual-Panel Approval Form Builder: structured inputs on the left, exact A4 print layout on the right, submission logs, and 1-click Print / PDF.",
         },
-        urlBar: "intranet.internal/eform",
-        kind: "interface",
+        urlBar: "intranet/approval-form/builder",
+        kind: "live",
+        fit: "contain",
       },
       {
-        src: "/screenshots/eform-detail.png",
-        label: { id: "Detail & Audit Trail", en: "Detail & Audit Trail" },
+        src: "/screenshots/eform-before-excel.png",
+        label: { id: "Sebelum · Cetak Excel Manual", en: "Before · Manual Excel Print" },
         caption: {
-          id: "Detail dokumen bernomor otomatis beserta riwayat persetujuan permanen (timestamp & aktor) dan ekspor PDF terverifikasi.",
-          en: "Auto-numbered request detail with immutable actor/timestamp approval history and verified PDF export.",
+          id: "Formulir persetujuan lama di Excel yang rentan salah margin/skala cetak, rumus pajak tertimpa, dan lampiran tersimpan terpisah.",
+          en: "Legacy Excel approval template prone to broken print scaling, overwritten tax formulas, and disconnected quotation attachments.",
         },
-        urlBar: "intranet.internal/eform/EF-2025-0412",
-        kind: "interface",
+        urlBar: "before/excel-approval-form",
+        kind: "live",
+        fit: "contain",
       },
     ],
     stack: [
-      "Next.js",
+      "Next.js / React",
       "TypeScript",
-      "Role-Based Access",
-      "PostgreSQL",
-      "Workflow State Machine",
-      "PDF Export",
+      "Dual-Panel A4 Engine",
+      "Auto PPN 11% & PPh 23",
+      "Central Attachment DB",
+      "Audit Submission Log",
     ],
     problem: {
       headline: {
-        id: "Formulir tercecer, tanda tangan menumpuk di meja, dan tidak ada yang tahu status pengajuan.",
-        en: "Lost paper slips, signatures stalled on desks, and zero visibility into request status.",
+        id: "Format Excel/Word beda-beda, tabel sering terpotong saat print, rumus pajak tertimpa, dan lampiran tercecer.",
+        en: "Inconsistent Excel/Word layouts, clipped printouts, overwritten tax formulas, and scattered quotation attachments.",
       },
       narrative: {
-        id: "Pengajuan rutin antar divisi — mulai dari permintaan barang, izin kerja/lembur, permintaan support IT, hingga persetujuan GA & Finance — sebelumnya mengandalkan formulir cetak atau pesan chat yang tidak terstruktur. Pemohon sering harus mengejar tanda tangan secara fisik dari satu ruangan ke ruangan lain, sementara saat audit internal tim harus membongkar ordner manual satu per satu.",
-        en: "Cross-departmental requests — equipment requisitions, overtime/leave permits, IT tickets, and GA/Finance sign-offs — relied on printed forms and scattered chat threads. Requesters chased physical signatures across rooms, approvals stalled whenever a manager was offsite, and internal audits meant digging through physical binders.",
+        id: "Setiap departemen sebelumnya membuat formulir persetujuan secara manual di Excel atau Word. Layout sering berubah, tabel terpotong lintas halaman saat cetak A4, rumus total dan PPN/PPh rawan tertimpa, nomor dokumen sering ganda/loncat, dan lampiran quotation atau invoice disimpan terpisah di komputer masing-masing.",
+        en: "Departments previously drafted approval forms manually in Excel and Word. Layouts drifted, tables clipped across printed A4 pages, overwritten spreadsheet formulas caused subtotal/tax errors, manual numbering produced duplicates or gaps, and supporting quotations/invoices sat scattered across personal folders.",
       },
       painPoints: [
         {
-          id: "Siklus persetujuan memakan waktu 2–4 hari kerja karena approver sering di lapangan atau beda shift.",
-          en: "Approval turnaround took 2–4 business days when approvers were onsite or across shifts.",
+          id: "Format form manual di Excel/Word tidak seragam dan margin tabel sering terpotong saat dicetak ke kertas A4.",
+          en: "Manual Excel/Word forms varied across staff and regularly broke margins when printed to A4.",
         },
         {
-          id: "Formulir fisik rentan hilang, tidak terbaca, atau terisi tidak lengkap sebelum masuk ke bagian eksekusi.",
-          en: "Physical forms were frequently misplaced, illegible, or submitted with missing mandatory fields.",
+          id: "Rumus Excel mudah tertimpa sehingga memicu salah hitung total anggaran, PPN 11%, maupun PPh 23.",
+          en: "Overwritten Excel formulas caused miscalculated subtotals, PPN 11%, and PPh 23 withholding amounts.",
         },
         {
-          id: "Tidak ada riwayat timestamp siapa menyetujui, menolak, atau merevisi dokumen pada jam berapa.",
-          en: "No reliable audit history showing who approved, rejected, or revised a document and when.",
+          id: "Penomoran manual rawan ganda/loncat, dan lampiran quotation/invoice sulit dicari saat audit.",
+          en: "Manual document numbering caused duplicates/gaps, while scattered attachments slowed down audits.",
+        },
+      ],
+    },
+    task: {
+      headline: {
+        id: "Menyeragamkan 18+ formulir resmi, mengunci perhitungan pajak, dan memusatkan arsip — tanpa memaksa perubahan tanda tangan basah di Fase 1.",
+        en: "Standardize 18+ official forms, lock tax calculations, and centralize attachments — while preserving wet-signature A4 SOPs in Phase 1.",
+      },
+      narrative: {
+        id: "Saya ditugaskan merancang aplikasi internal bersama tim GA yang bisa langsung dipakai sehari-hari tanpa mengganggu prosedur persetujuan direksi yang masih mewajibkan cetakan A4 bertanda tangan basah, sambil membangun fondasi log & arsip digital menuju Fase 2 paperless.",
+        en: "Working alongside GA, I needed to ship an intranet tool staff could adopt immediately without breaking management's existing A4 wet-signature SOPs — while building a centralized archive and audit log ready for Phase 2 paperless approvals.",
+      },
+      goals: [
+        {
+          id: "Satukan 18+ template resmi (Approval, Kas Bon, PO, Surat Jalan, Lembur, Perbaikan GA, dll) dalam satu format cetak A4 presisi.",
+          en: "Unify 18+ official templates (Approval, Petty Cash, PO, Delivery Note, Overtime, GA Repair, etc.) into crisp A4 layouts.",
         },
         {
-          id: "Rekap bulanan harus diketik ulang secara manual ke Excel oleh admin.",
-          en: "Monthly summaries had to be manually re-keyed into Excel by administrative staff.",
+          id: "Otomatiskan hitung subtotal, PPN 11%, PPh 23, terbilang, dan penomoran dokumen agar 0% salah rumus.",
+          en: "Automate subtotals, PPN 11%, PPh 23, spelled-out totals (terbilang), and numbering for 0% math errors.",
+        },
+        {
+          id: "Simpan lampiran quotation/invoice bersama record form di database agar pencarian dokumen audit selesai dalam < 10 detik.",
+          en: "Store quotations and invoices alongside each form record so audit lookups take under 10 seconds.",
         },
       ],
     },
     solution: {
       headline: {
-        id: "Satu portal E-Form dengan validasi ketat, routing persetujuan otomatis, dan rekam jejak permanen.",
-        en: "A unified E-Form portal with strict schema validation, automated routing, and immutable audit logs.",
+        id: "Web Approval Form Builder Dual-Panel: input kiri, preview A4 kanan, hitung pajak otomatis, dan lampiran menyatu di database.",
+        en: "A dual-panel web builder: structured input on the left, crisp A4 preview on the right, locked tax math, and unified attachment storage.",
       },
       narrative: {
-        id: "Saya merancang platform E-Form berbasis web yang memodelkan setiap jenis pengajuan sebagai state machine yang terukur. Saat pengguna mengisi form, sistem memvalidasi kelengkapan input dan lampiran sejak awal, lalu meneruskannya otomatis ke rantai approver sesuai departemen dan batas wewenang (Requester → Supervisor → Manager → Eksekutor).",
-        en: "I designed a web-based E-Form platform modeling every request type as a deterministic state machine. Submissions validate required fields and attachments up front, then automatically route through the configured authority chain (Requester → Supervisor → Manager → Fulfillment).",
+        id: "Bersama tim GA, saya membangun Web Approval Form Builder yang menampung 18+ template resmi (Approval, Kas Bon, PO, Surat Jalan, Lembur, Perbaikan GA, dll). Pengguna mengisi data di panel kiri sambil melihat pratinjau cetak A4 persis aslinya di panel kanan — satu klik langsung tercetak rapi. Pada Fase 1 (sedang trial di GA & IT, progres 90%), dokumen tetap dicetak untuk tanda tangan basah agar adopsi lapangan mulus, sembari menyiapkan Fase 2 menuju alur paperless penuh.",
+        en: "Working alongside GA, I built a Dual-Panel Approval Form Builder housing 18+ standardized templates (Approval, Petty Cash, PO, Delivery Note, Overtime, GA Repair, and more). Staff fill structured fields on the left while watching an exact live A4 preview on the right — ready for crisp 1-click printing. Phase 1 (90% complete, live trial in GA & IT) deliberately keeps printed A4 with wet signatures to match existing plant sign-off rules, paving a smooth path to full paperless approval in Phase 2.",
       },
       keyDecisions: [
         {
-          id: "Routing berbasis peran & departemen sehingga approver cukup membuka tautan di ponsel atau desktop untuk menyetujui atau meminta revisi dengan catatan.",
-          en: "Department- and role-based routing allowing approvers to review, approve, or request revisions from desktop or mobile.",
+          id: "18+ template resmi terstandar (Approval, Kas Bon, PO, Surat Jalan, Lembur, Perbaikan GA, dll) dalam satu aplikasi intranet.",
+          en: "18+ standardized official templates (Approval, Kas Bon, PO, Surat Jalan, Overtime, GA Repair, etc.) inside one intranet app.",
         },
         {
-          id: "Timeline status transparan (Draft → Submitted → Reviewed → Approved → Completed) disertai cap waktu dan identitas approver.",
-          en: "Transparent status timeline (Draft → Submitted → Reviewed → Approved → Completed) with timestamps and actor logs.",
+          id: "Desain Dual-Panel (input di kiri, live preview A4 di kanan) memastikan hasil print selalu presisi 1 klik tanpa atur ulang margin.",
+          en: "Dual-panel UX (form inputs left, live A4 layout right) guaranteeing 1-click print fidelity with zero margin wrestling.",
         },
         {
-          id: "Penomoran dokumen otomatis (auto-numbering) dan cetak PDF terstandar untuk kebutuhan arsip atau lampiran eksternal.",
-          en: "Automatic document numbering and standardized PDF export for external compliance or archiving.",
+          id: "Kalkulasi otomatis subtotal, PPN 11%, PPh 23, dan teks terbilang untuk menekan salah hitung anggaran dan pajak hingga 0%.",
+          en: "Locked automatic calculation for subtotals, PPN 11%, PPh 23, and spelled-out words (terbilang) eliminating tax/total math mistakes.",
         },
         {
-          id: "Hak akses granular (RBAC) memastikan setiap divisi hanya melihat dokumen yang relevan dengan wewenangnya.",
-          en: "Granular RBAC ensuring each department only views records within its authorization boundary.",
+          id: "Lampiran quotation/invoice tersimpan langsung bersama record form di database — pencarian dokumen audit selesai dalam < 10 detik.",
+          en: "Quotation and invoice attachments stored right alongside each form record in the database for sub-10-second audit lookups.",
         },
       ],
     },
     benefits: {
       headline: {
-        id: "Alur birokrasi internal berubah dari hambatan menjadi mesin yang bisa diaudit dalam detik.",
-        en: "Internal paperwork shifted from an operational bottleneck into an auditable workflow.",
+        id: "0% salah hitung pajak/total, format cetak selalu seragam, dan arsip audit ketemu dalam hitungan detik.",
+        en: "Zero tax/total formula errors, uniform print layouts, and audit documents retrieved in under 10 seconds.",
       },
       narrative: {
-        id: "Setelah diadopsi, waktu tunggu tanda tangan turun tajam karena tidak lagi bergantung pada kehadiran fisik di meja. Tim operasional bisa melacak antrean secara mandiri tanpa harus menanyakan status berulang kali, dan pencarian dokumen saat audit cukup lewat filter nomor atau tanggal.",
-        en: "Once deployed, signature wait times dropped sharply because sign-offs no longer waited for physical desk presence. Staff track request progress independently, and audit retrieval became a 5-second search instead of an afternoon binder hunt.",
+        id: "Saat ini sistem berada pada tahap Trial di divisi GA & IT (progres 90%). Manfaat kualitatif langsung terasa dari hilangnya revisi berulang akibat salah rumus atau format berantakan; perhitungan efisiensi nominal Rupiah sengaja ditunda hingga rollout penuh ke seluruh departemen agar berbasis data pemakaian riil.",
+        en: "Currently running in live trial across GA & IT (90% completion). Qualitative gains showed up immediately through zero formula rework and clean printouts; monetary savings quantification is intentionally deferred until plant-wide rollout yields real usage data.",
       },
       metrics: [
         {
-          value: "Menit, bukan hari",
-          label: { id: "Kecepatan Approval", en: "Approval Turnaround" },
+          value: "18+ Form",
+          label: { id: "Template Resmi", en: "Standard Templates" },
           detail: {
-            id: "Persetujuan lintas level bisa diproses langsung dari desktop maupun mobile.",
-            en: "Cross-tier approvals completed directly from desktop or mobile.",
+            id: "Approval, Kas Bon, PO, Surat Jalan, Lembur, Perbaikan GA, dan formulir operasional lainnya.",
+            en: "Approval, Petty Cash, PO, Delivery Note, Overtime, GA Repair, and core plant forms.",
           },
         },
         {
-          value: "0 Dokumen Hilang",
-          label: { id: "Integritas Arsip", en: "Record Integrity" },
+          value: "< 10 Detik",
+          label: { id: "Pencarian Audit", en: "Audit Retrieval" },
           detail: {
-            id: "Setiap pengajuan tersimpan terpusat lengkap dengan lampiran dan histori revisi.",
-            en: "Every submission is centrally archived with attachments and revision history.",
+            id: "Form, log pengajuan, dan lampiran quotation/invoice tersimpan terpusat dalam satu database.",
+            en: "Forms, submission logs, and quotation/invoice files indexed together in one database.",
           },
         },
         {
-          value: "1-Klik Rekap",
-          label: { id: "Efisiensi Admin", en: "Admin Overhead" },
+          value: "0% Salah Rumus",
+          label: { id: "Pajak & Total Otomatis", en: "Auto Tax & Totals" },
           detail: {
-            id: "Menghilangkan input ulang manual ke spreadsheet untuk laporan bulanan.",
-            en: "Eliminated manual re-entry into spreadsheets for monthly reporting.",
+            id: "Subtotal, PPN 11%, PPh 23, dan terbilang dihitung otomatis tanpa risiko rumus tertimpa.",
+            en: "Subtotals, PPN 11%, PPh 23, and terbilang computed automatically without formula drift.",
           },
         },
       ],
       outcomes: [
         {
-          id: "Pengurangan signifikan penggunaan kertas cetak dan biaya penyimpanan arsip fisik.",
-          en: "Substantial reduction in paper printing and physical archive storage.",
+          id: "Penomoran otomatis dan log pengajuan mencegah nomor dokumen ganda maupun loncat.",
+          en: "Auto-numbering and submission logs eliminate duplicate or skipped form numbers.",
         },
         {
-          id: "Transparansi penuh terhadap titik macet (bottleneck) pada tahapan persetujuan tertentu.",
-          en: "Full visibility into where requests stall across approval stages.",
+          id: "Strategi bertahap (Fase 1 tetap cetak A4 + tanda tangan basah → Fase 2 paperless) mempercepat adopsi tanpa gesekan prosedur.",
+          en: "Phased rollout (Phase 1 A4 print + wet signature → Phase 2 paperless) ensures smooth adoption without disrupting plant SOPs.",
         },
         {
-          id: "Siap audit kapan saja berkat audit trail yang mencatat waktu, aktor, dan alasan penolakan/revisi.",
-          en: "Always audit-ready with complete actor, timestamp, and revision reason logs.",
+          id: "Tim GA & IT tidak perlu lagi memburu lampiran quotation di folder terpisah saat pemeriksaan internal.",
+          en: "GA & IT teams no longer chase quotation attachments across disconnected folders during internal reviews.",
         },
       ],
     },
     architecture: [
       {
-        layer: "01 · Form & Validation Layer",
-        tech: "React / TypeScript Schema",
+        layer: "01 · Dual-Panel Template Engine",
+        tech: "React + Live A4 Print Renderer",
         detail: {
-          id: "Validasi sisi klien & server mencegah pengajuan setengah jadi masuk ke antrean approver.",
-          en: "Client and server schema validation prevents incomplete requests from entering the approval queue.",
+          id: "Menyinkronkan form input kiri dengan dokumen A4 kanan secara real-time agar hasil cetak konsisten.",
+          en: "Syncs left-side form fields with an exact A4 print layout on the right for consistent hardcopies.",
         },
       },
       {
-        layer: "02 · Approval State Machine",
-        tech: "RBAC + Escalation Rules",
+        layer: "02 · Tax & Numbering Core",
+        tech: "Auto Subtotal / PPN 11% / PPh 23 / Terbilang",
         detail: {
-          id: "Menentukan rantai persetujuan otomatis berdasarkan jenis form, divisi, dan threshold nilai.",
-          en: "Automatically resolves approval chains by form type, department, and value thresholds.",
+          id: "Mengunci logika perhitungan pajak, pembulatan, konversi terbilang, dan penomoran dokumen otomatis.",
+          en: "Locks tax calculations, rounding, spelled-out currency conversion, and sequential document numbering.",
         },
       },
       {
-        layer: "03 · Audit & Document Vault",
-        tech: "Relational DB + PDF Engine",
+        layer: "03 · Centralized Archive Vault",
+        tech: "Relational DB + Attachment Storage",
         detail: {
-          id: "Menyimpan log perubahan status yang tidak dapat dimodifikasi serta ekspor PDF terverifikasi.",
-          en: "Stores immutable status transition logs and generates verified PDF records on demand.",
-        },
-      },
-    ],
-  },
-  {
-    index: "02",
-    slug: "digital-coupon-system",
-    year: "2025",
-    category: "software",
-    categoryLabel: {
-      id: "Kontrol Operasional",
-      en: "Operational Control",
-    },
-    diagramType: "coupon",
-    title: {
-      id: "Digital Coupon & Voucher Platform",
-      en: "Digital Coupon & Voucher Platform",
-    },
-    subtitle: {
-      id: "Distribusi, validasi QR sekali pakai, dan rekonsiliasi kupon operasional otomatis",
-      en: "Controlled voucher issuance, single-use QR redemption, and automated reconciliation",
-    },
-    oneLiner: {
-      id: "Menutup kebocoran kupon fisik dengan validasi QR real-time, pembatasan kuota otomatis, dan settlement vendor tanpa hitung manual.",
-      en: "Closed physical coupon leakage with real-time QR redemption, automated quota enforcement, and instant vendor settlement.",
-    },
-    highlightTag: {
-      id: "Anti-Duplikasi · Rekonsiliasi Instan",
-      en: "Zero-Duplicate · Instant Settlement",
-    },
-    role: {
-      id: "Full-Stack Engineer",
-      en: "Full-Stack Engineer",
-    },
-    scope: {
-      id: "Token Issuance, QR Scanner Redemption, Quota Rules, Finance Report",
-      en: "Token Issuance, QR Scanner Redemption, Quota Rules, Finance Report",
-    },
-    screenshots: [
-      {
-        src: "/screenshots/coupon-main.png",
-        label: { id: "Konsol Distribusi & Shift", en: "Issuance & Shift Control" },
-        caption: {
-          id: "Pemantauan kuota kupon per shift, feed penukaran langsung, dan ringkasan settlement vendor tanpa selisih.",
-          en: "Live shift quota monitoring, real-time redemption ledger, and zero-variance vendor settlement.",
-        },
-        urlBar: "intranet.internal/coupon/console",
-        kind: "interface",
-      },
-      {
-        src: "/screenshots/coupon-scanner.png",
-        label: { id: "QR Pass & Atomic Lock", en: "QR Pass & Atomic Lock" },
-        caption: {
-          id: "Tampilan kartu kupon QR digital dan terminal operator yang memblokir scan ulang secara atomik (< 2 detik).",
-          en: "Digital QR voucher pass paired with operator scanner terminal rejecting duplicate redemptions atomically.",
-        },
-        urlBar: "intranet.internal/coupon/verify",
-        kind: "interface",
-      },
-    ],
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "Unique QR / Token",
-      "Atomic Redemption",
-      "PostgreSQL",
-      "CSV / Report Export",
-    ],
-    problem: {
-      headline: {
-        id: "Kupon kertas mudah digandakan, kuota sulit dikontrol, dan hitung rekonsiliasi akhir bulan melelahkan.",
-        en: "Paper coupons invited duplication, blurred quota control, and turned month-end reconciliation into manual counting.",
-      },
-      narrative: {
-        id: "Pengelolaan kupon fisik (seperti kupon makan karyawan, kupon operasional shift, atau voucher layanan) sering menghadapi masalah klasik: kertas sobek atau tercecer, risiko klaim ganda, ketidaksinkronan antara jumlah kupon yang dicetak dengan yang ditagihkan vendor, serta proses hitung manual tumpukan sobekan kupon setiap akhir periode.",
-        en: "Managing physical coupons (employee meal vouchers, shift allowances, or promotional passes) suffered from recurring leakage: lost or damaged slips, duplicate claims, mismatches between issued counts and vendor invoices, and tedious manual counting of paper stubs at period close.",
-      },
-      painPoints: [
-        {
-          id: "Rentan pemalsuan, fotokopi, atau penukaran ganda karena tidak ada verifikasi status secara langsung.",
-          en: "Vulnerable to photocopying or double redemption with no live validation check.",
-        },
-        {
-          id: "Sulit menerapkan batas kuota harian/per-shift atau tanggal kedaluwarsa secara disiplin.",
-          en: "Hard to enforce strict daily/shift quotas or automatic expiration rules.",
-        },
-        {
-          id: "Selisih angka antara catatan HR/GA dan tagihan vendor memicu pengecekan ulang manual yang lama.",
-          en: "Discrepancies between internal records and vendor billing triggered slow manual recounts.",
-        },
-      ],
-    },
-    solution: {
-      headline: {
-        id: "Kupon berbasis token unik & QR yang dikunci secara atomik saat pemindaian pertama.",
-        en: "Unique token & QR vouchers locked atomically on the very first scan.",
-      },
-      narrative: {
-        id: "Saya membangun sistem penerbitan dan penukaran kupon digital. Setiap kupon dibuat sebagai token unik dengan aturan masa berlaku, kategori, dan penerima/departemen. Saat ditukarkan di titik layanan, petugas cukup memindai QR — transaksi dikunci secara atomik di database sehingga pemindaian kedua otomatis ditolak dengan alasan yang jelas.",
-        en: "I engineered a digital issuance and redemption platform. Each voucher carries a unique token bound to validity windows, category, and recipient/department rules. At redemption, staff scan the QR code and an atomic database transaction marks it consumed — immediately rejecting any replay or expired token.",
-      },
-      keyDecisions: [
-        {
-          id: "Validasi atomik (single-use lock) di level database untuk mencegah race condition atau penukaran ganda.",
-          en: "Database-level atomic single-use locks preventing race conditions and double redemptions.",
-        },
-        {
-          id: "Alokasi kuota otomatis per periode/shift serta kadaluwarsa otomatis tanpa perlu penarikan kertas fisik.",
-          en: "Automated per-shift/period quota allocation and expiration without physical collection.",
-        },
-        {
-          id: "Dashboard rekonsiliasi real-time yang memisahkan kupon diterbitkan, terpakai, dan kedaluwarsa untuk Finance & Vendor.",
-          en: "Real-time reconciliation ledger separating issued, redeemed, and expired counts for Finance and Vendors.",
-        },
-      ],
-    },
-    benefits: {
-      headline: {
-        id: "Biaya operasional lebih terjaga dan tutup buku vendor selesai tanpa drama selisih.",
-        en: "Tighter operational spend control and dispute-free vendor billing.",
-      },
-      narrative: {
-        id: "Klaim fiktif dan duplikasi berhenti total karena setiap penukaran tercatat dengan stempel waktu dan lokasi/operator. Finance dan vendor melihat angka yang sama persis secara langsung, mengubah proses rekonsiliasi bulanan yang biasanya memakan waktu berjam-jam menjadi ekspor laporan satu klik.",
-        en: "Duplicate and ghost redemptions dropped to zero because every scan logs timestamp and operator identity. Finance and vendors share one source of truth, collapsing hours of stub-counting into a single verified export.",
-      },
-      metrics: [
-        {
-          value: "0% Duplikasi",
-          label: { id: "Validasi Atomik", en: "Atomic Validation" },
-          detail: {
-            id: "Setiap kode hanya dapat ditebus satu kali dan langsung terkunci secara real-time.",
-            en: "Every token can only be redeemed once and locks instantly in real time.",
-          },
-        },
-        {
-          value: "< 2 Detik",
-          label: { id: "Waktu Verifikasi", en: "Scan Verification" },
-          detail: {
-            id: "Pemindaian QR cepat di titik penukaran tanpa antrean panjang.",
-            en: "Instant QR verification at redemption desks without queue buildup.",
-          },
-        },
-        {
-          value: "100% Sinkron",
-          label: { id: "Rekonsiliasi Finance", en: "Finance Reconciliation" },
-          detail: {
-            id: "Angka pemakaian antara operasional dan tagihan vendor tercatat dari sumber yang sama.",
-            en: "Operational usage and vendor billing pull from the exact same immutable ledger.",
-          },
-        },
-      ],
-      outcomes: [
-        {
-          id: "Menghilangkan biaya cetak kupon berkala serta risiko kehilangan stok kupon fisik.",
-          en: "Eliminated recurring printing costs and physical coupon stock loss.",
-        },
-        {
-          id: "Pola pemakaian kupon per jam/shift terlihat jelas sehingga perencanaan stok vendor lebih akurat.",
-          en: "Clear hourly/shift redemption curves enable accurate vendor supply planning.",
-        },
-        {
-          id: "Penerbitan massal untuk ratusan penerima cukup dilakukan sekali klik berdasarkan daftar aktif.",
-          en: "Batch issuance for hundreds of recipients executes in seconds from active rosters.",
-        },
-      ],
-    },
-    architecture: [
-      {
-        layer: "01 · Quota & Issuance Engine",
-        tech: "Batch Generator + Expiry Rules",
-        detail: {
-          id: "Membuat token unik berdasarkan eligibility departemen, shift, dan tanggal aktif.",
-          en: "Generates unique tokens governed by department eligibility, shift windows, and expiry dates.",
-        },
-      },
-      {
-        layer: "02 · Atomic Redemption API",
-        tech: "Transactional Lock + QR Verify",
-        detail: {
-          id: "Memverifikasi validitas dan mengunci status kupon dalam satu transaksi database.",
-          en: "Verifies token validity and commits redemption state inside a single database transaction.",
-        },
-      },
-      {
-        layer: "03 · Settlement Ledger",
-        tech: "Real-Time Aggregation & Export",
-        detail: {
-          id: "Menyajikan laporan pemakaian siap rekonsiliasi bagi tim internal maupun vendor.",
-          en: "Produces settlement-ready summaries shared cleanly across internal finance and vendors.",
+          id: "Menyimpan riwayat form beserta lampiran quotation/invoice agar siap dicari dalam < 10 detik saat audit.",
+          en: "Persists submission logs alongside attached quotations/invoices for sub-10-second audit lookup.",
         },
       },
     ],
   },
   {
     index: "03",
-    slug: "operational-dashboard",
-    year: "2025",
+    slug: "inventory-asset-system",
+    year: "2026",
     category: "software",
     categoryLabel: {
-      id: "Data & Monitoring",
-      en: "Data & Monitoring",
+      id: "Aset & Kepatuhan",
+      en: "Assets & Compliance",
     },
-    diagramType: "dashboard",
+    diagramType: "inventory",
     title: {
-      id: "Executive & Operational Dashboard",
-      en: "Executive & Operational Dashboard",
+      id: "Daelim EAM & Aplikasi Mobile Stock Opname Android",
+      en: "Daelim EAM & Android Mobile Stock Opname",
     },
     subtitle: {
-      id: "Konsolidasi KPI lintas divisi dari spreadsheet terpisah ke satu layar monitoring live",
-      en: "Consolidating fragmented spreadsheets into a single live operational command surface",
+      id: "Integrasi data ~600 aset mesin lintas Exim, Accounting & Maintenance untuk kepatuhan Kawasan Berikat + aplikasi Android SO lapangan",
+      en: "Unifying ~600 factory machine records across Exim, Accounting & Maintenance for Bonded Zone compliance plus an Android field Stock Opname app",
     },
     oneLiner: {
-      id: "Menyatukan metrik operasional, tiket, dan performa harian dalam antarmuka ringkas yang mempercepat pengambilan keputusan.",
-      en: "Unified daily operational KPIs, SLA metrics, and anomaly alerts into a focused decision-making workspace.",
+      id: "Menyatukan data aset 3 departemen (Exim, Accounting, Maintenance) ke satu database EAM + aplikasi Android tim 3 orang untuk foto fisik mesin langsung di lantai produksi.",
+      en: "Unified machine asset records across Exim, Accounting, and Maintenance into one EAM database plus a 3-person Android app capturing live machine photos on the shop floor.",
     },
     highlightTag: {
-      id: "Live KPI · Zero Rekap Manual",
-      en: "Live KPIs · Zero Manual Rollups",
+      id: "Integrasi 3 Dept · Kawasan Berikat · 85% Dev",
+      en: "3-Dept Sync · Bonded Zone · 85% In Dev",
     },
     role: {
-      id: "Product Engineer & Data UI Architect",
-      en: "Product Engineer & Data UI Architect",
+      id: "Full-Stack Systems Engineer (IT & Dept PICs)",
+      en: "Full-Stack Systems Engineer (IT & Dept PICs)",
     },
     scope: {
-      id: "Data Aggregation, Interactive Charts, Drill-Down Filters, Alerting",
-      en: "Data Aggregation, Interactive Charts, Drill-Down Filters, Alerting",
+      id: "Web EAM (Exim/Acc/MTC), Dokumen BC & Depresiasi, QR Tagging, Android Mobile SO",
+      en: "Web EAM (Exim/Acc/MTC), BC Docs & Depreciation, QR Tagging, Android Mobile SO",
     },
     screenshots: [
       {
-        src: "/screenshots/dashboard-main.png",
-        label: { id: "Ringkasan Eksekutif", en: "Executive Overview" },
+        src: "/screenshots/eam-after-dashboard.png",
+        label: { id: "Sesudah · Daelim EAM Live", en: "After · Daelim EAM Live" },
         caption: {
-          id: "Layar komando KPI live yang menggabungkan E-Form SLA, akurasi stok, rekonsiliasi kupon, dan uptime jaringan.",
-          en: "Unified KPI command screen consolidating E-Form SLA, stock accuracy, coupon settlement, and network uptime.",
+          id: "Dashboard Daelim EAM terpadu: 1.302 aset terdaftar (594 mesin, furnitur, perangkat IT), work order, log penyusutan, dan audit trail dalam satu sistem.",
+          en: "Live Daelim EAM dashboard unifying 1,302 assets (594 machines, furniture, IT hardware), work orders, depreciation logs, and audit trails.",
         },
-        urlBar: "intranet.internal/ops-dashboard",
-        kind: "interface",
+        urlBar: "intranet/eam/dashboard",
+        kind: "live",
+        fit: "contain",
       },
       {
-        src: "/screenshots/dashboard-dept.png",
-        label: { id: "Drill-Down Divisi", en: "Department SLA Drill-Down" },
+        src: "/screenshots/eam-before-excel.png",
+        label: { id: "Sebelum · Daftar Mesin Excel", en: "Before · Siloed Excel List" },
         caption: {
-          id: "Perbandingan SLA antar divisi dengan ekspor PDF rapat otomatis dan penghematan waktu rekap mingguan.",
-          en: "Cross-department SLA breakdown with automated management PDF export and saved weekly reporting hours.",
+          id: "Pencatatan daftar mesin lama berbasis file Excel terpisah antar departemen yang rawan tidak sinkron saat audit Kawasan Berikat.",
+          en: "Legacy static equipment spreadsheet tracked separately per department, drifting out of sync ahead of Bonded Zone audits.",
         },
-        urlBar: "intranet.internal/ops-dashboard/departments",
-        kind: "interface",
+        urlBar: "before/equipment-excel",
+        kind: "live",
+        fit: "contain",
       },
     ],
     stack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "SQL Views",
-      "Interactive Telemetry",
-      "Role-Scoped Views",
+      "Web EAM",
+      "Android Mobile SO App",
+      "QR Code Tagging",
+      "BC Customs Docs",
+      "Work Order & Audit Trail",
+      "Relational DB",
     ],
     problem: {
       headline: {
-        id: "Keputusan manajemen selalu terlambat seminggu karena menunggu rekap Excel manual.",
-        en: "Leadership decisions lagged by a week while teams compiled manual Excel rollups.",
+        id: "Data aset terpisah di 3 Excel departemen — rawan tidak sinkron dan berisiko sanksi audit Kawasan Berikat.",
+        en: "Asset records lived in three separate departmental spreadsheets — drifting out of sync and creating Bonded Zone customs audit risk.",
       },
       narrative: {
-        id: "Data penting perusahaan tersebar di berbagai file spreadsheet, log aplikasi internal, dan laporan harian tiap bagian. Setiap menjelang rapat evaluasi, staf harus menyalin dan menggabungkan data secara manual — proses yang bukan hanya menyita waktu berjam-jam, tetapi juga rawan salah rumus dan membuat anomali lapangan baru diketahui setelah dampaknya membesar.",
-        en: "Operational metrics lived across isolated Excel workbooks, internal logs, and daily shift reports. Before every review meeting, staff spent hours copy-pasting tables together — introducing formula drift and surfacing operational bottlenecks days after they had already compounded.",
+        id: "Exim (dokumen BC), Accounting (invoice & depresiasi), dan Maintenance (fisik ~600 mesin) sebelumnya mencatat aset di file Excel masing-masing. Mesin baru, mutasi lokasi, perbaikan, atau scrap kerap tidak ter-update lintas divisi — berbahaya bagi status Kawasan Berikat saat audit Bea Cukai — sementara Stock Opname akhir tahun memakan waktu lama karena input ulang dari bundel kertas ke Excel.",
+        en: "Exim (BC customs documents), Accounting (invoices and depreciation), and Maintenance (physical ~600 plant machines) each maintained siloed Excel files. New units, line moves, repairs, or scrap rarely synced across teams — exposing a Bonded Zone facility to Customs audit penalties — while annual Stock Opname dragged on due to paper clipboards and manual re-typing.",
       },
       painPoints: [
         {
-          id: "Keterlambatan informasi (reporting lag) membuat tindakan korektif selalu bersifat reaktif.",
-          en: "Reporting lag forced management into reactive firefighting instead of early intervention.",
+          id: "Exim, Accounting, dan Maintenance menyimpan daftar aset di spreadsheet masing-masing dengan penamaan yang sering berbeda.",
+          en: "Exim, Accounting, and Maintenance maintained separate spreadsheets with mismatched naming and counts.",
         },
         {
-          id: "Versi angka antar departemen sering berbeda karena definisi rumus manual tidak seragam.",
-          en: "Conflicting numbers across departments caused by inconsistent manual spreadsheet formulas.",
+          id: "Sebagai Kawasan Berikat, selisih fisik mesin vs dokumen BC berisiko sanksi denda saat pemeriksaan Bea Cukai.",
+          en: "As a Bonded Zone facility, physical-vs-BC discrepancies carry real penalty risks during Customs audits.",
         },
         {
-          id: "Sulit melakukan drill-down dari ringkasan eksekutif ke transaksi detail saat rapat berlangsung.",
-          en: "Impossible to drill down from high-level totals into underlying operational records during reviews.",
+          id: "Stock Opname akhir tahun lambat karena tim lapangan membawa bundel kertas lalu mengetik ulang ratusan baris ke Excel.",
+          en: "Year-end Stock Opname was slow and error-prone due to paper sheets and manual spreadsheet re-entry.",
+        },
+      ],
+    },
+    task: {
+      headline: {
+        id: "Menyatukan satu sumber kebenaran aset untuk 3 departemen sekaligus mendigitalisasi Stock Opname langsung di lantai produksi.",
+        en: "Establish one authoritative asset database across 3 departments and digitize physical Stock Opname right on the shop floor.",
+      },
+      narrative: {
+        id: "Bersama PIC dari Exim, Accounting, dan Maintenance, target utamanya menjembatani tiga sudut pandang data yang berbeda (kepabeanan, keuangan, dan teknis lapangan) ke satu sistem EAM, serta melengkapinya dengan aplikasi Android agar tim SO 3 orang bisa memotret fisik mesin dan mencocokkan nama aset langsung di tempat.",
+        en: "Working with PICs from Exim, Accounting, and Maintenance, the goal was to reconcile three distinct departmental views (customs, finance, and floor engineering) into one EAM database and equip a 3-person field team with an Android app for live photo capture and asset-name matching.",
+      },
+      goals: [
+        {
+          id: "Satukan kode BC, nomor invoice, depresiasi, work order, riwayat servis, dokumen pendukung, dan QR Code per aset dalam satu database.",
+          en: "Combine BC codes, invoices, depreciation, work orders, repair logs, document uploads, and QR tags per asset.",
+        },
+        {
+          id: "Hilangkan ketik ulang Stock Opname dari kertas ke Excel lewat aplikasi Android langsung di lantai produksi.",
+          en: "Eliminate paper-to-Excel Stock Opname re-entry via an Android app built for the shop floor.",
+        },
+        {
+          id: "Jaga kesiapan audit Bea Cukai Kawasan Berikat dengan audit trail dan bukti foto fisik setiap mesin.",
+          en: "Maintain Bonded Zone Customs audit readiness with full audit trails and archived physical machine photos.",
         },
       ],
     },
     solution: {
       headline: {
-        id: "Satu sumber kebenaran real-time dengan hierarki metrik yang jernih dan bisa ditelusuri.",
-        en: "One live source of truth with calm visual hierarchy and instant drill-down.",
+        id: "Satu Web EAM lintas 3 departemen ditambah aplikasi Android Stock Opname yang dipakai langsung tim 3 orang di lantai produksi.",
+        en: "One cross-department Web EAM paired with an Android Stock Opname app used directly on the production floor by a 3-person team.",
       },
       narrative: {
-        id: "Saya merancang dashboard terpusat yang menarik data langsung dari sumber transaksional (E-Form, Inventaris, Kupon, & log operasional) melalui lapisan agregasi yang terstandar. Alih-alih menjejali layar dengan puluhan grafik hiasan, setiap panel didesain menjawab pertanyaan spesifik: apa yang sehat, apa yang melewati ambang batas, dan item mana yang butuh tindakan hari ini.",
-        en: "I designed a centralized dashboard pulling directly from transactional sources (E-Forms, Inventory, Coupons, and operational logs) through standardized aggregation queries. Instead of vanity charts, each view answers three direct questions: what is healthy, what crossed a threshold, and what needs action today.",
+        id: "Bersama PIC dari Exim, Accounting, dan Maintenance, saya membangun Daelim EAM (progres 85% pengembangan) sebagai satu sumber data aset terpadu: kode BC, nomor invoice, nilai depresiasi, work order, riwayat perbaikan, upload dokumen per aset, audit trail, hingga QR Code tagging otomatis. Untuk verifikasi lapangan, kami melengkapinya dengan aplikasi Android Mobile SO yang dipakai langsung oleh tim 3 orang berkeliling lantai produksi — mencocokkan penamaan Maintenance vs Accounting sekaligus memotret kondisi fisik mesin langsung ke sistem.",
+        en: "Collaborating with PICs from Exim, Accounting, and Maintenance, I am building Daelim EAM (85% complete) as one authoritative asset database holding BC codes, invoice numbers, depreciation, work orders, repair logs, per-asset document uploads, audit trails, and automatic QR code generation. For shop-floor audits, I paired it with an Android Mobile Stock Opname app run by a 3-person field team walking the production floor to reconcile Maintenance vs. Accounting asset names and capture live physical machine photos straight into the database.",
       },
       keyDecisions: [
         {
-          id: "Hirarki tiga lapis: Ringkasan Eksekutif (KPI utama) → Tren Perbandingan Periode → Tabel Drill-Down item bermasalah.",
-          en: "Three-tier visual hierarchy: Executive KPIs → Period-over-Period Trends → Actionable Exception Tables.",
+          id: "Satu database EAM terpadu menghubungkan perspektif Exim (dokumen BC), Accounting (invoice & depresiasi), dan Maintenance (fisik & work order).",
+          en: "Single unified EAM schema bridging Exim (BC filings), Accounting (invoices/depreciation), and Maintenance (physical state & work orders).",
         },
         {
-          id: "Filter cepat lintas rentang tanggal, departemen, dan status tanpa reload halaman yang berat.",
-          en: "Instant filtering across date windows, departments, and status states without clunky page reloads.",
+          id: "Upload dokumen pendukung per aset dan generate QR Code tagging otomatis untuk identitas unik tiap mesin.",
+          en: "Per-asset document attachment storage and automated QR code tagging giving every machine a verified physical ID.",
         },
         {
-          id: "Penanda ambang batas otomatis (threshold indicator) untuk mendeteksi antrean menumpuk, stok menipis, atau penurunan SLA.",
-          en: "Automated threshold indicators highlighting backlog spikes, low-stock items, or SLA drift.",
+          id: "Aplikasi Mobile SO Android dipakai tim 3 orang langsung di lantai produksi untuk input lapangan, matching nama Maintenance vs Accounting, dan foto fisik mesin.",
+          en: "Android Mobile SO app operated by a 3-person field team on the factory floor for live matching and direct physical machine photography.",
+        },
+        {
+          id: "Eliminasi total re-entry manual dari kertas ke Excel sehingga konsolidasi laporan Stock Opname akhir tahun jauh lebih cepat dan akurat.",
+          en: "Eliminated paper-to-Excel manual re-entry, drastically accelerating year-end Stock Opname consolidation.",
         },
       ],
     },
     benefits: {
       headline: {
-        id: "Rapat operasional lebih singkat, fokus pada solusi, bukan lagi berdebat soal angka siapa yang benar.",
-        en: "Shorter operational reviews focused on action rather than debating whose spreadsheet is right.",
+        id: "Mitigasi risiko sanksi Bea Cukai, foto fisik mesin langsung terarsip, dan Stock Opname tanpa ketik ulang.",
+        en: "Lower Bonded Zone audit exposure, live machine photo evidence archived on site, and zero manual SO re-entry.",
       },
       narrative: {
-        id: "Manajemen kini memantau denyut operasional kapan saja tanpa menunggu akhir minggu. Jam kerja yang sebelumnya habis untuk membuat laporan berulang dialihkan ke perbaikan proses di lapangan.",
-        en: "Leadership monitors operational health anytime without waiting for Friday reports. Hours previously burned assembling slides and spreadsheets are reclaimed for actual process improvement.",
+        id: "Pada uji pelaksanaan Stock Opname lapangan terakhir, tim 3 orang membawa ponsel/tablet langsung keliling line produksi untuk mencocokkan nama mesin dan mengambil foto fisik tanpa lagi menumpuk lembar kertas. Seluruh perubahan tercatat dalam satu audit trail yang menjaga keselarasan Exim, Accounting, dan Maintenance.",
+        en: "During the latest floor Stock Opname run, a 3-person team walked production lines with phones/tablets matching machine names and snapping physical photos with zero paper stacks. Every record updates one shared audit trail keeping Exim, Accounting, and Maintenance aligned.",
       },
       metrics: [
         {
-          value: "Real-Time",
-          label: { id: "Visibilitas Data", en: "Data Freshness" },
+          value: "3 Dept → 1 DB",
+          label: { id: "Integrasi Lintas Divisi", en: "Cross-Dept Unification" },
           detail: {
-            id: "Data operasional tersinkronisasi langsung tanpa jeda rekap mingguan.",
-            en: "Operational metrics reflect live system activity without weekly manual lags.",
+            id: "Menyatukan Exim (BC), Accounting (invoice/depresiasi), dan Maintenance (fisik/WO).",
+            en: "Unites Exim (BC), Accounting (invoices/depreciation), and Maintenance (physical/WO).",
           },
         },
         {
-          value: "1 Sumber",
-          label: { id: "Konsistensi Metrik", en: "Metric Alignment" },
+          value: "Tim 3 Orang",
+          label: { id: "Mobile SO Android", en: "Android Field SO" },
           detail: {
-            id: "Definisi KPI seragam di seluruh divisi sehingga tidak ada lagi perbedaan versi angka.",
-            en: "Single formula definition shared across departments — zero conflicting numbers.",
+            id: "Keliling lantai produksi mencocokkan nama aset & memotret fisik mesin langsung ke sistem.",
+            en: "Walks the shop floor matching asset names and saving physical photos directly to the DB.",
           },
         },
         {
-          value: "Deteksi Dini",
-          label: { id: "Respons Anomali", en: "Anomaly Response" },
+          value: "85% Progres",
+          label: { id: "Kepatuhan Kawasan Berikat", en: "Bonded Zone Readiness" },
           detail: {
-            id: "Indikator status menyorot bottleneck sebelum mengganggu target operasional.",
-            en: "Threshold alerts surface bottlenecks before they impact operational targets.",
+            id: "Mitigasi risiko sanksi audit Bea Cukai melalui sinkronisasi fisik mesin vs dokumen BC.",
+            en: "Mitigates Customs audit penalty risks by syncing physical machines against BC records.",
           },
         },
       ],
       outcomes: [
         {
-          id: "Menghemat jam kerja rutin staf admin dan supervisor dalam menyiapkan laporan evaluasi.",
-          en: "Saved recurring weekly reporting hours for admins and operational supervisors.",
+          id: "Menghilangkan pekerjaan input ulang ratusan baris hasil Stock Opname dari kertas ke spreadsheet.",
+          en: "Eliminated manual re-typing of hundreds of Stock Opname rows from paper into spreadsheets.",
         },
         {
-          id: "Memungkinkan ekspor ringkasan manajemen dalam format rapi untuk dokumentasi rapat.",
-          en: "Clean one-click reporting exports ready for management meetings.",
+          id: "Foto fisik mesin dan dokumen pendukung (BC, invoice, riwayat servis) tersimpan rapi per nomor aset.",
+          en: "Physical machine photos and supporting docs (BC, invoices, service history) archived neatly per asset.",
         },
         {
-          id: "Tampilan tetap cepat dan nyaman dibaca di layar lebar ruang kontrol maupun laptop manajer.",
-          en: "Fast, uncluttered readability across control-room monitors and executive laptops alike.",
+          id: "Menjaga kesiapan audit kepabeanan Kawasan Berikat kapan pun pemeriksaan mendadak dilakukan.",
+          en: "Maintains continuous Bonded Zone customs audit readiness whenever inspections occur.",
         },
       ],
     },
     architecture: [
       {
-        layer: "01 · Unified Data Aggregation",
-        tech: "Parameterized SQL / Indexed Views",
+        layer: "01 · Unified 3-Dept Asset Core",
+        tech: "Web EAM + BC / Accounting / MTC Schema",
         detail: {
-          id: "Menyatukan metrik lintas modul internal menjadi skema KPI yang konsisten dan cepat di-query.",
-          en: "Normalizes metrics from internal modules into fast, indexed KPI queries.",
+          id: "Relasi satu aset mencakup kode BC kepabeanan, invoice/depresiasi, work order, dan audit trail penuh.",
+          en: "Unified asset model combining BC customs codes, accounting invoices/depreciation, work orders, and audit logs.",
         },
       },
       {
-        layer: "02 · Threshold & Signal Engine",
-        tech: "Server-Computed Status Rules",
+        layer: "02 · QR Identity & Document Vault",
+        tech: "Auto QR Generator + Per-Asset Uploads",
         detail: {
-          id: "Menghitung deviasi SLA, antrean macet, dan anomali secara otomatis di sisi server.",
-          en: "Evaluates SLA drift, queue bottlenecks, and threshold breaches server-side.",
+          id: "Menghasilkan label QR per mesin serta menyimpan lampiran dokumen dan foto histori secara terpusat.",
+          en: "Generates per-machine QR labels and centrally stores compliance documents and historical photos.",
         },
       },
       {
-        layer: "03 · High-Clarity UI Layer",
-        tech: "Next.js + Modular Telemetry Cards",
+        layer: "03 · Android Field Stock Opname",
+        tech: "Mobile SO App (Photo + Name Matching)",
         detail: {
-          id: "Antarmuka minimalis bebas clutter dengan filter interaktif dan drill-down instan.",
-          en: "Clutter-free interface with instant cross-filtering and record-level drill-down.",
+          id: "Memungkinkan tim 3 orang memverifikasi fisik mesin, menyamakan nama MTC vs Acc, dan unggah foto di tempat.",
+          en: "Enables the 3-person field team to verify physical assets, reconcile MTC vs. Acc naming, and upload photos on site.",
         },
       },
     ],
   },
   {
     index: "04",
-    slug: "inventory-asset-system",
-    year: "2024",
-    category: "software",
+    slug: "zero-capex-infra-upcycling",
+    year: "2026",
+    category: "infrastructure",
     categoryLabel: {
-      id: "Inventaris & Aset",
-      en: "Inventory & Assets",
+      id: "Infrastruktur & Upcycling",
+      en: "Infrastructure & Upcycling",
     },
-    diagramType: "inventory",
+    diagramType: "upcycling",
     title: {
-      id: "Inventory & IT Asset Management",
-      en: "Inventory & IT Asset Management",
+      id: "Server Mandiri, Kiosk RFID & Alarm CCTV Zero-CAPEX",
+      en: "Zero-CAPEX Server, RFID Kiosk & Gate CCTV Alarm",
     },
     subtitle: {
-      id: "Kontrol stok masuk-keluar, pelacakan ~600 aset mesin, dan konsep stock opname offline-first berbasis QR",
-      en: "Transaction-backed stock ledger, ~600-machine asset custody, and offline-first QR stock-opname design",
+      id: "Pemanfaatan PC/monitor bekas dan sparepart pabrik untuk membangun server intranet 24/7, kiosk kantin, dan alarm gerbang terintegrasi CCTV",
+      en: "Upcycling retired PCs, monitors, and factory spare parts into a 24/7 intranet server, canteen kiosk, and CCTV-linked gate alarm",
     },
     oneLiner: {
-      id: "Menghilangkan selisih stok antara catatan dan fisik gudang serta merancang stock opname offline-first untuk ~600 aset mesin & perangkat IT.",
-      en: "Eliminated ghost inventory discrepancies and designed offline-first stock-opname workflows for ~600 factory machines and IT assets.",
+      id: "Menghindari CAPEX sekitar IDR 30.900.000+ (server, kiosk fabrikasi, dan sistem alarm CCTV komersial) hanya dengan belanja riil IDR 81.000.",
+      en: "Avoided ~IDR 30,900,000+ in hardware & security CAPEX (server, fabricated kiosk, and commercial CCTV alarm) with just IDR 81,000 in actual spend.",
     },
     highlightTag: {
-      id: "~600 Aset Mesin · Offline-First QR",
-      en: "~600 Machine Assets · Offline-First QR",
+      id: "Hemat ~IDR 30.900.000+ · Modal IDR 81.000",
+      en: "~IDR 30,900,000+ Saved · IDR 81,000 Spend",
     },
     role: {
-      id: "Full-Stack Systems Engineer",
-      en: "Full-Stack Systems Engineer",
+      id: "IT Infrastructure & Hardware Lead (with Carpenter & MTC)",
+      en: "IT Infrastructure & Hardware Lead (with Carpenter & MTC)",
     },
     scope: {
-      id: "Stock Ledger, Asset Custody, Minimum Threshold Alerts, Opname Mode",
-      en: "Stock Ledger, Asset Custody, Minimum Threshold Alerts, Opname Mode",
+      id: "Server Intranet Linux, Rakitan Kiosk Kantin, Alarm Gerbang CCTV",
+      en: "Linux Intranet Server, In-House RFID Kiosk, CCTV Active Gate Alarm",
     },
     screenshots: [
       {
-        src: "/screenshots/inventory-main.png",
-        label: { id: "Buku Besar Stok", en: "Stock Ledger" },
+        src: "/screenshots/upcycle-after-serverdli.jpg",
+        label: { id: "Sesudah · Server Linux 24/7", en: "After · 24/7 Linux Server" },
         caption: {
-          id: "Saldo SKU yang diturunkan otomatis dari mutasi masuk/keluar, lengkap dengan peringatan safety stock.",
-          en: "SKU balances derived automatically from append-only inbound/outbound movements with safety-stock alerts.",
+          id: "PC bekas yang dikonfigurasi ulang menjadi server intranet Linux di dalam rak — melayani aplikasi internal 24/7 (CPU ~2%, RAM ~1GB).",
+          en: "Retired desktop upcycled into a Linux intranet server inside the rack — serving internal plant apps 24/7 (~2% CPU, ~1GB RAM).",
         },
-        urlBar: "intranet.internal/inventory/ledger",
-        kind: "interface",
+        urlBar: "intranet/hardware/live",
+        kind: "live",
+        fit: "contain",
       },
       {
-        src: "/screenshots/inventory-custody.png",
-        label: { id: "QR Asset & Opname", en: "QR Asset & Opname" },
+        src: "/screenshots/upcycle-before-pcs.jpg",
+        label: { id: "Sebelum · PC Bekas Pabrik", en: "Before · Salvaged Factory PCs" },
         caption: {
-          id: "Identitas label QR untuk perangkat jaringan/IT, chain-of-custody pemegang aset, dan hasil verifikasi opname.",
-          en: "QR hardware label tagging, digital chain-of-custody records, and zero-variance physical stock-take verification.",
+          id: "Unit PC kantor bekas yang dibongkar dan dirakit ulang komponennya untuk membangun server intranet dan mesin kiosk tanpa beli baru.",
+          en: "Retired office PCs opened up and salvaged on the workbench to assemble our intranet server and canteen kiosk with zero server CAPEX.",
         },
-        urlBar: "intranet.internal/inventory/opname-qr",
-        kind: "interface",
+        urlBar: "before/retired-pcs",
+        kind: "live",
+        fit: "contain",
+      },
+      {
+        src: "/screenshots/dls-alarm-active.jpg",
+        label: { id: "Alarm Gerbang CCTV · Aktif", en: "CCTV Gate Alarm · Active" },
+        caption: {
+          id: "Alarm pencegahan aktif terintegrasi CCTV di kanopi gerbang fasilitas — dirakit mandiri dari sparepart pabrik (IDR 0 vs paket komersial).",
+          en: "Active deterrence alarm wired to CCTV above the facility gate — built from factory spares at IDR 0 vs. commercial vendor packages.",
+        },
+        urlBar: "facility/gate-alarm/active",
+        kind: "live",
+        fit: "contain",
+      },
+      {
+        src: "/screenshots/dls-alarm-install.jpg",
+        label: { id: "Proses Pasang Alarm", en: "Gate Alarm Installation" },
+        caption: {
+          id: "Pemasangan dan penarikan kabel alarm gerbang secara swakelola bersama tim IT & Maintenance.",
+          en: "In-house wiring and mounting of the recycled active gate alarm by IT & Maintenance.",
+        },
+        urlBar: "facility/gate-alarm/install",
+        kind: "live",
+        fit: "contain",
       },
     ],
     stack: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "QR Asset Tagging",
-      "Stock Ledger",
-      "Audit History",
+      "Linux Intranet Server",
+      "Hardware Upcycling",
+      "USB RFID + Speaker",
+      "In-House Carpenter Housing",
+      "CCTV Active Gate Alarm",
     ],
     problem: {
       headline: {
-        id: "Catatan stok di spreadsheet selalu meleset dari fisik gudang, dan perangkat sering tak jelas posisinya.",
-        en: "Spreadsheet stock counts drifted from warehouse reality, and company hardware vanished into untracked handoffs.",
+        id: "Pengadaan server baru, mesin kiosk fabrikasi, dan sistem alarm CCTV vendor menyedot CAPEX besar dan approval panjang.",
+        en: "Buying a new server, fabricated kiosk, and commercial vendor CCTV alarm demanded steep CAPEX and slow budget approvals.",
       },
       narrative: {
-        id: "Ketika keluar-masuk spare part, consumable, dan perangkat IT (laptop, switch, access point, printer) hanya dicatat pada lembar Excel terpisah, satu kali lupa update langsung membuat angka saldo tidak bisa dipercaya. Akibatnya, barang kritis mendadak habis saat dibutuhkan, pembelian ganda sering terjadi, dan proses stock opname tahunan selalu penuh selisih.",
-        en: "When spare parts, consumables, and IT hardware (laptops, switches, APs, printers) were tracked in ad-hoc spreadsheets, a single missed update broke trust in the numbers. Critical consumables ran out unannounced, duplicate purchases occurred, and physical audits always surfaced unexplained variances.",
+        id: "Untuk menjalankan aplikasi internal dan memperkuat pencegahan vandalisme di gerbang area fasilitas, jalur pengadaan standar membutuhkan anggaran CAPEX yang besar untuk 1 unit PC server baru, 1 unit kiosk fabrikasi (mini PC + monitor + casing), serta penawaran sistem CCTV active alarm dari vendor sekuriti eksternal.",
+        en: "Hosting internal apps and adding active deterrence against gate vandalism via standard procurement required substantial capital outlays for a new server PC, a fabricated kiosk (mini PC + display + stand), and a commercial security vendor's active-alarm CCTV package.",
       },
       painPoints: [
         {
-          id: "Angka stok di file sering berbeda dari rak fisik karena perubahan saldo ditimpa langsung tanpa histori mutasi.",
-          en: "Stock balances drifted from shelves because numbers were overwritten directly without movement logs.",
+          id: "Siklus persetujuan CAPEX hardware baru menghambat kecepatan implementasi sistem di lapangan.",
+          en: "CAPEX approval cycles for new hardware risked delaying urgent operational rollouts.",
         },
         {
-          id: "Tidak ada peringatan dini ketika stok suku cadang atau consumable turun di bawah batas aman.",
-          en: "No proactive warning when critical spares or consumables fell below safety thresholds.",
+          id: "Estimasi pengadaan baru server + unit kiosk fabrikasi mencapai sekitar IDR 15.000.000.",
+          en: "Conservative market pricing for a new server plus a fabricated kiosk totaled ~IDR 15,000,000.",
         },
         {
-          id: "Serah terima aset IT antar karyawan atau perpindahan lokasi perangkat tidak terdokumentasi rapi.",
-          en: "IT hardware handoffs between staff or site relocations lacked traceable custody records.",
+          id: "Kebutuhan pencegahan aktif di area gerbang menghadapi penawaran vendor sekuriti komersial mulai IDR 16.000.000+.",
+          en: "Active gate deterrence faced commercial security vendor quotes starting at IDR 16,000,000+.",
+        },
+      ],
+    },
+    task: {
+      headline: {
+        id: "Menghadirkan server intranet 24/7, kiosk kantin siap pakai, dan alarm gerbang CCTV secepat mungkin dengan belanja modal mendekati nol.",
+        en: "Deliver a 24/7 intranet server, durable canteen kiosk, and CCTV-linked gate alarm rapidly with near-zero capital spend.",
+      },
+      narrative: {
+        id: "Alih-alih menunggu anggaran CAPEX turun, tantangannya adalah memaksimalkan aset bekas dan komponen layak pakai di pabrik bersama tim Carpenter & Maintenance agar seluruh kebutuhan infrastruktur berjalan stabil di produksi tanpa mengorbankan keandalan.",
+        en: "Rather than waiting on capital budgets, the challenge was turning idle factory hardware and spare components into production-reliable systems alongside our Carpenter and Maintenance teams without sacrificing uptime.",
+      },
+      goals: [
+        {
+          id: "Bangun server intranet Linux 24/7 dari PC kantor bekas tanpa beli server baru (IDR 0).",
+          en: "Build a 24/7 Linux intranet server from retired office hardware with IDR 0 server spend.",
+        },
+        {
+          id: "Rakit unit kiosk kantin mandiri tahan pakai dari PC/monitor bekas + box buatan Carpenter internal.",
+          en: "Assemble a durable self-standing canteen kiosk using retired PC/monitor parts and an in-house carpenter housing.",
+        },
+        {
+          id: "Rakit alarm pencegahan aktif terintegrasi CCTV untuk gerbang fasilitas dari sparepart bekas pabrik (IDR 0).",
+          en: "Wire an active deterrence alarm linked to facility gate CCTV from retired plant spares at IDR 0 cost.",
         },
       ],
     },
     solution: {
       headline: {
-        id: "Arsitektur buku besar mutasi (stock ledger) ditambah pelabelan QR dan rantai serah terima aset.",
-        en: "An append-only movement ledger paired with QR asset tags and digital custody handoffs.",
+        id: "Rekayasa mandiri (in-house upcycling) bersama Carpenter & Maintenance: PC bekas jadi server 24/7, kiosk modal IDR 81.000, dan alarm CCTV IDR 0.",
+        en: "In-house hardware upcycling with our Carpenter & Maintenance team: a retired PC turned 24/7 server, an IDR 81,000 kiosk, and an IDR 0 CCTV alarm.",
       },
       narrative: {
-        id: "Alih-alih mengizinkan angka stok diedit sembarangan, saya menerapkan model buku besar transaksi: setiap barang masuk (inbound), keluar (outbound), penyesuaian (adjustment), atau mutasi pemegang aset tercatat sebagai transaksi permanen yang otomatis menghitung saldo terkini. Setiap perangkat diberi label QR unik agar pemeriksaan lapangan tinggal pindai.",
-        en: "Instead of allowing direct overwrites to stock counts, I implemented an append-only ledger model: every inbound receipt, outbound issue, adjustment, and custody transfer creates an immutable movement entry that derives current stock automatically. Assets receive unique QR labels for instant field verification.",
+        id: "Alih-alih menunggu CAPEX, saya memanfaatkan perangkat bekas layak pakai di pabrik. Satu PC kantor bekas dikonfigurasi ulang dengan Linux ringan menjadi server intranet yang menopang seluruh aplikasi 24/7 dengan beban CPU ~2% dan RAM ~1GB. Untuk kantin, PC & monitor bekas dirakit ke dalam box housing buatan Carpenter internal dengan belanja riil hanya IDR 81.000 (USB RFID reader + speaker). Di area gerbang, bersama tim Maintenance kami merakit alarm pencegahan aktif terintegrasi CCTV dari sparepart bekas pabrik dengan biaya IDR 0.",
+        en: "Instead of waiting on CAPEX budgets, I engineered solutions from idle factory hardware. A retired desktop was tuned with lightweight Linux into an intranet server hosting internal apps 24/7 at ~2% CPU and ~1GB RAM. For the canteen, a spare PC and monitor were mounted inside a custom housing crafted by our in-house carpenter, spending only IDR 81,000 total for a USB RFID reader and speaker. At the facility gate, IT and Maintenance wired an active deterrence alarm straight into CCTV using retired plant spare parts at IDR 0 cost.",
       },
       keyDecisions: [
         {
-          id: "Saldo stok selalu diturunkan dari riwayat transaksi masuk/keluar sehingga setiap selisih bisa ditelusuri siapa dan kapan terjadinya.",
-          en: "Balances derived strictly from inbound/outbound movements so every discrepancy traces back to an exact event.",
+          id: "Server intranet Linux dari PC bekas — berjalan stabil 24/7 dengan CPU ~2% & RAM ~1GB (menghindari CAPEX ~IDR 7.000.000).",
+          en: "Upcycled Linux intranet server running 24/7 at ~2% CPU & ~1GB RAM (~IDR 7,000,000 CAPEX avoided).",
         },
         {
-          id: "Aturan batas minimum stok (reorder point) per item yang memunculkan penanda otomatis sebelum barang benar-benar kosong.",
-          en: "Per-SKU minimum stock thresholds triggering automatic reorder alerts before stockouts happen.",
+          id: "Kiosk Tap RFID kantin dirakit dari PC/monitor bekas + box housing karya Carpenter internal — belanja riil hanya IDR 81.000 untuk USB RFID reader & speaker (menghindari ~IDR 7.919.000).",
+          en: "Canteen RFID kiosk built from retired PC/monitor + custom in-house carpenter housing — IDR 81,000 total cash spent on USB RFID reader & speaker (~IDR 7,919,000 avoided).",
         },
         {
-          id: "Profil siklus hidup aset (Procurement → Assigned → Maintenance → Retired) lengkap dengan histori pemegang.",
-          en: "Full asset lifecycle tracking (Procurement → Assigned → Maintenance → Retired) with custody timeline.",
+          id: "Alarm keamanan gerbang terintegrasi CCTV dirakit mandiri dari sparepart bekas pabrik dengan biaya IDR 0 (menghindari penawaran vendor komersial ~IDR 16.000.000+).",
+          en: "Gate active alarm wired to CCTV using spare factory components at IDR 0 cost (~IDR 16,000,000+ avoided vs. commercial vendor quote).",
         },
       ],
     },
     benefits: {
       headline: {
-        id: "Akurasi stok konsisten, tidak ada lagi pembelian panik, dan audit aset jauh lebih singkat.",
-        en: "Consistent stock accuracy, no more panic purchasing, and dramatically faster asset audits.",
+        id: "Sekitar IDR 30.900.000+ CAPEX berhasil dihindari — seluruh unit jalan 100% stabil dengan pengeluaran kas hanya IDR 81.000.",
+        en: "~IDR 30,900,000+ in CAPEX avoided — every unit running 100% reliably for just IDR 81,000 in out-of-pocket cash.",
       },
       narrative: {
-        id: "Tim operasional dan IT kini memiliki visibilitas penuh terhadap barang yang tersedia, lokasi penyimpanan, dan siapa pemegang tiap perangkat. Stock opname yang sebelumnya melelahkan kini tinggal mencocokkan hasil pindai QR dengan buku besar sistem.",
-        en: "Operations and IT gained immediate clarity on available spares, shelf locations, and hardware ownership. Stock-takes transformed from manual clipboard reconciliations into quick QR scans verified against the live ledger.",
+        id: "Pendekatan hardware upcycling membuktikan bahwa inovasi operasional tidak selalu harus menunggu anggaran mahal. Penghematan CAPEX dari Server, Kiosk, dan Alarm CCTV gerbang langsung dirasakan tanpa mengurangi kestabilan operasional harian.",
+        en: "Practical hardware upcycling proved operational innovation doesn't have to stall behind capital budgets — avoiding ~IDR 30,900,000+ in combined server, kiosk, and security CAPEX with zero compromise on daily reliability.",
       },
       metrics: [
         {
-          value: "100% Terlacak",
-          label: { id: "Riwayat Mutasi", en: "Movement Traceability" },
+          value: "~IDR 14,900,000",
+          label: { id: "Hemat Server & Kiosk", en: "Server & Kiosk Saved" },
           detail: {
-            id: "Setiap perubahan stok dan serah terima aset tercatat lengkap dengan aktor dan alasan.",
-            en: "Every stock delta and hardware transfer logs actor, timestamp, and reason.",
+            id: "Estimasi pengadaan baru ~IDR 15.000.000 vs belanja riil hanya IDR 81.000.",
+            en: "~IDR 15,000,000 new hardware estimate vs. just IDR 81,000 actual spend.",
           },
         },
         {
-          value: "Auto-Alert",
-          label: { id: "Pencegahan Stockout", en: "Stockout Prevention" },
+          value: "IDR 16,000,000+",
+          label: { id: "Hemat Alarm CCTV", en: "CCTV Alarm Saved" },
           detail: {
-            id: "Notifikasi batas aman memicu restock tepat waktu sebelum operasional terganggu.",
-            en: "Reorder alerts trigger timely replenishment before operations stall.",
+            id: "Modal IDR 0 dari sparepart pabrik dibanding penawaran paket CCTV active alarm vendor komersial.",
+            en: "IDR 0 build from factory spares compared against commercial active-alarm CCTV vendor quotes.",
           },
         },
         {
-          value: "Scan & Cocok",
-          label: { id: "Kecepatan Opname", en: "Audit Speed" },
+          value: "~2% CPU · 24/7",
+          label: { id: "Stabilitas Server", en: "Server Stability" },
           detail: {
-            id: "Label QR mempercepat verifikasi fisik aset di gudang maupun ruang kerja.",
-            en: "QR asset tags accelerate physical audits across warehouses and offices.",
+            id: "PC bekas berbasis Linux melayani aplikasi intranet harian secara stabil tanpa kendala.",
+            en: "Upcycled Linux server running internal plant apps continuously with minimal resource load.",
           },
         },
       ],
       outcomes: [
         {
-          id: "Mencegah pembelian barang duplikat karena stok aktual mudah dicek sebelum menerbitkan PO.",
-          en: "Prevented duplicate purchasing by making actual available stock verifiable before issuing POs.",
+          id: "Total belanja riil hanya IDR 81.000 (USB RFID reader + speaker) untuk menggerakkan ekosistem digitalisasi kantin & intranet.",
+          en: "Only IDR 81,000 actual cash outlay (USB RFID reader + speaker) to power the intranet and canteen ecosystem.",
         },
         {
-          id: "Memperjelas akuntabilitas perangkat kerja saat onboarding maupun offboarding karyawan.",
-          en: "Clear hardware accountability during employee onboarding and offboarding.",
+          id: "Memberikan efek pencegahan aktif (active deterrence) terhadap vandalisme dan penyusupan di gerbang area fasilitas.",
+          en: "Delivered active deterrence against vandalism and unauthorized intrusion at the facility gate.",
         },
         {
-          id: "Terintegrasi mulus dengan modul E-Form permintaan barang dan Dashboard eksekutif.",
-          en: "Integrates cleanly with the E-Form requisition workflow and executive monitoring dashboard.",
+          id: "Mempercepat waktu implementasi dari hitungan bulan pengadaan menjadi hitungan hari lewat kolaborasi lintas tim IT, Carpenter, & Maintenance.",
+          en: "Collapsed deployment lead time from months of procurement into days via hands-on IT, Carpenter, and Maintenance collaboration.",
         },
       ],
     },
     architecture: [
       {
-        layer: "01 · Immutable Stock Ledger",
-        tech: "Append-Only Transactions",
+        layer: "01 · Intranet Linux Server",
+        tech: "Upcycled Office PC · 5GB RAM · Linux",
         detail: {
-          id: "Menghindari overwrite angka manual; semua saldo adalah akumulasi transaksi terverifikasi.",
-          en: "Prevents silent edits; current balances are always calculated from verified movements.",
+          id: "Menjalankan layanan kupon RFID, EAM, dan form persetujuan 24/7 dengan footprint ringan (~2% CPU, ~1GB RAM).",
+          en: "Hosts RFID coupon, EAM, and approval services 24/7 with a tiny footprint (~2% CPU, ~1GB RAM).",
         },
       },
       {
-        layer: "02 · Asset Custody & QR Identity",
-        tech: "QR Code + Lifecycle State",
+        layer: "02 · In-House Canteen RFID Kiosk",
+        tech: "Retired PC + Monitor + Carpenter Box + IDR 81,000 Peripherals",
         detail: {
-          id: "Mengikat perangkat fisik ke identitas digital, lokasi, kondisi, dan penanggung jawab.",
-          en: "Binds physical hardware to digital identity, location, condition, and current custodian.",
+          id: "Unit kiosk berdiri mandiri tahan pakai untuk area kantin pabrik tanpa biaya fabrikasi vendor luar.",
+          en: "Durable self-standing canteen kiosk assembled in-house with zero external fabrication fees.",
         },
       },
       {
-        layer: "03 · Reorder & Opname Engine",
-        tech: "Threshold Rules + Variance Diff",
+        layer: "03 · CCTV-Linked Active Gate Alarm",
+        tech: "Factory Spare Parts + CCTV Trigger Integration",
         detail: {
-          id: "Mendeteksi item di bawah safety stock serta menghitung selisih opname otomatis.",
-          en: "Flags items below safety thresholds and computes physical-vs-system audit variances automatically.",
+          id: "Alarm aktif terhubung ke pengawasan CCTV gerbang dengan biaya IDR 0 menggantikan paket vendor komersial.",
+          en: "Active deterrence alarm tied to gate CCTV built at IDR 0 instead of a commercial vendor kit.",
         },
       },
     ],
@@ -833,7 +968,7 @@ export const PROJECTS: CaseStudy[] = [
   {
     index: "05",
     slug: "enterprise-network-relayout",
-    year: "2025",
+    year: "2025—26",
     category: "infrastructure",
     categoryLabel: {
       id: "Jaringan & Keamanan",
@@ -841,189 +976,232 @@ export const PROJECTS: CaseStudy[] = [
     },
     diagramType: "network",
     title: {
-      id: "Enterprise Network Relayout: FortiGate 60F, IPsec/IKEv2 VPN, Huawei L2/L3 & SIEM",
-      en: "Enterprise Network Relayout: FortiGate 60F, IPsec/IKEv2 VPN, Huawei L2/L3 & SIEM",
+      id: "Relayout Jaringan Pabrik: FortiGate 60F, Switch Huawei VLAN & Wi-Fi Mesh",
+      en: "Factory Network Overhaul: FortiGate 60F, Huawei L2/L3 VLAN & Unified Mesh",
     },
     subtitle: {
-      id: "Perancangan ulang topologi jaringan pabrik terisolasi VLAN, VPN IKEv2 FortiClient, dan monitoring Wazuh SIEM",
-      en: "Re-architecting a manufacturing network with FortiGate 60F, IPsec/IKEv2 VPN, Huawei L2/L3 VLANs, and Wazuh SIEM",
+      id: "Migrasi dari MikroTik + switch unmanaged + Wi-Fi terpisah tiap router menjadi FortiGate NGFW, Huawei Managed Switch ber-VLAN, Wi-Fi Mesh terhubung penuh, serta SOP CCTV/PABX",
+      en: "Migrating from MikroTik, unmanaged switches & fragmented per-router Wi-Fi to FortiGate 60F NGFW, VLAN-segmented Huawei Managed Switches, unified Mesh Wi-Fi & weekly CCTV/PABX SOP",
     },
     oneLiner: {
-      id: "Memigrasikan jaringan flat ke arsitektur FortiGate 60F + VPN IPsec/IKEv2 (FortiClient), Huawei L2/L3 Managed Switch ber-VLAN, Huawei Wireless AP, dan Wazuh SIEM.",
-      en: "Migrated an unsegmented network onto FortiGate 60F + IPsec/IKEv2 FortiClient VPN, VLAN-segmented Huawei L2/L3 Switches, Huawei Wireless APs, and Wazuh SIEM.",
+      id: "Merombak jaringan pabrik dari MikroTik, switch unmanaged, dan Wi-Fi beda-beda tiap router menjadi FortiGate 60F (filter jam kerja 07.00–17.00 + IPS/AV), switch managed Huawei ber-VLAN, dan Wi-Fi Mesh menyatu.",
+      en: "Rebuilt the plant network from MikroTik, unmanaged switches & disconnected per-router Wi-Fi into FortiGate 60F NGFW (07:00–17:00 work-hours policy + IPS/AV), Huawei Managed VLAN switches, and unified Mesh Wi-Fi.",
     },
     highlightTag: {
-      id: "FortiGate 60F · IKEv2 · Huawei · Wazuh",
-      en: "FortiGate 60F · IKEv2 · Huawei · Wazuh",
+      id: "FortiGate 60F · Huawei VLAN · Unified Mesh",
+      en: "FortiGate 60F · Huawei VLAN · Unified Mesh",
     },
     role: {
-      id: "Lead Network & Infrastructure Engineer",
-      en: "Lead Network & Infrastructure Engineer",
+      id: "Lead Network & Security Engineer",
+      en: "Lead Network & Security Engineer",
     },
     scope: {
-      id: "Firewall Architecture, VLAN Design, Switching Backbone, Wireless Mesh & Cutover",
-      en: "Firewall Architecture, VLAN Design, Switching Backbone, Wireless Mesh & Cutover",
+      id: "FortiGate 60F NGFW, Huawei L2/L3 VLAN, Mesh Wi-Fi, Wazuh SIEM, CCTV/PABX SOP",
+      en: "FortiGate 60F NGFW, Huawei L2/L3 VLANs, Unified Mesh Wi-Fi, Wazuh SIEM, CCTV/PABX SOP",
     },
     screenshots: [
       {
-        src: "/screenshots/network-topology.png",
-        label: { id: "Topologi FortiGate & VLAN", en: "FortiGate & VLAN Fabric" },
+        src: "/screenshots/security-after-fortigate-perimeter.jpg",
+        label: { id: "Sesudah · FortiGate & Perimeter", en: "After · FortiGate & Perimeter" },
         caption: {
-          id: "Blueprint produksi: Dual-WAN SD-WAN FortiGate NGFW, L3 Core Switch, L2 Access PoE+, dan isolasi 6 zona 802.1Q VLAN.",
-          en: "Production topology: Dual-WAN SD-WAN FortiGate NGFW, L3 Core Switch, L2 PoE+ Access Switches, and 6 isolated VLAN zones.",
+          id: "Penguatan perimeter belakang & halaman blokir FortiGate Application Control (07.00–17.00) otomatis menutup akses medsos saat jam kerja.",
+          en: "Reinforced rear perimeter and branded FortiGate Application Control block screen enforcing 07:00–17:00 work-hours policy.",
         },
-        urlBar: "noc.internal/topology/production-fabric",
+        urlBar: "fortigate/policy/application-control",
+        kind: "live",
+        fit: "contain",
+      },
+      {
+        src: "/screenshots/security-before-perimeter-fb.jpg",
+        label: { id: "Sebelum · Tanpa Filter & Perimeter Lama", en: "Before · Unfiltered Web & Legacy Perimeter" },
+        caption: {
+          id: "Kondisi sebelum hardening: perimeter belakang memerlukan peremajaan dan akses media sosial masih terbuka bebas di jam kerja.",
+          en: "Before hardening: rear perimeter required reinforcement and social media access remained unrestricted during work hours.",
+        },
+        urlBar: "before/unfiltered-network",
+        kind: "live",
+        fit: "contain",
+      },
+      {
+        src: "/screenshots/network-topology.png",
+        label: { id: "Topologi FortiGate & Huawei VLAN", en: "FortiGate & Huawei VLAN Fabric" },
+        caption: {
+          id: "Topologi baru: Router + Firewall FortiGate 60F (Time-Based Filter, IPS, AV, VPN IKEv2) menuju Huawei L2/L3 Managed Switch ber-VLAN.",
+          en: "Rebuilt topology: FortiGate 60F Router + NGFW (Time-Based Filter, IPS, AV, IKEv2 VPN) feeding VLAN-segmented Huawei L2/L3 Managed Switches.",
+        },
+        urlBar: "noc.internal/topology/fortigate-huawei-vlan",
         kind: "interface",
       },
       {
         src: "/screenshots/network-wireless.png",
-        label: { id: "RF Survey Huawei Mesh AP", en: "Huawei Mesh RF Survey" },
+        label: { id: "Jaringan Wi-Fi Mesh Terpadu", en: "Unified Mesh Wireless Fabric" },
         caption: {
-          id: "Pemetaan sinyal floorplan 5 titik Huawei Enterprise AP (Mesh) dengan seamless roaming dan binding Multi-SSID ke VLAN.",
-          en: "Floorplan RF coverage across 5 Huawei Enterprise Mesh APs with seamless roaming and Multi-SSID to VLAN mapping.",
+          id: "Cakupan Wi-Fi Mesh menyatu lintas area pabrik — menggantikan router Wi-Fi terpisah sehingga perangkat berpindah titik tanpa putus.",
+          en: "Unified Mesh wireless coverage across plant areas — replacing isolated per-router Wi-Fi so staff roam seamlessly without reconnecting.",
         },
-        urlBar: "noc.internal/wireless/huawei-mesh-survey",
+        urlBar: "noc.internal/wireless/unified-mesh",
         kind: "interface",
       },
     ],
     stack: [
       "FortiGate 60F NGFW",
-      "IPsec / IKEv2 (FortiClient)",
+      "Time-Based Web/App Filter",
+      "IPS / AV / DNS / SSL Inspection",
+      "Huawei L2/L3 Managed Switches",
       "802.1Q VLAN",
-      "Huawei L2/L3 Switches",
-      "Huawei Wireless AP",
-      "Wazuh SIEM",
-      "MikroTik & QoS",
+      "Unified Mesh Wi-Fi",
+      "IPsec / IKEv2 VPN",
+      "Wazuh SIEM & CCTV SOP",
     ],
     problem: {
       headline: {
-        id: "Jaringan flat tanpa sekat: Wi-Fi penuh dead zone, koneksi sering melambat massal, dan risiko keamanan tinggi.",
-        en: "A flat, unsegmented network plagued by Wi-Fi dead zones, broadcast storms, and wide-open lateral exposure.",
+        id: "Router MikroTik + switch unmanaged + Wi-Fi beda-beda tiap router, tanpa proteksi NGFW dan kontrol jam kerja.",
+        en: "MikroTik edge, unmanaged switches, and disconnected per-router Wi-Fi — with no NGFW defense or work-hours traffic control.",
       },
       narrative: {
-        id: "Kondisi infrastruktur jaringan sebelumnya tumbuh secara organik tanpa desain topologi yang terstruktur: seluruh perangkat (server internal, PC staf, mesin/IoT, CCTV, hingga ponsel tamu) berada dalam satu broadcast domain yang sama. Switch unmanaged bertumpuk berantai (daisy-chain), router konsumer kewalahan menangani trafik, dan titik Wi-Fi saling bertabrakan kanal sambil menyisakan banyak area kosong sinyal.",
-        en: "The legacy network had grown organically without a structured topology: internal servers, staff workstations, operational IoT/printers, CCTV, and guest phones all shared a single flat broadcast domain. Daisy-chained unmanaged switches caused loops and storms, consumer routers choked under peak traffic, and ad-hoc Wi-Fi routers caused channel interference alongside major dead zones.",
+        id: "Jaringan pabrik sebelumnya memakai router MikroTik dan switch unmanaged tanpa VLAN, sementara tiap ruangan memiliki router Wi-Fi sendiri dengan SSID berbeda-beda — setiap berpindah area, koneksi putus dan harus sambung ulang. Selain itu, perusahaan membutuhkan Next-Gen Firewall terpusat untuk proteksi siber dan penertiban medsos di jam kerja (07.00–17.00), penguatan keamanan perimeter belakang, serta kontrol rutin rekaman CCTV & telepon PABX.",
+        en: "The plant previously ran a MikroTik router and unmanaged switches with zero VLANs, plus standalone Wi-Fi routers with different SSIDs per area — forcing manual reconnects whenever walking across buildings. The factory also needed centralized NGFW threat defense and 07:00–17:00 social media filtering, rear perimeter reinforcement, and routine CCTV/PABX health checks.",
       },
       painPoints: [
         {
-          id: "Satu gangguan lokal (loop kabel, broadcast storm, atau perangkat bermasalah) langsung melumpuhkan satu gedung.",
-          en: "A single localized fault (cable loop or noisy client) cascaded across the entire site.",
+          id: "Switch unmanaged tanpa VLAN mencampur server, staf, CCTV, dan tamu dalam satu jaringan flat yang rentan loop.",
+          en: "Unmanaged switches without VLANs mixed servers, staff, CCTV, and guests in one loop-prone flat LAN.",
         },
         {
-          id: "Tidak ada isolasi keamanan antara perangkat tamu, staf, CCTV, dan server aplikasi internal.",
-          en: "Zero security isolation between guest devices, office staff, CCTV streams, and internal servers.",
+          id: "Wi-Fi beda-beda tiap router membuat koneksi selalu terputus saat pengguna berpindah ruangan atau gedung.",
+          en: "Different Wi-Fi SSIDs on every router caused constant drops whenever staff moved between areas.",
         },
         {
-          id: "Koneksi Wi-Fi terputus saat berpindah ruangan dan banyak area kerja mengalami sinyal lemah (dead zone).",
-          en: "Frequent Wi-Fi drops while moving between zones and severe coverage dead zones.",
+          id: "Belum ada NGFW untuk blokir medsos/hiburan di jam kerja (07.00–17.00), serta belum adanya SOP checklist rutin untuk perekaman CCTV & jalur PABX.",
+          en: "No NGFW for 07:00–17:00 distraction control, plus no weekly preventive checklist verifying CCTV recording & PABX lines.",
+        },
+      ],
+    },
+    task: {
+      headline: {
+        id: "Merombak jaringan pabrik menjadi aman, terisolasi VLAN, dan menyatu dalam satu Wi-Fi Mesh tanpa mengganggu jam operasional.",
+        en: "Rebuild the factory network into a secure, VLAN-segmented, unified Mesh fabric — paired with physical & CCTV reliability SOPs.",
+      },
+      narrative: {
+        id: "Targetnya memigrasikan seluruh infrastruktur dari arsitektur lama ke standar enterprise: mengganti gerbang ke NGFW dengan kebijakan berbasis waktu kerja, mengisolasi segmen jaringan dengan managed switch ber-VLAN, menyatukan Wi-Fi menjadi Mesh seamless, dan menstandarisasi pengecekan rutin keamanan fisik serta CCTV/PABX.",
+        en: "The mission was an end-to-end upgrade from legacy hardware to enterprise standards: deploy a time-aware NGFW at the edge, enforce VLAN isolation on managed switches, unify Wi-Fi into seamless Mesh roaming, and standardize physical perimeter and CCTV/PABX reliability checks.",
+      },
+      goals: [
+        {
+          id: "Migrasikan edge ke FortiGate 60F dengan proteksi IPS/AV/DNS/SSL Inspection serta filter medsos otomatis khusus 07.00–17.00 (otomatis buka saat istirahat & > 17.00).",
+          en: "Move edge security to FortiGate 60F with IPS/AV/DNS/SSL inspection plus automated 07:00–17:00 web/app filtering (auto-open on breaks & > 17:00).",
         },
         {
-          id: "Bandwidth tidak terkendali — satu aktivitas unduhan besar atau streaming mengganggu aplikasi kerja & meeting.",
-          en: "Uncontrolled bandwidth — heavy downloads or streaming degraded business apps and calls.",
+          id: "Ganti switch unmanaged ke Huawei L2/L3 Managed Switch ber-VLAN 802.1Q dan satukan Wi-Fi terpisah menjadi jaringan Mesh.",
+          en: "Replace unmanaged switches with VLAN-segmented Huawei L2/L3 Managed Switches and unify siloed routers into Mesh Wi-Fi.",
+        },
+        {
+          id: "Perkuat perimeter fisik belakang, pastikan rekaman NVR CCTV 100%, dan terapkan SOP checklist mingguan CCTV & PABX bersama vendor maintenance.",
+          en: "Reinforce the rear physical perimeter, guarantee 100% NVR CCTV retention, and enforce a weekly CCTV/PABX checklist SOP with our maintenance partner.",
         },
       ],
     },
     solution: {
       headline: {
-        id: "Arsitektur jaringan berjenjang: FortiGate NGFW di gerbang, L3/L2 Managed Switch ber-VLAN, dan Huawei Mesh AP merata.",
-        en: "Tiered enterprise fabric: FortiGate NGFW at the edge, VLAN-segmented L3/L2 switching, and surveyed Huawei Mesh APs.",
+        id: "Router + Firewall FortiGate 60F, Huawei Managed Switch ber-VLAN, Wi-Fi Mesh menyatu lintas area, dan SOP keamanan mingguan.",
+        en: "FortiGate 60F Router + NGFW, VLAN-segmented Huawei Managed Switches, unified Mesh Wi-Fi across zones, and weekly security SOPs.",
       },
       narrative: {
-        id: "Saya melaksanakan audit menyeluruh, pemetaan ulang jalur kabel, dan migrasi bertahap tanpa mengganggu jam kerja utama. Gerbang internet dipusatkan pada FortiGate NGFW dengan kebijakan keamanan & QoS/SD-WAN, tulang punggung menggunakan L3 Core Switch untuk routing inter-VLAN berkecepatan tinggi yang terhubung ke L2 Managed Access Switch per zona, dan jangkauan nirkabel dibangun memakai Huawei Enterprise AP dengan topologi Mesh dan multi-SSID terikat VLAN.",
-        en: "I ran a full physical and logical audit, re-mapped structured uplinks, and executed a staged cutover with minimal downtime. Edge routing and inspection moved onto a FortiGate NGFW with SD-WAN failover and traffic shaping; backbone routing runs on an L3 Core Switch feeding L2 Managed Access Switches per zone; wireless coverage was rebuilt using Huawei Enterprise APs in a surveyed Mesh + seamless roaming topology mapped to dedicated VLAN SSIDs.",
+        id: "Saya merombak penuh arsitektur jaringan pabrik dari hulu ke hilir. Gerbang utama dipindahkan dari MikroTik ke FortiGate 60F (Router + Next-Gen Firewall) dengan Time-Based Access Control dan proteksi ancaman berlapis. Seluruh switch unmanaged diganti menjadi Huawei L2/L3 Managed Switch dengan segmentasi 802.1Q VLAN, sementara jaringan nirkabel disatukan menjadi sistem Wi-Fi Mesh sehingga meski tersebar di banyak titik, seluruh area terhubung dalam satu jaringan seamless. Di lapisan fisik & operasional, perimeter belakang diperkuat, perekaman NVR/DVR CCTV dioptimalkan 100%, dan ditetapkan SOP checklist mingguan bersama vendor maintenance.",
+        en: "I overhauled the factory network end to end. The edge transitioned from MikroTik to a FortiGate 60F (Router + NGFW) enforcing time-based policies and multi-layer threat inspection. Unmanaged switches were replaced with Huawei L2/L3 Managed Switches segmented via 802.1Q VLANs, and disconnected Wi-Fi routers were unified into a single Mesh wireless fabric so devices stay connected seamlessly across areas. On physical and operational reliability, the rear perimeter was reinforced, NVR/DVR CCTV recording was reconfigured to 100% retention, and a weekly preventive checklist SOP was instituted with our maintenance partner.",
       },
       keyDecisions: [
         {
-          id: "FortiGate NGFW sebagai pusat keamanan: Dual-WAN failover (SD-WAN), IPS/Web Filtering, Traffic Shaping prioritas aplikasi kerja, dan VPN aman untuk akses remote.",
-          en: "FortiGate NGFW edge security: Dual-WAN SD-WAN failover, IPS/Web Filtering, QoS shaping prioritizing business apps, and secure remote VPN.",
+          id: "Router + Firewall FortiGate 60F dengan Time-Based Access Control (Web & App Filter): otomatis memblokir medsos, streaming & hiburan saat jam kerja 07.00–17.00 dan membuka akses otomatis saat jam istirahat serta > 17.00.",
+          en: "FortiGate 60F Router + NGFW with Time-Based Web & App Filtering: blocks social media, streaming & entertainment during 07:00–17:00 work hours and auto-opens during breaks and after 17:00.",
         },
         {
-          id: "Segmentasi VLAN 802.1Q ketat: VLAN 10 (Management), VLAN 20 (Server & Internal Apps), VLAN 30 (Staff Office), VLAN 40 (Operasional/IoT & Printer), VLAN 50 (CCTV), dan VLAN 99 (Guest terisolasi total).",
-          en: "Strict 802.1Q VLAN isolation: VLAN 10 (Mgmt), VLAN 20 (Servers/Internal Apps), VLAN 30 (Office Staff), VLAN 40 (Ops/IoT & Printers), VLAN 50 (CCTV), and VLAN 99 (Isolated Guest).",
+          id: "Proteksi siber berlapis di FortiGate: IPS (Intrusion Prevention), AntiVirus, DNS Filter, Application Control, SSL Inspection, IPsec/IKEv2 VPN (FortiClient), plus visibilitas log di Wazuh SIEM.",
+          en: "Multi-layer cyber hardening on FortiGate: IPS, AntiVirus, DNS Filter, App Control, SSL Inspection, IPsec/IKEv2 FortiClient VPN, and Wazuh SIEM telemetry.",
         },
         {
-          id: "Hierarki L3 Core Switch + L2 Access Switch dengan trunking rapi, STP loop-guard, dan port security untuk menghentikan broadcast storm.",
-          en: "L3 Core + L2 Access hierarchy with clean 802.1Q trunks, STP loop-protection, and port security eliminating broadcast storms.",
+          id: "Migrasi switch unmanaged → Huawei L2/L3 Managed Switch dengan segmentasi 802.1Q VLAN (Management, Server, Office Staff, Ops/IoT, CCTV, dan Guest terisolasi penuh).",
+          en: "Replaced unmanaged switches with Huawei L2/L3 Managed Switches enforcing 802.1Q VLANs (Management, Servers, Office Staff, Ops/IoT, CCTV, and isolated Guest).",
         },
         {
-          id: "Penempatan Huawei Enterprise AP (Mesh & PoE) berdasarkan pemetaan sinyal ruangan sehingga roaming antar area mulus tanpa putus koneksi.",
-          en: "Survey-driven Huawei Enterprise AP deployment (PoE + Mesh uplink resilience) delivering smooth roaming without drop-offs.",
+          id: "Penyatuan Wi-Fi terpisah menjadi jaringan Mesh terhubung penuh lintas area + penguatan perimeter belakang, perekaman CCTV NVR 100%, dan SOP Checklist Mingguan CCTV & PABX.",
+          en: "Unified fragmented Wi-Fi routers into seamless cross-area Mesh Wi-Fi + rear perimeter reinforcement, 100% NVR CCTV recording, and weekly CCTV/PABX preventive checklists.",
         },
       ],
     },
     benefits: {
       headline: {
-        id: "Jaringan menjadi tenang, terukur, aman per zona, dan tidak lagi menjadi sumber keluhan harian.",
-        en: "A calm, predictable, zone-isolated network that stopped generating daily IT fire drills.",
+        id: "Jaringan menyatu & terisolasi rapi per VLAN, 0% distraksi medsos di jam kerja, dan 0% blind-spot rekaman CCTV/PABX.",
+        en: "Unified Mesh & clean VLAN isolation, 0% work-hours social media distraction, and 0% CCTV/PABX blind spots.",
       },
       narrative: {
-        id: "Hasil relayout langsung terasa di operasional harian: video conference dan akses aplikasi internal tetap stabil meski trafik sedang padat, perangkat tamu terisolasi penuh dari aset perusahaan, dan ketika ada gangguan di satu segmen, teknisi bisa mengidentifikasi port atau VLAN bermasalah dalam hitungan menit tanpa mengganggu divisi lain.",
-        en: "The overhaul immediately paid off in daily operations: video calls and internal apps stay smooth under peak load, guest traffic is completely fenced off from corporate resources, and any port or segment fault can be pinpointed in minutes without collateral downtime.",
+        id: "Perubahan langsung terasa di seluruh pabrik: kapasitas internet 100% terprioritaskan untuk sistem kerja saat 07.00–17.00, pengguna bebas berpindah gedung tanpa putus Wi-Fi, gangguan di satu segmen tidak lagi melumpuhkan jaringan lain berkat VLAN Huawei, dan keandalan CCTV serta telepon pabrik terverifikasi rutin setiap minggu.",
+        en: "The upgrade immediately stabilized daily plant operations: internet bandwidth stays 100% dedicated to business workloads during 07:00–17:00, staff roam across buildings on one Mesh Wi-Fi without drops, Huawei VLANs contain local faults, and weekly vendor checklists guarantee active CCTV recording and PABX uptime.",
       },
       metrics: [
         {
-          value: "6 Zona VLAN",
-          label: { id: "Isolasi Keamanan", en: "Zone Segmentation" },
+          value: "07:00–17:00",
+          label: { id: "Kontrol Akses Berbasis Jam", en: "Time-Based Policy" },
           detail: {
-            id: "Pemisahan tegas antara Management, Server, Staff, Operasional, CCTV, dan Guest.",
-            en: "Strict policy boundaries separating Mgmt, Servers, Staff, Ops/IoT, CCTV, and Guests.",
+            id: "0% distraksi medsos/hiburan di jam kerja; otomatis terbuka saat istirahat & > 17.00.",
+            en: "0% social/entertainment distraction during shift hours; auto-opens on breaks & after 17:00.",
           },
         },
         {
-          value: "Seamless Mesh",
-          label: { id: "Cakupan Huawei AP", en: "Huawei AP Coverage" },
+          value: "VLAN + Mesh",
+          label: { id: "Huawei Switch & Wi-Fi", en: "Huawei Switching & Mesh" },
           detail: {
-            id: "Menghilangkan dead zone serta menjaga roaming mulus saat berpindah area kerja.",
-            en: "Eliminated dead zones and enabled smooth handoffs across work areas.",
+            id: "Dari unmanaged + Wi-Fi beda router menjadi 6 zona VLAN terkelola dan Wi-Fi Mesh menyatu.",
+            en: "Upgraded from unmanaged switches & siloed routers to 6 managed VLANs and seamless Mesh Wi-Fi.",
           },
         },
         {
-          value: "Zero Loop-Down",
-          label: { id: "Stabilitas Backbone", en: "Backbone Stability" },
+          value: "100% Terpantau",
+          label: { id: "Keamanan & SOP Mingguan", en: "Security & Weekly SOP" },
           detail: {
-            id: "Managed L2/L3 switch dengan proteksi loop & failover WAN menjaga uptime konsisten.",
-            en: "Managed L2/L3 switching with loop protection and WAN failover sustaining high uptime.",
+            id: "IPS/AV/DNS/SSL Inspection aktif + 100% rekaman NVR CCTV & cek rutin mingguan PABX.",
+            en: "Active IPS/AV/DNS/SSL inspection + 100% NVR CCTV retention & weekly PABX/CCTV checklist.",
           },
         },
       ],
       outcomes: [
         {
-          id: "Kualitas internet dan akses aplikasi internal stabil berkat QoS & SD-WAN di FortiGate.",
-          en: "Consistent internet and internal app responsiveness via FortiGate QoS & SD-WAN.",
+          id: "Bandwidth operasional terjaga penuh untuk aplikasi pabrik tanpa terbebani streaming atau trafik hiburan saat jam kerja.",
+          en: "Operational bandwidth protected for plant systems without work-hours streaming or entertainment congestion.",
         },
         {
-          id: "Risiko penyebaran malware atau akses ilegal antar segmen ditekan drastis lewat firewall policy inter-VLAN.",
-          en: "Lateral movement and unauthorized cross-segment access curbed through strict inter-VLAN policies.",
+          id: "Proteksi berlapis menangkal ransomware, virus, situs phishing, dan pergerakan lateral antar zona VLAN secara real-time.",
+          en: "Multi-layer firewall inspection blocks ransomware, malware, phishing, and cross-VLAN lateral movement in real time.",
         },
         {
-          id: "Dokumentasi topologi, daftar IP/VLAN, dan label kabel memudahkan ekspansi perangkat maupun perawatan tim IT ke depan.",
-          en: "Clean topology diagrams, IP/VLAN sheets, and labeled patching simplify future expansion and maintenance.",
+          id: "0% blind-spot rekaman CCTV & PABX berkat audit checklist mingguan bersama vendor maintenance serta perimeter belakang yang terkendali.",
+          en: "Zero CCTV recording or PABX blind spots via weekly vendor checklists alongside a reinforced rear perimeter.",
         },
       ],
     },
     architecture: [
       {
-        layer: "01 · Edge Security & WAN",
-        tech: "FortiGate NGFW (Dual-WAN SD-WAN)",
+        layer: "01 · Edge Router & Next-Gen Firewall",
+        tech: "FortiGate 60F (Replaced MikroTik)",
         detail: {
-          id: "Firewall inspeksi paket, failover dua ISP otomatis, QoS bandwidth, dan akses VPN terenkripsi.",
-          en: "Next-gen firewall inspection, automated Dual-WAN failover, QoS shaping, and encrypted VPN.",
+          id: "Time-Based Web/App Filter (07.00–17.00), IPS, AntiVirus, DNS Filter, SSL Inspection, IPsec/IKEv2 VPN, dan log ke Wazuh SIEM.",
+          en: "Time-Based Web/App Filter (07:00–17:00), IPS, AntiVirus, DNS Filter, SSL Inspection, IPsec/IKEv2 VPN, and Wazuh SIEM logging.",
         },
       },
       {
-        layer: "02 · Core & Access Switching",
-        tech: "L3 Core Switch + L2 Managed Access",
+        layer: "02 · Managed VLAN Switching Fabric",
+        tech: "Huawei L2/L3 Managed Switches (Replaced Unmanaged)",
         detail: {
-          id: "Inter-VLAN routing kecepatan wire-speed, 802.1Q trunking, STP protection, dan port-level visibility.",
-          en: "Wire-speed inter-VLAN routing, clean 802.1Q trunks, STP loop-guard, and per-port diagnostics.",
+          id: "Segmentasi 802.1Q VLAN terkelola penuh, 802.1Q trunking, proteksi loop STP, dan isolasi trafik server, staf, CCTV, serta tamu.",
+          en: "Managed 802.1Q VLAN segmentation, clean trunks, STP loop protection, and traffic isolation across servers, staff, CCTV, and guests.",
         },
       },
       {
-        layer: "03 · Wireless Mesh Fabric",
-        tech: "Huawei Enterprise AP (Mesh + Multi-SSID)",
+        layer: "03 · Unified Mesh Wi-Fi & Preventive Security",
+        tech: "Huawei Mesh AP + 100% NVR CCTV + Weekly Preventive SOP",
         detail: {
-          id: "SSID Staff, Operasional, dan Guest dipetakan langsung ke VLAN masing-masing dengan roaming mulus.",
-          en: "Dedicated Staff, Ops, and Guest SSIDs bound directly to respective VLANs with seamless roaming.",
+          id: "Satu jaringan Wi-Fi Mesh menyatu lintas area menggantikan router terpisah, ditambah inspeksi mingguan CCTV & PABX.",
+          en: "One unified Mesh Wi-Fi network replacing siloed per-router SSIDs, paired with weekly CCTV & PABX preventive checklists.",
         },
       },
     ],
@@ -1114,6 +1292,30 @@ export const PROJECTS: CaseStudy[] = [
         {
           id: "Kebutuhan aplikasi internal (PO approval, inventory, maintenance log) terlalu spesifik untuk SaaS generik namun butuh biaya rasional.",
           en: "Custom internal tools (PO approval, inventory, maintenance logs) outgrow spreadsheets without justifying enterprise SaaS seat taxes.",
+        },
+      ],
+    },
+    task: {
+      headline: {
+        id: "Membangun agensi digital & layanan IT resmi yang menggabungkan eksekusi langsung oleh engineer dengan standar performa web 99–100.",
+        en: "Build a registered, engineer-led digital studio and IT service partner delivering 99–100 PageSpeed web builds and bespoke plant apps.",
+      },
+      narrative: {
+        id: "Fokus utamanya menghadirkan partner teknis langsung bagi perusahaan manufaktur Cikarang–Bekasi serta agensi APAC — tanpa perantara birokratis, tanpa biaya langganan per-seat, dan dengan kepemilikan kode penuh di tangan klien.",
+        en: "The goal was to operate as a direct technical partner for Cikarang–Bekasi manufacturers and APAC agencies — zero account-manager layers, zero per-seat SaaS lock-in, and full repository ownership handed cleanly to clients.",
+      },
+      goals: [
+        {
+          id: "Hadirkan situs korporasi & multilingual berkecepatan PageSpeed 99–100 melalui Next.js + Cloudflare/Vercel Edge.",
+          en: "Deliver 99–100 PageSpeed corporate and multilingual websites powered by Next.js and Cloudflare/Vercel Edge.",
+        },
+        {
+          id: "Bangun aplikasi internal kustom sesuai alur kerja pabrik serta layanan onsite CCTV, Server, PABX, dan Networking.",
+          en: "Ship bespoke factory internal tools alongside onsite CCTV, Server, PABX, and Networking support.",
+        },
+        {
+          id: "Sediakan kolaborasi white-label Figma-to-Next.js di bawah NDA untuk agensi di Australia & Malaysia.",
+          en: "Provide NDA-backed white-label Figma-to-Next.js engineering overflow for agencies in Australia and Malaysia.",
         },
       ],
     },

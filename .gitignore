@@ -17,3 +17,6 @@
 npm-debug.log*
 next-env.d.ts
 *.tsbuildinfo
+
+# local AI agent skills
+/.agents/

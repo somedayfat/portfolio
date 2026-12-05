@@ -47,46 +47,48 @@
   --selection-ink: #0a0a0a;
 }
 
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-html {
-  scroll-behavior: smooth;
-  background-color: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background-color: var(--bg);
-  color: var(--ink);
-  letter-spacing: -0.011em;
-  transition: background-color 180ms ease, color 180ms ease;
-}
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    letter-spacing: -0.011em;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
 
-::selection {
-  background-color: var(--selection-bg);
-  color: var(--selection-ink);
-}
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-ink);
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-  outline: 1.5px solid var(--ink);
-  outline-offset: 2px;
-  border-radius: 6px;
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 1.5px solid var(--ink);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
 }
 
 /* Typography utilities */

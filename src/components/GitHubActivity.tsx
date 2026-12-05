@@ -286,7 +286,7 @@ export function GitHubActivity() {
         </div>
 
         <div className="mt-3.5 pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-[12px] text-[var(--ink-muted)]">
-          <span className="tabular-nums">
+          <span className="tabular-nums" suppressHydrationWarning>
             {hovered ? (
               <>
                 <span className="font-medium text-[var(--ink)]">

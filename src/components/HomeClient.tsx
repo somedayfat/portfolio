@@ -25,7 +25,10 @@ export function HomeClient() {
   const filterOptions: { id: FilterOption; label: string }[] = [
     { id: "all", label: locale === "id" ? "Semua" : "All" },
     { id: "software", label: locale === "id" ? "Sistem" : "Systems" },
-    { id: "infrastructure", label: locale === "id" ? "Jaringan" : "Network" },
+    {
+      id: "infrastructure",
+      label: locale === "id" ? "Infra & Jaringan" : "Infra & Network",
+    },
     { id: "venture", label: "Studio" },
   ];
 
@@ -250,9 +253,18 @@ export function HomeClient() {
               <div className="mt-2 space-y-2">
                 {PROFILE.sideProjects.map((proj) => (
                   <div key={proj.name} className="text-[13px] leading-[1.55]">
-                    <span className="font-medium text-[var(--ink)]">
-                      {proj.name}
-                    </span>
+                    {proj.url ? (
+                      <ExternalLink
+                        href={proj.url}
+                        className="font-medium text-[var(--ink)] link-quiet hover:text-[var(--accent)]"
+                      >
+                        {proj.name}
+                      </ExternalLink>
+                    ) : (
+                      <span className="font-medium text-[var(--ink)]">
+                        {proj.name}
+                      </span>
+                    )}
                     <span className="text-[var(--ink-secondary)]">
                       {" "}
                       — {t(proj.description)}

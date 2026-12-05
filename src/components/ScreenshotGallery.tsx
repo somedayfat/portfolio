@@ -29,7 +29,8 @@ export function ScreenshotGallery({
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const total = screenshots.length;
-  const active = screenshots[activeIndex] ?? screenshots[0];
+  const safeIndex = activeIndex < total ? activeIndex : 0;
+  const active = screenshots[safeIndex] ?? screenshots[0];
 
   const handlePrev = useCallback(() => {
     setActiveIndex((prev) => (prev - 1 + total) % total);
@@ -59,7 +60,7 @@ export function ScreenshotGallery({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-4 text-[13px]">
             {screenshots.map((shot, idx) => {
-              const selected = idx === activeIndex;
+              const selected = idx === safeIndex;
               return (
                 <button
                   key={shot.src}
@@ -77,7 +78,7 @@ export function ScreenshotGallery({
             })}
           </div>
           <span className="text-[12px] text-[var(--ink-muted)] tabular-nums">
-            {activeIndex + 1} / {total}
+            {safeIndex + 1} / {total}
           </span>
         </div>
       )}
@@ -92,13 +93,21 @@ export function ScreenshotGallery({
               ? "Perbesar tangkapan layar"
               : "Expand screenshot fullscreen"
           }
-          className="relative block w-full aspect-[16/10] overflow-hidden cursor-zoom-in text-left"
+          className={`relative w-full aspect-[16/10] overflow-hidden cursor-zoom-in text-left ${
+            active.fit === "contain"
+              ? "flex items-center justify-center bg-[var(--bg-subtle)] p-2 sm:p-3"
+              : "block"
+          }`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={active.src}
             alt={`${projectTitle} — ${t(active.label)}`}
-            className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+            className={
+              active.fit === "contain"
+                ? "max-h-full max-w-full rounded-md object-contain shadow-xs transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                : "h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+            }
           />
           <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-lg bg-black/65 px-2.5 py-1 text-[11px] text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 backdrop-blur-sm">
             <Maximize2 className="h-3 w-3" />
@@ -200,7 +209,7 @@ export function ScreenshotGallery({
                 <span>{t(active.caption)}</span>
                 {total > 1 && (
                   <span className="font-code text-[11px] text-white/45">
-                    {activeIndex + 1} / {total}
+                    {safeIndex + 1} / {total}
                   </span>
                 )}
               </div>

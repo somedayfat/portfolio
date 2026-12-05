@@ -127,7 +127,7 @@ export function DiaryClient() {
         </h1>
         <p className="text-[14.5px] leading-[1.7] text-[var(--ink-secondary)]">
           {locale === "id"
-            ? "Catatan ringan seperti buku harian kerja: mulai dari rutinitas cek jaringan dan rak server di kantor, merapikan aplikasi internal (E-Form, Kupon, Inventory, Dashboard), sampai kiriman proyek Kalz Studio."
+            ? "Catatan ringan seperti buku harian kerja: mulai dari rutinitas cek jaringan dan rak server di kantor, merapikan aplikasi internal (Kupon RFID, Approval Form, Daelim EAM), sampai kiriman proyek Kalz Studio."
             : "A running field diary of office and infrastructure work — morning FortiGate checks, switch cable hygiene, shipping internal software updates, and occasional evening builds for Kalz Studio."}
         </p>
 
