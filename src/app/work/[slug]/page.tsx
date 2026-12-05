@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
+import { PROFILE } from "@/data/profile";
 import { CaseStudyView } from "@/components/CaseStudyView";
 
 export function generateStaticParams() {
@@ -20,8 +21,8 @@ export async function generateMetadata({
     return { title: "Not Found" };
   }
   return {
-    title: `${project.title.id} — Emod`,
-    description: project.oneLiner.id,
+    title: `${project.title.en} — ${PROFILE.displayName}`,
+    description: project.oneLiner.en,
   };
 }
 

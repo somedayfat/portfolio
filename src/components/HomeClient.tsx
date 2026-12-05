@@ -1,21 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import React, { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  X,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/profile";
-import {
-  PROJECTS,
-  type CaseStudy,
-  type ProjectCategory,
-} from "@/data/projects";
+import { PROJECTS, type ProjectCategory } from "@/data/projects";
 import { DIARY_YEARS, PHOTOS } from "@/data/journal";
 import { useApp } from "./AppProvider";
 import { Bookshelf } from "./Bookshelf";
@@ -27,10 +16,6 @@ type FilterOption = "all" | ProjectCategory;
 export function HomeClient() {
   const { locale, t } = useApp();
   const [filter, setFilter] = useState<FilterOption>("all");
-  const [lightboxState, setLightboxState] = useState<{
-    project: CaseStudy;
-    shotIndex: number;
-  } | null>(null);
 
   const visibleProjects =
     filter === "all"
@@ -41,7 +26,7 @@ export function HomeClient() {
     { id: "all", label: locale === "id" ? "Semua" : "All" },
     { id: "software", label: locale === "id" ? "Sistem" : "Systems" },
     { id: "infrastructure", label: locale === "id" ? "Jaringan" : "Network" },
-    { id: "venture", label: locale === "id" ? "Studio" : "Studio" },
+    { id: "venture", label: "Studio" },
   ];
 
   // Pull 3 latest diary snippets for the Overview preview
@@ -56,36 +41,10 @@ export function HomeClient() {
     )
     .slice(0, 3);
 
-  useEffect(() => {
-    if (!lightboxState) return;
-    const total = lightboxState.project.screenshots.length;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightboxState(null);
-      if (e.key === "ArrowLeft" && total > 1) {
-        setLightboxState((prev) =>
-          prev
-            ? { ...prev, shotIndex: (prev.shotIndex - 1 + total) % total }
-            : null
-        );
-      }
-      if (e.key === "ArrowRight" && total > 1) {
-        setLightboxState((prev) =>
-          prev ? { ...prev, shotIndex: (prev.shotIndex + 1) % total } : null
-        );
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxState]);
-
-  const activeLightboxShot = lightboxState
-    ? lightboxState.project.screenshots[lightboxState.shotIndex]
-    : null;
-
   return (
     <div className="reveal space-y-20">
       {/* ================================================================
-          01 · QUIET INTRO (thanhdatnguyen.com calm flat hierarchy)
+          01 · QUIET INTRO
          ================================================================ */}
       <section className="space-y-5">
         <h1 className="font-display text-[23px] sm:text-[26px] font-medium leading-[1.28] text-[var(--ink)] tracking-[-0.025em]">
@@ -96,11 +55,11 @@ export function HomeClient() {
           {t(PROFILE.heroLead)}
         </p>
 
-        {/* Subtle boarding-pass spec strip (Montserrat 10px tracked labels) */}
+        {/* Clean boarding-pass spec strip (no redundant CV download button — links to /resume) */}
         <div className="pt-4 border-t border-[var(--border)] grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div>
             <div className="font-editorial-label text-[var(--ink-muted)]">
-              {locale === "id" ? "Lokasi" : "Base"}
+              {locale === "id" ? "Domisili" : "Based in"}
             </div>
             <div className="mt-1 text-[13px] font-medium text-[var(--ink)]">
               Cikarang, ID
@@ -109,10 +68,10 @@ export function HomeClient() {
 
           <div>
             <div className="font-editorial-label text-[var(--ink-muted)]">
-              {locale === "id" ? "Fokus" : "Focus"}
+              {locale === "id" ? "Jam terbang" : "Experience"}
             </div>
             <div className="mt-1 text-[13px] font-medium text-[var(--ink)]">
-              Apps &amp; NetOps
+              {locale === "id" ? "5+ Tahun IT Ops" : "5+ Years IT Ops"}
             </div>
           </div>
 
@@ -131,13 +90,13 @@ export function HomeClient() {
 
           <div>
             <div className="font-editorial-label text-[var(--ink-muted)]">
-              {locale === "id" ? "Catatan Kerja" : "IT Ops Log"}
+              Resume
             </div>
             <Link
-              href="/diary"
+              href="/resume"
               className="mt-1 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
             >
-              Nov 2026
+              <span>{locale === "id" ? "Lihat CV" : "Read CV"}</span>
               <ArrowRight className="h-3 w-3 opacity-60" />
             </Link>
           </div>
@@ -145,12 +104,14 @@ export function HomeClient() {
       </section>
 
       {/* ================================================================
-          02 · SELECTED PROJECTS (2-column clean visual gallery)
+          02 · THINGS I'VE DONE (Clean vertical list — click for photos & full details)
          ================================================================ */}
       <section id="work" className="scroll-mt-16">
-        <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 mb-4">
           <h2 className="font-display text-[18px] font-medium text-[var(--ink)]">
-            {locale === "id" ? "Karya Pilihan" : "Selected Projects"}
+            {locale === "id"
+              ? "Yang pernah saya kerjakan"
+              : "Things I've done"}
           </h2>
 
           <div className="flex items-center gap-4 text-[13px]">
@@ -161,11 +122,10 @@ export function HomeClient() {
                   key={item.id}
                   type="button"
                   onClick={() => setFilter(item.id)}
-                  className={`transition-colors cursor-pointer ${
-                    active
+                  className={`transition-colors cursor-pointer ${active
                       ? "text-[var(--ink)] font-medium underline underline-offset-4 decoration-[var(--ink)]"
                       : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </button>
@@ -174,64 +134,41 @@ export function HomeClient() {
           </div>
         </div>
 
-        <div
-          className={`grid gap-x-6 gap-y-9 ${
-            visibleProjects.length === 1
-              ? "grid-cols-1"
-              : "grid-cols-1 sm:grid-cols-2"
-          }`}
-        >
-          {visibleProjects.map((project) => {
-            const leadShot = project.screenshots[0];
-            return (
-              <article key={project.slug} className="group flex flex-col">
-                {/* Clean visual frame — zero fake browser bars, click to zoom */}
-                {leadShot && (
-                  <button
-                    type="button"
-                    onClick={() => setLightboxState({ project, shotIndex: 0 })}
-                    aria-label={`${locale === "id" ? "Perbesar preview" : "Preview"} ${t(project.title)}`}
-                    className="relative block w-full aspect-[16/10] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] cursor-zoom-in text-left transition-colors hover:border-[var(--border-strong)]"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={leadShot.src}
-                      alt={t(project.title)}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                    />
-                  </button>
-                )}
-
-                {/* Title row + link to full case study */}
-                <div className="mt-3 flex items-baseline justify-between gap-2">
-                  <Link
-                    href={`/work/${project.slug}`}
-                    className="inline-flex items-center gap-1 font-display text-[15px] font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors leading-snug"
-                  >
-                    <span>{t(project.title)}</span>
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-45 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                  <span className="text-[12px] text-[var(--ink-muted)] tabular-nums shrink-0">
-                    {project.year}
-                  </span>
+        <div className="space-y-1">
+          {visibleProjects.map((project) => (
+            <Link
+              key={project.slug}
+              href={`/work/${project.slug}`}
+              className="group block -mx-3 px-3 py-3.5 rounded-xl hover:bg-[var(--surface)]/80 transition-colors"
+            >
+              <div className="flex items-baseline justify-between gap-3">
+                <div className="inline-flex items-center gap-1.5 font-display text-[15px] font-medium text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors leading-snug">
+                  <span>{t(project.title)}</span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0" />
                 </div>
+                <span className="text-[12.5px] text-[var(--ink-muted)] tabular-nums shrink-0">
+                  {project.year}
+                </span>
+              </div>
 
-                <p className="mt-1 text-[13.5px] leading-[1.58] text-[var(--ink-secondary)] line-clamp-2">
-                  {t(project.oneLiner)}
-                </p>
-              </article>
-            );
-          })}
+              <p className="mt-1 text-[13.5px] leading-[1.6] text-[var(--ink-secondary)]">
+                {t(project.oneLiner)}
+              </p>
+
+              <div className="mt-1.5 text-[11.5px] text-[var(--ink-muted)]">
+                {t(project.categoryLabel)} · {t(project.highlightTag)}
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
       {/* ================================================================
-          03 · WORK EXPERIENCE (thanhdatnguyen.com calm neutral cards)
+          03 · WHERE I'VE WORKED
          ================================================================ */}
       <section id="about" className="scroll-mt-16">
         <h2 className="font-display text-[18px] font-medium text-[var(--ink)] mb-5">
-          {locale === "id" ? "Pengalaman Kerja" : "Work Experience"}
+          {locale === "id" ? "Perjalanan kerja" : "Where I've worked"}
         </h2>
 
         <div className="space-y-3">
@@ -259,7 +196,7 @@ export function HomeClient() {
                   </span>
                 </div>
                 <span className="text-[13px] text-[var(--ink-muted)] tabular-nums shrink-0">
-                  {exp.period}
+                  {t(exp.period)}
                 </span>
               </div>
 
@@ -270,7 +207,7 @@ export function HomeClient() {
           ))}
         </div>
 
-        {/* Quiet 2-column capability index underneath */}
+        {/* Quiet 2-column capability index */}
         <div className="mt-8 pt-6 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-8">
           {PROFILE.capabilities.map((cap) => (
             <div key={cap.id}>
@@ -286,21 +223,90 @@ export function HomeClient() {
             </div>
           ))}
         </div>
+
+        {/* Education, Certifications & Side Projects */}
+        <div className="mt-8 pt-6 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div className="space-y-4">
+            <div>
+              <div className="font-editorial-label text-[var(--ink-muted)]">
+                {locale === "id" ? "Pendidikan" : "Education"}
+              </div>
+              <div className="mt-1.5 font-display text-[14px] font-medium text-[var(--ink)]">
+                {t(PROFILE.education.degree)}
+              </div>
+              <div className="text-[12.5px] text-[var(--ink-secondary)]">
+                {PROFILE.education.institution} ·{" "}
+                <span className="tabular-nums">{PROFILE.education.period}</span>
+              </div>
+              <p className="mt-1 text-[12.5px] leading-[1.6] text-[var(--ink-muted)]">
+                {t(PROFILE.education.note)}
+              </p>
+            </div>
+
+            <div>
+              <div className="font-editorial-label text-[var(--ink-muted)]">
+                {locale === "id" ? "Proyek sampingan" : "Side projects"}
+              </div>
+              <div className="mt-2 space-y-2">
+                {PROFILE.sideProjects.map((proj) => (
+                  <div key={proj.name} className="text-[13px] leading-[1.55]">
+                    <span className="font-medium text-[var(--ink)]">
+                      {proj.name}
+                    </span>
+                    <span className="text-[var(--ink-secondary)]">
+                      {" "}
+                      — {t(proj.description)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <div>
+              <div className="font-editorial-label text-[var(--ink-muted)]">
+                {locale === "id"
+                  ? "Sertifikasi & pelatihan"
+                  : "Certifications & training"}
+              </div>
+              <ul className="mt-2 space-y-1 text-[13px] text-[var(--ink-secondary)]">
+                {PROFILE.certifications.map((cert) => (
+                  <li key={cert}>{cert}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-[12.5px] text-[var(--ink-muted)]">
+              <span>
+                {locale === "id" ? "Di luar layar: " : "Off-screen: "}
+                {PROFILE.interests[locale].join(" · ")}
+              </span>
+              <Link
+                href="/resume"
+                className="inline-flex items-center gap-1 font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
+              >
+                {locale === "id" ? "Buka resume" : "Full resume"}
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ================================================================
-          04 · IT OPS DIARY & RECENT FRAMES (manjusha.space warmth)
+          04 · DAY-TO-DAY IN IT OPS & RECENT FRAMES
          ================================================================ */}
       <section>
         <div className="flex items-baseline justify-between gap-4 mb-4">
           <h2 className="font-display text-[18px] font-medium text-[var(--ink)]">
-            {locale === "id" ? "Diary IT Operations" : "IT Ops Diary"}
+            {locale === "id" ? "Keseharian di IT Ops" : "Day-to-day in IT Ops"}
           </h2>
           <Link
             href="/diary"
             className="inline-flex items-center gap-1 text-[13px] text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
           >
-            {locale === "id" ? "Buka semua catatan" : "Read all logs"}
+            {locale === "id" ? "Lihat semua catatan" : "See all notes"}
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -325,42 +331,44 @@ export function HomeClient() {
           ))}
         </div>
 
-        {/* Compact recent photography filmstrip */}
+        {/* Compact recent photography strip */}
         <div className="mt-6 pt-6 border-t border-[var(--border)]">
           <div className="flex items-baseline justify-between gap-4 mb-3">
             <span className="font-editorial-label text-[var(--ink-muted)]">
-              {locale === "id" ? "Foto terbaru" : "Recent frames"}
+              {locale === "id" ? "Lewat lensa saya" : "Through my lens"}
             </span>
             <Link
               href="/photos"
               className="inline-flex items-center gap-1 text-[12.5px] text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
             >
-              {locale === "id" ? "Galeri foto" : "View photos"}
+              {locale === "id" ? "Semua foto & video" : "All photos & clips"}
               <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
           <div className="grid grid-cols-4 gap-2.5">
-            {PHOTOS.map((photo) => (
-              <Link
-                key={photo.id}
-                href="/photos"
-                className="group block aspect-[4/3] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={photo.src}
-                  alt={t(photo.title)}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                />
-              </Link>
-            ))}
+            {PHOTOS.filter((p) => p.kind === "photo")
+              .slice(0, 4)
+              .map((photo) => (
+                <Link
+                  key={photo.id}
+                  href="/photos"
+                  className="group block aspect-[4/3] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={photo.src}
+                    alt={t(photo.title)}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                </Link>
+              ))}
           </div>
         </div>
       </section>
 
       {/* ================================================================
-          05 · MY BOOKSHELF (Interactive clickable 3D book spines)
+          05 · MY BOOKSHELF (thanhdatnguyen.com precision)
          ================================================================ */}
       <section>
         <div className="flex items-baseline justify-between gap-4 mb-3">
@@ -371,26 +379,28 @@ export function HomeClient() {
             href="/books"
             className="inline-flex items-center gap-1 text-[13px] text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
           >
-            {locale === "id" ? "Daftar lengkap" : "All books"}
+            {locale === "id" ? "Lihat semua" : "See all"}
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <Bookshelf defaultOpenId="phoenix-project" />
+        <Bookshelf defaultOpenId="sapiens" />
       </section>
 
       {/* ================================================================
-          06 · GITHUB ACTIVITY (52-week contribution heatmap)
+          06 · CODING LATELY (GitHub Activity)
          ================================================================ */}
       <GitHubActivity />
 
       {/* ================================================================
-          07 · KALZ STUDIO (Quiet editorial note, zero bloated boxes)
+          07 · ON THE SIDE — KALZ STUDIO
          ================================================================ */}
       <section className="pt-8 border-t border-[var(--border)] space-y-3">
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="font-display text-[18px] font-medium text-[var(--ink)]">
-            {PROFILE.venture.name}
+            {locale === "id"
+              ? "Di luar kantor — Kalz Studio"
+              : "On the side — Kalz Studio"}
           </h2>
           <ExternalLink
             href={PROFILE.venture.url}
@@ -405,122 +415,6 @@ export function HomeClient() {
           {t(PROFILE.venture.description)}
         </p>
       </section>
-
-      {/* ================================================================
-          HOMEPAGE QUICK-PREVIEW LIGHTBOX
-         ================================================================ */}
-      {lightboxState &&
-        activeLightboxShot &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={t(lightboxState.project.title)}
-            onClick={() => setLightboxState(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-4 sm:p-8 backdrop-blur-sm"
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="relative flex w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111112] text-white shadow-2xl"
-            >
-              <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3">
-                <div className="min-w-0">
-                  <div className="truncate font-display text-[14px] font-medium">
-                    {t(lightboxState.project.title)}
-                  </div>
-                  <div className="text-[11.5px] text-white/55">
-                    {t(activeLightboxShot.label)}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <Link
-                    href={`/work/${lightboxState.project.slug}`}
-                    onClick={() => setLightboxState(null)}
-                    className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-3 py-1 text-[12px] text-white hover:bg-white/20 transition-colors"
-                  >
-                    {locale === "id" ? "Baca studi kasus" : "Case study"}
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => setLightboxState(null)}
-                    aria-label="Close preview"
-                    className="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white cursor-pointer"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-
-              <div className="relative flex items-center justify-center bg-black/40 p-3 sm:p-5 max-h-[76vh]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={activeLightboxShot.src}
-                  alt={`${t(lightboxState.project.title)} — ${t(activeLightboxShot.label)}`}
-                  className="max-h-[70vh] w-auto rounded-lg object-contain"
-                />
-
-                {lightboxState.project.screenshots.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLightboxState((prev) =>
-                          prev
-                            ? {
-                                ...prev,
-                                shotIndex:
-                                  (prev.shotIndex -
-                                    1 +
-                                    prev.project.screenshots.length) %
-                                  prev.project.screenshots.length,
-                              }
-                            : null
-                        )
-                      }
-                      aria-label="Previous screenshot"
-                      className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-white/15 bg-black/60 p-2 text-white hover:bg-black/85 cursor-pointer"
-                    >
-                      <ChevronLeft className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLightboxState((prev) =>
-                          prev
-                            ? {
-                                ...prev,
-                                shotIndex:
-                                  (prev.shotIndex + 1) %
-                                  prev.project.screenshots.length,
-                              }
-                            : null
-                        )
-                      }
-                      aria-label="Next screenshot"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-white/15 bg-black/60 p-2 text-white hover:bg-black/85 cursor-pointer"
-                    >
-                      <ChevronRight className="h-4 w-4" />
-                    </button>
-                  </>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-4 py-3 text-[12.5px] text-white/75">
-                <span>{t(activeLightboxShot.caption)}</span>
-                {lightboxState.project.screenshots.length > 1 && (
-                  <span className="font-code text-[11px] text-white/45">
-                    {lightboxState.shotIndex + 1} /{" "}
-                    {lightboxState.project.screenshots.length}
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
     </div>
   );
 }

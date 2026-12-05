@@ -14,7 +14,7 @@ export function SiteFooter() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText("hello@kalzstudio.com");
+      await navigator.clipboard.writeText(PROFILE.primaryEmail);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -30,14 +30,14 @@ export function SiteFooter() {
       <div className="max-w-[940px] mx-auto px-5 sm:px-8 py-12 sm:py-14">
         <div className="flex flex-col md:flex-row md:items-start gap-8 md:gap-14">
           {/* Left column aligning with sidebar */}
-          <div className="w-full md:w-[186px] shrink-0">
+          <div className="w-full md:w-[196px] shrink-0">
             <div className="font-editorial-label text-[var(--ink-muted)]">
-              {locale === "id" ? "Kontak" : "Connect"}
+              {locale === "id" ? "Ngobrol yuk" : "Say hi"}
             </div>
             <p className="mt-2 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
               {locale === "id"
-                ? "Terbuka untuk diskusi sistem internal, jaringan, & proyek web."
-                : "Open for internal software, network architecture, & web builds."}
+                ? "Terbuka untuk peluang IT Specialist, obrolan infra, atau proyek web."
+                : "Always up for chatting about IT Ops, infrastructure, or web builds."}
             </p>
           </div>
 
@@ -46,33 +46,33 @@ export function SiteFooter() {
             <p className="text-[14.5px] leading-[1.65] text-[var(--ink-secondary)]">
               {locale === "id" ? (
                 <>
-                  Ada proses manual atau jaringan kantor yang ingin dirapikan?
-                  Kirim email ke{" "}
+                  Ingin berdiskusi soal peluang kerja, infrastruktur IT, atau
+                  aplikasi internal? Kirim email ke{" "}
                   <button
                     type="button"
                     onClick={handleCopyEmail}
                     className="inline-flex items-center gap-1 font-medium text-[var(--ink)] link-quiet cursor-pointer"
                   >
-                    hello@kalzstudio.com
+                    {PROFILE.primaryEmail}
                     {copied ? (
                       <Check className="h-3.5 w-3.5 text-[var(--status-ok)]" />
                     ) : (
                       <Copy className="h-3 w-3 opacity-55" />
                     )}
                   </button>{" "}
-                  <span className="text-[var(--accent)]">atau</span> sapa langsung
-                  lewat tautan di bawah.
+                  <span className="text-[var(--accent)]">atau</span> hubungi
+                  langsung lewat tautan di bawah.
                 </>
               ) : (
                 <>
-                  Have a messy workflow or office network worth untangling?
-                  Drop a note at{" "}
+                  Looking to collaborate on IT infrastructure, internal tools,
+                  or a new role? Drop a note at{" "}
                   <button
                     type="button"
                     onClick={handleCopyEmail}
                     className="inline-flex items-center gap-1 font-medium text-[var(--ink)] link-quiet cursor-pointer"
                   >
-                    hello@kalzstudio.com
+                    {PROFILE.primaryEmail}
                     {copied ? (
                       <Check className="h-3.5 w-3.5 text-[var(--status-ok)]" />
                     ) : (
@@ -120,6 +120,12 @@ export function SiteFooter() {
                 © 2026 {PROFILE.displayName} · Cikarang, Bekasi
               </span>
               <div className="flex items-center gap-4">
+                <Link
+                  href="/resume"
+                  className="hover:text-[var(--ink)] transition-colors"
+                >
+                  /resume
+                </Link>
                 <Link
                   href="/diary"
                   className="hover:text-[var(--ink)] transition-colors"

@@ -231,7 +231,7 @@ export function GitHubActivity() {
     <section>
       <div className="flex items-baseline justify-between gap-4 mb-4">
         <h2 className="font-display text-[18px] font-medium text-[var(--ink)]">
-          {locale === "id" ? "Aktivitas GitHub" : "GitHub Activity"}
+          {locale === "id" ? "Aktivitas ngoding" : "Coding lately"}
         </h2>
         <ExternalLink
           href={`https://github.com/${username}`}

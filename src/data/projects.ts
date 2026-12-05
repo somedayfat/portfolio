@@ -656,16 +656,16 @@ export const PROJECTS: CaseStudy[] = [
       en: "Inventory & IT Asset Management",
     },
     subtitle: {
-      id: "Kontrol stok masuk-keluar, pelacakan pemegang aset, dan stock opname cepat berbasis QR",
-      en: "Transaction-backed stock ledger, asset custody tracking, and rapid QR stock-takes",
+      id: "Kontrol stok masuk-keluar, pelacakan ~600 aset mesin, dan konsep stock opname offline-first berbasis QR",
+      en: "Transaction-backed stock ledger, ~600-machine asset custody, and offline-first QR stock-opname design",
     },
     oneLiner: {
-      id: "Menghilangkan selisih stok antara catatan dan fisik gudang serta mendokumentasikan siklus hidup setiap aset perangkat.",
-      en: "Eliminated ghost inventory discrepancies and established clear chain-of-custody across IT and warehouse assets.",
+      id: "Menghilangkan selisih stok antara catatan dan fisik gudang serta merancang stock opname offline-first untuk ~600 aset mesin & perangkat IT.",
+      en: "Eliminated ghost inventory discrepancies and designed offline-first stock-opname workflows for ~600 factory machines and IT assets.",
     },
     highlightTag: {
-      id: "Ledger Transaksi · Low-Stock Alert",
-      en: "Immutable Ledger · Low-Stock Alerts",
+      id: "~600 Aset Mesin · Offline-First QR",
+      en: "~600 Machine Assets · Offline-First QR",
     },
     role: {
       id: "Full-Stack Systems Engineer",
@@ -841,20 +841,20 @@ export const PROJECTS: CaseStudy[] = [
     },
     diagramType: "network",
     title: {
-      id: "Enterprise Network Relayout: FortiGate, VLAN, L2/L3 Switch & Huawei Mesh AP",
-      en: "Enterprise Network Relayout: FortiGate, VLAN, L2/L3 Switch & Huawei Mesh AP",
+      id: "Enterprise Network Relayout: FortiGate 60F, IPsec/IKEv2 VPN, Huawei L2/L3 & SIEM",
+      en: "Enterprise Network Relayout: FortiGate 60F, IPsec/IKEv2 VPN, Huawei L2/L3 & SIEM",
     },
     subtitle: {
-      id: "Perancangan ulang topologi jaringan terisolasi, aman, dan wireless seamless roaming",
-      en: "Re-architecting a flat office/plant network into a segmented, resilient enterprise fabric",
+      id: "Perancangan ulang topologi jaringan pabrik terisolasi VLAN, VPN IKEv2 FortiClient, dan monitoring Wazuh SIEM",
+      en: "Re-architecting a manufacturing network with FortiGate 60F, IPsec/IKEv2 VPN, Huawei L2/L3 VLANs, and Wazuh SIEM",
     },
     oneLiner: {
-      id: "Memigrasikan jaringan flat yang sering putus & rawan konflik IP ke arsitektur FortiGate NGFW, segmentasi VLAN, L2/L3 Switch, dan Huawei Mesh AP.",
-      en: "Migrated an unstable flat network into a segmented FortiGate NGFW, L3/L2 managed switching, VLAN, and Huawei Mesh wireless architecture.",
+      id: "Memigrasikan jaringan flat ke arsitektur FortiGate 60F + VPN IPsec/IKEv2 (FortiClient), Huawei L2/L3 Managed Switch ber-VLAN, Huawei Wireless AP, dan Wazuh SIEM.",
+      en: "Migrated an unsegmented network onto FortiGate 60F + IPsec/IKEv2 FortiClient VPN, VLAN-segmented Huawei L2/L3 Switches, Huawei Wireless APs, and Wazuh SIEM.",
     },
     highlightTag: {
-      id: "FortiGate · VLAN · L2/L3 · Huawei Mesh",
-      en: "FortiGate · VLAN · L2/L3 · Huawei Mesh",
+      id: "FortiGate 60F · IKEv2 · Huawei · Wazuh",
+      en: "FortiGate 60F · IKEv2 · Huawei · Wazuh",
     },
     role: {
       id: "Lead Network & Infrastructure Engineer",
@@ -887,13 +887,13 @@ export const PROJECTS: CaseStudy[] = [
       },
     ],
     stack: [
-      "FortiGate NGFW",
+      "FortiGate 60F NGFW",
+      "IPsec / IKEv2 (FortiClient)",
       "802.1Q VLAN",
-      "L3 Core Switch",
-      "L2 Access Switch",
-      "Huawei Enterprise AP (Mesh)",
-      "Dual-WAN SD-WAN",
-      "Traffic Shaping",
+      "Huawei L2/L3 Switches",
+      "Huawei Wireless AP",
+      "Wazuh SIEM",
+      "MikroTik & QoS",
     ],
     problem: {
       headline: {
@@ -1039,20 +1039,20 @@ export const PROJECTS: CaseStudy[] = [
     },
     diagramType: "kalz",
     title: {
-      id: "Kalz Studio — Engineer-Led Web & Software Studio",
-      en: "Kalz Studio — Engineer-Led Web & Software Studio",
+      id: "PT Kalz Digital Studio (kalzstudio.com)",
+      en: "PT Kalz Digital Studio (kalzstudio.com)",
     },
     subtitle: {
-      id: "Usaha pengembangan web performa tinggi dan sistem internal bisnis berbasis di Cikarang",
-      en: "My independent web systems & custom internal software studio based in Cikarang",
+      id: "Agensi digital terdaftar (PT Perorangan, NIB aktif) untuk pengembangan web, SEO, branding, dan infrastruktur IT",
+      en: "Registered digital agency (PT Perorangan, active NIB) delivering web engineering, SEO, branding, and IT infrastructure",
     },
     oneLiner: {
-      id: "Studio rekayasa perangkat lunak yang saya kelola untuk membantu perusahaan industri, UMKM, dan agensi APAC membangun web serta aplikasi internal tanpa birokrasi berbelit.",
-      en: "An engineer-led studio I operate to build fast web platforms, bespoke internal factory apps, and white-label Next.js systems for APAC clients.",
+      id: "Agensi digital & layanan IT terdaftar yang saya dirikan untuk web berperforma tinggi (PageSpeed 99–100 via Cloudflare), SEO, branding, hingga instalasi CCTV, Server, PABX, dan Networking.",
+      en: "Registered digital agency & IT services studio delivering 99–100 PageSpeed websites via Cloudflare, SEO, branding, and onsite CCTV, Server, PABX, and Networking.",
     },
     highlightTag: {
-      id: "kalzstudio.com · Live",
-      en: "kalzstudio.com · Live",
+      id: "PT Perorangan · PageSpeed 99–100",
+      en: "PT Perorangan · 99–100 PageSpeed",
     },
     role: {
       id: "Founder, Principal Engineer & Delivery Lead",

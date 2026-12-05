@@ -6,7 +6,7 @@ export interface LocalizedText {
 }
 
 export interface ExperienceItem {
-  period: string;
+  period: LocalizedText;
   role: LocalizedText;
   organization: string;
   location: string;
@@ -16,7 +16,6 @@ export interface ExperienceItem {
 
 export interface CapabilityGroup {
   id: string;
-  code: string;
   title: LocalizedText;
   description: LocalizedText;
   skills: string[];
@@ -29,167 +28,242 @@ export interface ContactLink {
   external?: boolean;
 }
 
+export interface EducationItem {
+  degree: LocalizedText;
+  institution: string;
+  period: string;
+  note: LocalizedText;
+}
+
+export interface SideProjectItem {
+  name: string;
+  url?: string;
+  role: LocalizedText;
+  description: LocalizedText;
+}
+
 // ============================================================================
 // [EDIT BIODATA DI SINI]
-// Semua data profil pribadi, kontak, pengalaman, dan keahlian terpusat di file ini.
-// Cukup ubah nilai di bawah ini untuk menyesuaikan nama lengkap, bio, atau tautan Anda.
+// Profil utama Sutrisno — disinkronkan dengan CV terbaru.
 // ============================================================================
 export const PROFILE = {
-  // Ganti `displayName` dan `fullName` dengan nama asli Anda jika ingin ditampilkan penuh
-  monogram: "emod.",
-  displayName: "Emod",
-  fullName: "Emod (Kalz Studio)",
+  monogram: "s.",
+  displayName: "Sutrisno (Emod)",
+  fullName: "Sutrisno",
   handle: "somedayfat",
+  avatar: "/avatar.png",
+  resumePdfPath: "/Sutrisno-CV.pdf",
+  primaryEmail: "sutrisnojunanta@gmail.com",
   role: {
-    id: "IT Systems & Network Engineer · Founder Kalz Studio",
-    en: "IT Systems & Network Engineer · Founder of Kalz Studio",
+    id: "IT Specialist & General Affairs",
+    en: "IT Specialist & General Affairs",
   } satisfies LocalizedText,
-  location: "Cikarang, Bekasi · ID",
-  coordinates: "6°17'S 107°09'E",
+  location: "Cikarang–Bekasi, Indonesia",
   timezone: "Asia/Jakarta",
-  timezoneLabel: "WIB · GMT+7",
   availability: {
-    id: "Terbuka untuk kolaborasi sistem internal, relayout jaringan, & proyek web",
-    en: "Open for internal systems, enterprise network architecture, & web engineering",
+    id: "Terbuka untuk peluang IT Specialist / Infrastructure & kolaborasi proyek web/sistem internal.",
+    en: "Open for IT Specialist / Infrastructure opportunities and web or internal software engagements.",
   } satisfies LocalizedText,
   heroHeadline: {
-    id: "Merancang sistem internal yang rapi dan infrastruktur jaringan yang tenang.",
-    en: "Building quiet internal software and resilient enterprise networks.",
+    id: "Mengelola operasional IT manufaktur secara menyeluruh dan membangun sistem internal yang bekerja nyata.",
+    en: "Running end-to-end manufacturing IT operations and building internal software that works.",
   } satisfies LocalizedText,
   heroLead: {
-    id: "Saya membantu operasional bisnis dan industri keluar dari proses manual serta jaringan yang rapuh — mulai dari E-Form, sistem kupon, dashboard operasional, inventaris aset, hingga relayout jaringan berbasis FortiGate, VLAN, L2/L3 Switch, dan Huawei Mesh AP. Di luar pekerjaan internal, saya mengelola Kalz Studio.",
-    en: "I help industrial and enterprise teams leave fragile spreadsheets and unstable networks behind — shipping E-Forms, digital coupon systems, live operational dashboards, asset inventories, and full FortiGate + VLAN + L2/L3 + Huawei Mesh network overhauls. Independently, I run Kalz Studio.",
-  } satisfies LocalizedText,
-  aboutExtended: {
-    id: "Berbasis di koridor industri Cikarang–Bekasi, saya terbiasa berdiri di persimpangan antara software engineering dan infrastruktur lapangan. Ketika sebuah proses tersendat, saya tidak berhenti di tampilan antarmuka — saya menelusuri alur kerjanya dari kabel switch dan segmentasi VLAN hingga logika database, audit trail, dan pengalaman pengguna di lantai operasional.",
-    en: "Based in the Cikarang–Bekasi industrial corridor, I work at the intersection of software engineering and physical network infrastructure. When an operation slows down, I look past the surface UI — tracing the problem from switch uplinks and VLAN boundaries up through database design, audit trails, and day-to-day usability.",
+    id: "Saya Sutrisno — IT Specialist dengan pengalaman 5+ tahun mengelola seluruh infrastruktur IT di perusahaan manufaktur secara mandiri, mulai dari Windows & Linux Server, Virtual Machines, NAS, FortiGate 60F & IPsec/IKEv2 VPN, Huawei L2/L3 Switch, VLAN, Wireless AP, Wazuh SIEM, CCTV & PABX, hingga service desk 60+ pengguna dan pengembangan aplikasi internal. Di luar kantor, saya mendirikan PT Kalz Digital Studio.",
+    en: "I'm Sutrisno — an IT Specialist with 5+ years of hands-on experience independently running end-to-end IT operations in a manufacturing company: Windows & Linux Servers, Virtual Machines, NAS, FortiGate 60F & IPsec/IKEv2 VPN, Huawei L2/L3 Switches, VLANs, Wireless APs, Wazuh SIEM, CCTV & PABX, 60+ user service desk, and internal application development. Outside work, I founded PT Kalz Digital Studio.",
   } satisfies LocalizedText,
   venture: {
-    name: "Kalz Studio",
+    name: "PT Kalz Digital Studio",
     domain: "kalzstudio.com",
     url: "https://kalzstudio.com",
     tagline: {
-      id: "Engineer-led web & custom internal software studio berbasis di Cikarang, Bekasi.",
-      en: "Engineer-led web systems & custom internal software studio based in Cikarang, Bekasi.",
+      id: "Agensi digital & layanan infrastruktur IT terdaftar (PT Perorangan, NIB aktif) berbasis di Cikarang.",
+      en: "Registered digital agency & IT infrastructure services studio (PT Perorangan, active NIB) based in Cikarang.",
     } satisfies LocalizedText,
     description: {
-      id: "Melayani pembuatan website korporasi/multilingual berkecepatan tinggi (Next.js, React, Edge), aplikasi internal pabrik pengganti spreadsheet tanpa jebakan biaya per-user, serta kolaborasi white-label Figma-to-Next.js bagi agensi digital di kawasan APAC (Australia & Malaysia).",
-      en: "Delivering high-speed corporate & multilingual websites (Next.js, React, Edge), bespoke factory internal apps that replace spreadsheets without per-seat SaaS lock-in, and white-label Figma-to-Next.js overflow builds for APAC agencies (Australia & Malaysia).",
+      id: "Melayani pembuatan website berperforma tinggi (PageSpeed 99–100 via Cloudflare), SEO, Google Business Profile, branding, serta layanan infrastruktur IT lapangan (CCTV, Server, PABX, dan Networking) dari proposal hingga dokumentasi teknis penuh.",
+      en: "Delivering high-performance websites (99–100 PageSpeed via Cloudflare), SEO, Google Business Profile, branding, and onsite IT infrastructure services (CCTV, Server, PABX, and Networking) from proposal to full technical handover.",
     } satisfies LocalizedText,
   },
   capabilities: [
     {
-      id: "software",
-      code: "01 / SOFTWARE & INTERNAL SYSTEMS",
+      id: "infrastructure",
       title: {
-        id: "Aplikasi Internal & Web Modern",
-        en: "Internal Apps & Modern Web",
+        id: "Server, Jaringan & Keamanan",
+        en: "Servers, Networking & Security",
       },
       description: {
-        id: "Mengubah formulir kertas, rekap spreadsheet, dan alur approval manual menjadi sistem web cepat dengan kontrol akses, validasi, dan jejak audit.",
-        en: "Turning paper forms, scattered spreadsheets, and manual approvals into fast web systems with role control, validation, and audit trails.",
+        id: "Mengelola infrastruktur end-to-end: Windows/Linux Server, VM, NAS, FortiGate 60F, IPsec/IKEv2 VPN, Huawei L2/L3 Switch, VLAN, Wireless AP, Wazuh SIEM, CCTV, dan PABX.",
+        en: "End-to-end infrastructure ownership across Windows/Linux Servers, Virtual Machines, NAS, FortiGate 60F, IPsec/IKEv2 VPN, Huawei L2/L3 Switches, VLANs, Wireless APs, Wazuh SIEM, CCTV, and PABX.",
       },
       skills: [
-        "Next.js / React",
-        "TypeScript",
-        "Workflow & E-Form",
-        "Operational Dashboards",
-        "Inventory & QR Systems",
-        "REST API & SQL",
-        "Edge / Vercel / Cloudflare",
+        "Windows Server",
+        "Linux",
+        "Virtual Machines (VM)",
+        "NAS",
+        "FortiGate 60F",
+        "IPsec / IKEv2 VPN",
+        "Huawei L2/L3 Switch & AP",
+        "VLAN & MikroTik",
+        "Wazuh SIEM",
+        "CCTV & PABX",
       ],
     },
     {
-      id: "infrastructure",
-      code: "02 / NETWORK & INFRASTRUCTURE",
+      id: "software",
       title: {
-        id: "Arsitektur Jaringan & Keamanan",
-        en: "Network Architecture & Security",
+        id: "Aplikasi Internal, Otomatisasi & IT Ops",
+        en: "Internal Apps, Scripting & IT Management",
       },
       description: {
-        id: "Merancang ulang topologi jaringan kantor dan pabrik agar terisolasi, tahan gangguan, bebas dead zone Wi-Fi, dan mudah ditelusuri saat troubleshooting.",
-        en: "Re-architecting office and plant networks for clean isolation, high uptime, seamless roaming without Wi-Fi dead zones, and rapid troubleshooting.",
+        id: "Membangun aplikasi web internal (Node.js/Express, Next.js, Laravel), skrip PowerShell untuk otomasi maintenance, serta menjalankan Service Desk 60+ pengguna dan inventaris ~600 aset mesin.",
+        en: "Building internal web apps (Node.js/Express, Next.js, Laravel), PowerShell automation scripts, 60+ user SLA-driven Service Desk, backup/DR checks, and ~600-machine asset lifecycle management.",
       },
       skills: [
-        "FortiGate NGFW",
-        "VLAN Segmentation",
-        "L2 / L3 Managed Switch",
-        "Huawei AP (Mesh)",
-        "Dual-WAN Failover",
-        "VPN & Firewall Policy",
-        "RF Site Survey",
+        "PowerShell",
+        "Node.js / Express",
+        "Next.js / TypeScript",
+        "Laravel & SQL",
+        "WordPress",
+        "Service Desk & SLA",
+        "Asset Inventory",
+        "Backup & DR",
+        "Lightroom & Figma",
       ],
     },
   ] satisfies CapabilityGroup[],
   experience: [
     {
-      period: "2023 — Sekarang",
-      role: {
-        id: "Founder & Lead Engineer",
-        en: "Founder & Lead Engineer",
+      period: {
+        id: "Jan 2021 — Sekarang",
+        en: "Jan 2021 — Present",
       },
-      organization: "Kalz Studio",
+      role: {
+        id: "IT Specialist & General Affairs (GA)",
+        en: "IT Specialist & General Affairs (GA)",
+      },
+      organization: "PT Daelim Indonesia",
+      location: "Cikarang, Bekasi",
+      summary: {
+        id: "Bertanggung jawab penuh secara mandiri atas seluruh lingkungan IT manufaktur: Windows/Linux Server, NAS, VM, FortiGate 60F & migrasi VPN IPsec/IKEv2, Huawei L2/L3 Switch + VLAN + Wireless AP, Wazuh SIEM, CCTV & PABX, service desk 60+ pengguna, backup/DR, skrip PowerShell, serta membangun aplikasi internal (survey Node.js/Express, konsep mobile stock-opname offline-first untuk ~600 mesin, E-Form, & dashboard).",
+        en: "Independently responsible for the entire manufacturing IT environment as sole IT staff: Windows/Linux Servers, NAS, Virtual Machines, FortiGate 60F & IPsec/IKEv2 VPN migration, Huawei L2/L3 Switches, VLANs & Wireless APs, Wazuh SIEM, CCTV & PABX, 60+ user service desk, backup/DR, PowerShell automation, and internal applications (Node.js/Express survey app, offline-first ~600-machine stock-opname design, E-Form, & dashboards).",
+      },
+    },
+    {
+      period: {
+        id: "Mar 2026 — Sekarang",
+        en: "Mar 2026 — Present",
+      },
+      role: {
+        id: "Founder — Digital Agency & IT Services",
+        en: "Founder — Digital Agency & IT Services",
+      },
+      organization: "PT Kalz Digital Studio (kalzstudio.com)",
       location: "Cikarang, Bekasi",
       url: "https://kalzstudio.com",
       summary: {
-        id: "Memimpin arsitektur dan pengembangan website korporasi, aplikasi internal manufaktur/UMKM, dukungan IT koridor industri, serta kerja sama white-label Next.js untuk agensi luar negeri.",
-        en: "Leading architecture and engineering for corporate web systems, custom factory apps, onsite industrial IT support, and white-label Next.js builds for APAC agencies.",
+        id: "Mendirikan dan menjalankan agensi digital terdaftar (PT Perorangan, NIB aktif) yang menangani pengembangan website, SEO, Google Business Profile, branding, dan infrastruktur IT (CCTV, Server, PABX, Networking) — termasuk optimasi Cloudflare hingga skor PageSpeed 99–100.",
+        en: "Founded and operate a registered digital agency (PT Perorangan, active NIB) delivering web development, SEO, Google Business Profile, branding, and IT infrastructure services (CCTV, Server, PABX, Networking) — owning full delivery from proposals to Cloudflare 99–100 PageSpeed optimization.",
       },
     },
     {
-      period: "2022 — Sekarang",
+      period: {
+        id: "Agu 2020 — Des 2020",
+        en: "Aug 2020 — Dec 2020",
+      },
       role: {
-        id: "IT Systems & Network Engineer",
-        en: "IT Systems & Network Engineer",
+        id: "Digital Marketing",
+        en: "Digital Marketing",
       },
-      organization: "Enterprise & Industrial Operations",
-      location: "Koridor Industri Cikarang",
+      organization: "PT Daelim Indonesia",
+      location: "Cikarang, Bekasi",
       summary: {
-        id: "Membangun ekosistem aplikasi internal (E-Form, Kupon Digital, Dashboard Operasional, Inventory) serta memimpin relayout total jaringan berbasis FortiGate, VLAN, L2/L3 Switch, dan Huawei Mesh AP.",
-        en: "Built internal operational software (E-Form, Digital Coupons, Live Dashboards, Inventory) and led a full network relayout with FortiGate, VLANs, L2/L3 Switches, and Huawei Mesh APs.",
-      },
-    },
-    {
-      period: "2020 — 2022",
-      role: {
-        id: "Full-Stack Web & IT Support Specialist",
-        en: "Full-Stack Web & IT Support Specialist",
-      },
-      organization: "Independent & Contract Projects",
-      location: "Bekasi — Jakarta",
-      summary: {
-        id: "Menangani digitalisasi proses operasional, pemeliharaan perangkat jaringan dan workstation, hingga implementasi website bisnis yang cepat dan mudah dikelola.",
-        en: "Delivered operational digitization tools, network & workstation administration, and fast maintainable business websites.",
+        id: "Memproduksi konten media sosial dan fotografi produk untuk Instagram, Facebook, dan e-commerce; memantau SEO serta engagement; berkolaborasi lintas tim Marketing, Sales, dan Produk.",
+        en: "Produced social media content and product photography for Instagram, Facebook, and e-commerce; monitored SEO and engagement; collaborated across Marketing, Sales, and Product teams.",
       },
     },
   ] satisfies ExperienceItem[],
+  sideProjects: [
+    {
+      name: "bekasisociety.com",
+      url: "https://bekasisociety.com",
+      role: {
+        id: "Web Developer & Brand Designer",
+        en: "Web Developer & Brand Designer",
+      },
+      description: {
+        id: "Membangun portal berita berbasis WordPress, merancang identitas logo/branding, serta mengelola hosting dan pemeliharaan situs.",
+        en: "Built a WordPress news portal, designed the logo and brand identity, and managed hosting operations.",
+      },
+    },
+    {
+      name: "The Bridal Mate",
+      role: {
+        id: "Founder & Photographer",
+        en: "Founder & Photographer",
+      },
+      description: {
+        id: "Inisiatif layanan undangan pernikahan digital dan fotografi pernikahan (wedding photography).",
+        en: "Independent venture offering digital wedding invitations and wedding photography services.",
+      },
+    },
+  ] satisfies SideProjectItem[],
+  education: {
+    degree: {
+      id: "S1 Teknik Informatika (Informatics Engineering)",
+      en: "Bachelor of Informatics Engineering",
+    },
+    institution: "Universitas Pelita Bangsa",
+    period: "2015 — 2019",
+    note: {
+      id: "Asisten Dosen — membantu sesi perkuliahan, presensi mahasiswa, dan penilaian.",
+      en: "Lecturer Assistant — supported teaching sessions, student attendance, and grading.",
+    },
+  } satisfies EducationItem,
+  certifications: [
+    "FortiGate Firewall Security (NSE 4) / Administrator (FCP) Training — ID-Networkers (Feb 2026)",
+    "Technical Support Fundamentals — Google / Coursera (Nov 2021)",
+    "Web Development Path (Node.js) — Progate (May 2020)",
+    "Digital Talent Scholarship: HTML, CSS & JavaScript (98 Hours) — Kominfo × Progate (May 2020)",
+    "Front-End Web Development Fundamentals & Web Basics — Dicoding Indonesia (2020)",
+    "First Aid (P3K) Workplace Safety Training — PJK3 Citra Ardhita Medifarma (Nov 2024)",
+  ],
+  languages: [
+    { name: "Indonesian", level: "Native" },
+    { name: "English", level: "Intermediate (TOEFL ITP 496)" },
+  ],
+  interests: {
+    id: ["Fotografi", "Berkuda (Horse Riding)"],
+    en: ["Photography", "Horse Riding"],
+  },
   contacts: [
     {
-      label: "Studio",
-      value: "kalzstudio.com",
-      href: "https://kalzstudio.com",
+      label: "Email",
+      value: "sutrisnojunanta@gmail.com",
+      href: "mailto:sutrisnojunanta@gmail.com",
+    },
+    {
+      label: "LinkedIn",
+      value: "linkedin.com/in/iamsutrisno",
+      href: "https://www.linkedin.com/in/iamsutrisno/",
       external: true,
-    },
-    {
-      label: "Email (Studio)",
-      value: "hello@kalzstudio.com",
-      href: "mailto:hello@kalzstudio.com",
-    },
-    {
-      label: "Email (Personal)",
-      value: "somedayfat@gmail.com",
-      href: "mailto:somedayfat@gmail.com",
     },
     {
       label: "WhatsApp",
-      value: "+62 882-9138-8653",
-      href: "https://wa.me/6288291388653",
+      value: "+62 895-3501-36245",
+      href: "https://wa.me/62895350136245",
       external: true,
     },
     {
-      label: "Instagram",
-      value: "@kalzstudio",
-      href: "https://instagram.com/kalzstudio",
+      label: "GitHub",
+      value: "@somedayfat",
+      href: "https://github.com/somedayfat",
+      external: true,
+    },
+    {
+      label: "Kalz Studio",
+      value: "kalzstudio.com",
+      href: "https://kalzstudio.com",
       external: true,
     },
   ] satisfies ContactLink[],

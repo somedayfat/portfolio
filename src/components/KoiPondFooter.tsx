@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { useApp } from "./AppProvider";
 
 interface SpinePoint {
@@ -17,8 +17,9 @@ interface KoiFish {
   phase: number;
   depth: number;
   depthPhase: number;
+  targetX: number;
+  targetY: number;
   wanderTimer: number;
-  wanderTarget: number;
   scale: number;
   bodyColor: string;
   spotColor: string;
@@ -50,16 +51,16 @@ interface Bubble {
   life: number;
 }
 
-// 8 vivid Japanese Nishikigoi variations with clear silhouette & high contrast
+// 8 Japanese Nishikigoi variations
 const KOI_CONFIGS = [
-  { body: "#f8f4ec", spot: "#e04826", accent: null, fin: "#ebd8cc", scale: 1.08 }, // Kohaku
-  { body: "#f2642a", spot: "#fff7ed", accent: "#27272a", fin: "#f9b28a", scale: 1.0 }, // Sanke orange
-  { body: "#f5f1e8", spot: "#d93b1c", accent: "#262523", fin: "#e6dfd4", scale: 0.96 }, // Showa
-  { body: "#f59e0b", spot: "#ea580c", accent: null, fin: "#fde08d", scale: 0.92 }, // Yamabuki gold
-  { body: "#e85428", spot: "#fb923c", accent: "#f8f4ec", fin: "#f7bca0", scale: 1.04 }, // Red-gold
-  { body: "#f7f3eb", spot: "#e65c2e", accent: null, fin: "#e8dfd5", scale: 0.88 }, // Tancho
-  { body: "#ef7a2c", spot: "#fff4e6", accent: null, fin: "#fbd0a7", scale: 0.94 }, // Tangerine
-  { body: "#3c3b38", spot: "#e85428", accent: "#f5f1e8", fin: "#8f8d88", scale: 0.9 }, // Sumi koi
+  { body: "#f8f4ec", spot: "#e04826", accent: null, fin: "#ebd8cc", scale: 1.08 },
+  { body: "#f2642a", spot: "#fff7ed", accent: "#27272a", fin: "#f9b28a", scale: 1.0 },
+  { body: "#f5f1e8", spot: "#d93b1c", accent: "#262523", fin: "#e6dfd4", scale: 0.96 },
+  { body: "#f59e0b", spot: "#ea580c", accent: null, fin: "#fde08d", scale: 0.92 },
+  { body: "#e85428", spot: "#fb923c", accent: "#f8f4ec", fin: "#f7bca0", scale: 1.04 },
+  { body: "#f7f3eb", spot: "#e65c2e", accent: null, fin: "#e8dfd5", scale: 0.88 },
+  { body: "#ef7a2c", spot: "#fff4e6", accent: null, fin: "#fbd0a7", scale: 0.94 },
+  { body: "#3c3b38", spot: "#e85428", accent: "#f5f1e8", fin: "#8f8d88", scale: 0.9 },
 ];
 
 const SPINE_LEN = 15;
@@ -72,6 +73,22 @@ function wrapAngle(a: number): number {
   return r;
 }
 
+function pickWaypoint(
+  curX: number,
+  gridW: number,
+  gridH: number
+): { x: number; y: number } {
+  const padX = Math.min(34, gridW * 0.16);
+  const padY = Math.min(18, gridH * 0.22);
+  // Encourage swimming across the pond rather than lingering on one side
+  const goRight = curX < gridW * 0.5;
+  const minX = goRight ? gridW * 0.45 : padX;
+  const maxX = goRight ? gridW - padX : gridW * 0.55;
+  const x = minX + Math.random() * Math.max(8, maxX - minX);
+  const y = padY + Math.random() * Math.max(8, gridH - padY * 2);
+  return { x, y };
+}
+
 export function KoiPondFooter() {
   const { locale, theme } = useApp();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -80,7 +97,6 @@ export function KoiPondFooter() {
   const ripplesRef = useRef<Ripple[]>([]);
   const bubblesRef = useRef<Bubble[]>([]);
   const themeRef = useRef(theme);
-  const [fedCount, setFedCount] = useState(0);
 
   useEffect(() => {
     themeRef.current = theme;
@@ -98,31 +114,47 @@ export function KoiPondFooter() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    // Fine crisp 2.5px logical pixel grid so koi bodies, fins, eyes & forked tails are razor clear
     const PIXEL = 2.5;
     let gridW = 264;
     let gridH = 76;
 
+    const initGrid = () => {
+      const rect = container.getBoundingClientRect();
+      const cssW = Math.max(280, Math.floor(rect.width));
+      const cssH = Math.max(176, Math.floor(rect.height));
+      gridW = Math.max(120, Math.floor(cssW / PIXEL));
+      gridH = Math.max(68, Math.floor(cssH / PIXEL));
+      canvas.width = gridW;
+      canvas.height = gridH;
+    };
+
+    initGrid();
+
+    // Distribute all 8 koi evenly across the interior pond with clean starting waypoints
     const fishes: KoiFish[] = KOI_CONFIGS.map((cfg, idx) => {
-      const angle = (idx / KOI_CONFIGS.length) * Math.PI * 2 + 0.3;
-      const startX = 28 + ((idx * 31) % 200);
-      const startY = 14 + ((idx * 17) % 48);
+      const colFrac = ((idx % 4) + 0.5) / 4;
+      const rowFrac = (Math.floor(idx / 4) + 0.5) / 2;
+      const startX = 24 + colFrac * Math.max(40, gridW - 48);
+      const startY = 16 + rowFrac * Math.max(24, gridH - 32);
+      const wp = pickWaypoint(startX, gridW, gridH);
+      const angle = Math.atan2(wp.y - startY, wp.x - startX);
       const spine: SpinePoint[] = Array.from({ length: SPINE_LEN }, (_, s) => ({
         x: startX - Math.cos(angle) * s * SEG_DIST * cfg.scale,
         y: startY - Math.sin(angle) * s * SEG_DIST * cfg.scale,
       }));
-      const baseSpeed = 16 + (idx % 3) * 3.5;
+      const baseSpeed = 16 + (idx % 3) * 3;
       return {
         x: startX,
         y: startY,
         angle,
         speed: baseSpeed,
         baseSpeed,
-        phase: idx * 1.3,
-        depth: (idx % 3) * 0.12,
+        phase: idx * 1.4,
+        depth: (idx % 3) * 0.1,
         depthPhase: idx * 1.1,
-        wanderTimer: 1.2 + (idx % 3),
-        wanderTarget: angle,
+        targetX: wp.x,
+        targetY: wp.y,
+        wanderTimer: 2.5 + (idx % 4) * 1.1,
         scale: cfg.scale,
         bodyColor: cfg.body,
         spotColor: cfg.spot,
@@ -133,23 +165,26 @@ export function KoiPondFooter() {
     });
 
     const resize = () => {
-      const rect = container.getBoundingClientRect();
-      const cssW = Math.max(280, Math.floor(rect.width));
-      const cssH = Math.max(176, Math.floor(rect.height));
-      gridW = Math.max(120, Math.floor(cssW / PIXEL));
-      gridH = Math.max(68, Math.floor(cssH / PIXEL));
-      canvas.width = gridW;
-      canvas.height = gridH;
-
+      initGrid();
       for (const f of fishes) {
-        f.x = Math.max(14, Math.min(gridW - 14, f.x));
-        f.y = Math.max(12, Math.min(gridH - 12, f.y));
+        f.x = Math.max(20, Math.min(gridW - 20, f.x));
+        f.y = Math.max(14, Math.min(gridH - 14, f.y));
+        f.targetX = Math.max(24, Math.min(gridW - 24, f.targetX));
+        f.targetY = Math.max(16, Math.min(gridH - 16, f.targetY));
       }
     };
 
-    resize();
     const ro = new ResizeObserver(resize);
     ro.observe(container);
+
+    let isInView = true;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isInView = entry.isIntersecting;
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(container);
 
     const drawDisc = (cx: number, cy: number, r: number, color: string) => {
       ctx.fillStyle = color;
@@ -182,11 +217,16 @@ export function KoiPondFooter() {
       }
     };
 
-    // Tapered koi silhouette width profile along spine (0 = snout, 1 = tail tip)
     const koiRadius = (t: number, scale: number): number => {
-      if (t < 0.14) return (1.35 + (t / 0.14) * 1.45) * scale; // rounded head
-      if (t < 0.34) return (2.8 + Math.sin(((t - 0.14) / 0.2) * Math.PI * 0.5) * 0.35) * scale; // broad shoulder
-      return Math.max(0.55, (3.15 * Math.pow(1 - (t - 0.34) / 0.66, 1.25)) * scale); // sleek taper to tail
+      if (t < 0.14) return (1.35 + (t / 0.14) * 1.45) * scale;
+      if (t < 0.34)
+        return (
+          (2.8 + Math.sin(((t - 0.14) / 0.2) * Math.PI * 0.5) * 0.35) * scale
+        );
+      return Math.max(
+        0.55,
+        3.15 * Math.pow(1 - (t - 0.34) / 0.66, 1.25) * scale
+      );
     };
 
     let rafId = 0;
@@ -195,6 +235,14 @@ export function KoiPondFooter() {
     let ambientRippleTimer = 1.6;
 
     const render = (now: number) => {
+      if (!reducedMotion) {
+        rafId = requestAnimationFrame(render);
+      }
+      if (!isInView || document.hidden) {
+        last = now;
+        return;
+      }
+
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       if (!reducedMotion) {
@@ -208,7 +256,7 @@ export function KoiPondFooter() {
               y: f.y,
               radius: 2,
               maxRadius: 14,
-              alpha: 0.32,
+              alpha: 0.3,
             });
           }
           ambientRippleTimer = 2.0 + Math.random() * 2.2;
@@ -217,11 +265,11 @@ export function KoiPondFooter() {
 
       const isDark = themeRef.current === "dark";
 
-      // Clean warm sumi-e water backdrop (rice paper light / inkstone dark)
+      // Clean warm sumi-e water backdrop
       ctx.fillStyle = isDark ? "#151514" : "#f2f0eb";
       ctx.fillRect(0, 0, gridW, gridH);
 
-      // Subtle drifting fine pixel water caustics
+      // Subtle drifting fine pixel water shimmer
       ctx.fillStyle = isDark
         ? "rgba(255, 255, 255, 0.035)"
         : "rgba(38, 37, 35, 0.035)";
@@ -250,14 +298,15 @@ export function KoiPondFooter() {
       }
       ripplesRef.current = nextRipples;
 
-      // 2. Update koi physics & spine-follow kinematics
+      // 2. Vector-based corner-proof koi steering & smooth follow-spine kinematics
       const pellets = pelletsRef.current;
 
-      for (const f of fishes) {
+      for (let fi = 0; fi < fishes.length; fi++) {
+        const f = fishes[fi];
         if (!reducedMotion) {
+          // A) Check nearest pellet anywhere in the pond
           let nearest: Pellet | null = null;
           let nearestDist = Infinity;
-
           for (const p of pellets) {
             const dist = Math.hypot(p.x - f.x, p.y - f.y);
             if (dist < nearestDist) {
@@ -266,20 +315,25 @@ export function KoiPondFooter() {
             }
           }
 
-          if (nearest && nearestDist < 150) {
-            const desired = Math.atan2(nearest.y - f.y, nearest.x - f.x);
-            const diff = wrapAngle(desired - f.angle);
-            f.angle += Math.max(-dt * 4.6, Math.min(dt * 4.6, diff));
-            const targetSpd = f.baseSpeed * 2.1;
+          let steerX = 0;
+          let steerY = 0;
+
+          if (nearest) {
+            const dx = nearest.x - f.x;
+            const dy = nearest.y - f.y;
+            const d = Math.max(0.001, nearestDist);
+            steerX += (dx / d) * 2.4;
+            steerY += (dy / d) * 2.4;
+
+            const targetSpd = f.baseSpeed * 2.15;
             f.speed += (targetSpd - f.speed) * Math.min(1, dt * 4.5);
             f.depth += (0 - f.depth) * Math.min(1, dt * 3.5);
             f.phase += dt * 14;
 
-            if (nearestDist < 5.2) {
+            if (nearestDist < 5.5) {
               const idx = pellets.indexOf(nearest);
               if (idx !== -1) {
                 pellets.splice(idx, 1);
-                setFedCount((n) => n + 1);
                 ripplesRef.current.push({
                   x: nearest.x,
                   y: nearest.y,
@@ -299,32 +353,100 @@ export function KoiPondFooter() {
               }
             }
           } else {
+            // Peaceful wandering toward interior pond waypoints
             f.wanderTimer -= dt;
-            if (f.wanderTimer <= 0) {
-              f.wanderTarget = f.angle + (Math.random() - 0.5) * 1.45;
-              f.wanderTimer = 1.4 + Math.random() * 2.4;
+            const distToWp = Math.hypot(f.targetX - f.x, f.targetY - f.y);
+            if (distToWp < 16 || f.wanderTimer <= 0) {
+              const nextWp = pickWaypoint(f.x, gridW, gridH);
+              f.targetX = nextWp.x;
+              f.targetY = nextWp.y;
+              f.wanderTimer = 3.2 + Math.random() * 3.6;
             }
-            const diff = wrapAngle(f.wanderTarget - f.angle);
-            f.angle += Math.max(-dt * 1.6, Math.min(dt * 1.6, diff));
+
+            const dx = f.targetX - f.x;
+            const dy = f.targetY - f.y;
+            const d = Math.max(0.001, distToWp);
+            steerX += (dx / d) * 1.15;
+            steerY += (dy / d) * 1.15;
+
             f.speed += (f.baseSpeed - f.speed) * Math.min(1, dt * 2.4);
-            f.depth = 0.08 + 0.14 * (0.5 + 0.5 * Math.sin(time * 0.55 + f.depthPhase));
+            f.depth =
+              0.08 +
+              0.14 * (0.5 + 0.5 * Math.sin(time * 0.55 + f.depthPhase));
             f.phase += dt * 7.2;
           }
 
-          // Smooth wall turn-back
-          const marginX = 16;
-          const marginY = 12;
-          if (f.x < marginX) f.angle += wrapAngle(0 - f.angle) * dt * 3.4;
-          else if (f.x > gridW - marginX)
-            f.angle += wrapAngle(Math.PI - f.angle) * dt * 3.4;
-          if (f.y < marginY) f.angle += wrapAngle(Math.PI / 2 - f.angle) * dt * 3.4;
-          else if (f.y > gridH - marginY)
-            f.angle += wrapAngle(-Math.PI / 2 - f.angle) * dt * 3.4;
+          // B) Smooth inward wall-repulsion vector (zero corner trapping!)
+          const marginX = 24;
+          const marginY = 16;
+          if (f.x < marginX) {
+            const k = (marginX - f.x) / marginX;
+            steerX += k * k * 4.5;
+          } else if (f.x > gridW - marginX) {
+            const k = (f.x - (gridW - marginX)) / marginX;
+            steerX -= k * k * 4.5;
+          }
+          if (f.y < marginY) {
+            const k = (marginY - f.y) / marginY;
+            steerY += k * k * 4.5;
+          } else if (f.y > gridH - marginY) {
+            const k = (f.y - (gridH - marginY)) / marginY;
+            steerY -= k * k * 4.5;
+          }
 
-          f.x = Math.max(6, Math.min(gridW - 6, f.x + Math.cos(f.angle) * f.speed * dt));
-          f.y = Math.max(6, Math.min(gridH - 6, f.y + Math.sin(f.angle) * f.speed * dt));
+          // C) Gentle fish-to-fish separation so they glide cleanly across the pond
+          for (let oj = 0; oj < fishes.length; oj++) {
+            if (oj === fi) continue;
+            const other = fishes[oj];
+            const dx = f.x - other.x;
+            const dy = f.y - other.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 0.01 && dist < 17) {
+              const push = ((17 - dist) / 17) * 1.1;
+              steerX += (dx / dist) * push;
+              steerY += (dy / dist) * push;
+            }
+          }
 
-          // Update true inverse-kinematic follow spine so the koi curves gracefully!
+          // Apply smooth angular steering toward combined vector
+          if (Math.hypot(steerX, steerY) > 0.001) {
+            const desiredAngle = Math.atan2(steerY, steerX);
+            const diff = wrapAngle(desiredAngle - f.angle);
+            const maxTurn = (nearest ? 5.6 : 3.4) * dt;
+            f.angle = wrapAngle(
+              f.angle + Math.max(-maxTurn, Math.min(maxTurn, diff))
+            );
+          }
+
+          // Advance position with clean reflective boundary guard
+          let nx = f.x + Math.cos(f.angle) * f.speed * dt;
+          let ny = f.y + Math.sin(f.angle) * f.speed * dt;
+          const hardX = 10;
+          const hardY = 8;
+          if (nx < hardX) {
+            nx = hardX;
+            f.angle = Math.atan2(Math.sin(f.angle), Math.abs(Math.cos(f.angle)));
+          } else if (nx > gridW - hardX) {
+            nx = gridW - hardX;
+            f.angle = Math.atan2(
+              Math.sin(f.angle),
+              -Math.abs(Math.cos(f.angle))
+            );
+          }
+          if (ny < hardY) {
+            ny = hardY;
+            f.angle = Math.atan2(Math.abs(Math.sin(f.angle)), Math.cos(f.angle));
+          } else if (ny > gridH - hardY) {
+            ny = gridH - hardY;
+            f.angle = Math.atan2(
+              -Math.abs(Math.sin(f.angle)),
+              Math.cos(f.angle)
+            );
+          }
+          f.x = nx;
+          f.y = ny;
+
+          // Update inverse-kinematic follow spine
           f.spine[0].x = f.x;
           f.spine[0].y = f.y;
           const segSpacing = SEG_DIST * f.scale;
@@ -334,8 +456,7 @@ export function KoiPondFooter() {
             const dx = cur.x - prev.x;
             const dy = cur.y - prev.y;
             const segAngle = Math.atan2(dy, dx);
-            // Gentle lateral swimming S-wave added to back half of body
-            const swayAmp = (i / f.spine.length) * 0.18;
+            const swayAmp = (i / f.spine.length) * 0.16;
             const sway = Math.sin(f.phase - i * 0.52) * swayAmp;
             const a = segAngle + sway * dt * 10;
             cur.x = prev.x + Math.cos(a) * segSpacing;
@@ -347,7 +468,7 @@ export function KoiPondFooter() {
         ctx.save();
         ctx.globalAlpha = fishAlpha;
 
-        // A) Subtle pond-floor shadow beneath fish
+        // A) Subtle pond-floor shadow
         const shadowColor = isDark
           ? "rgba(0, 0, 0, 0.34)"
           : "rgba(32, 30, 28, 0.12)";
@@ -357,7 +478,7 @@ export function KoiPondFooter() {
           drawDisc(f.spine[i].x + 1.8, f.spine[i].y + 2.6, r, shadowColor);
         }
 
-        // B) Flowing curved pectoral fins (at shoulder index 3)
+        // B) Flowing curved pectoral fins
         const sh = f.spine[3];
         const shPrev = f.spine[2];
         const shAngle = Math.atan2(shPrev.y - sh.y, shPrev.x - sh.x);
@@ -366,14 +487,16 @@ export function KoiPondFooter() {
           const finAng = shAngle + side * (Math.PI * 0.62 + finFlap);
           for (let step = 1; step <= 5; step++) {
             const dist = (1.6 + step * 0.95) * f.scale;
-            const fx = sh.x + Math.cos(finAng) * dist;
-            const fy = sh.y + Math.sin(finAng) * dist;
-            const fr = Math.max(0.6, (1.55 - step * 0.22) * f.scale);
-            drawDisc(fx, fy, fr, f.finColor);
+            drawDisc(
+              sh.x + Math.cos(finAng) * dist,
+              sh.y + Math.sin(finAng) * dist,
+              Math.max(0.6, (1.55 - step * 0.22) * f.scale),
+              f.finColor
+            );
           }
         }
 
-        // C) Smaller pelvic fins (at index 7)
+        // C) Smaller pelvic fins
         const pv = f.spine[7];
         const pvPrev = f.spine[6];
         const pvAngle = Math.atan2(pvPrev.y - pv.y, pvPrev.x - pv.x);
@@ -390,21 +513,26 @@ export function KoiPondFooter() {
           }
         }
 
-        // D) Graceful wide forked V-tail fin behind last spine segment
+        // D) Graceful forked V-tail fin
         const tailTip = f.spine[f.spine.length - 1];
         const tailPrev = f.spine[f.spine.length - 2];
-        const tailAngle = Math.atan2(tailTip.y - tailPrev.y, tailTip.x - tailPrev.x);
+        const tailAngle = Math.atan2(
+          tailTip.y - tailPrev.y,
+          tailTip.x - tailPrev.x
+        );
         const tailFlick = Math.sin(f.phase - 5.5) * 0.35;
         for (const lobe of [-1, 1]) {
           const lobeAngle = tailAngle + tailFlick + lobe * 0.42;
           for (let step = 1; step <= 5; step++) {
             const d = step * 1.15 * f.scale;
-            const lx = tailTip.x + Math.cos(lobeAngle) * d;
-            const ly = tailTip.y + Math.sin(lobeAngle) * d;
-            drawDisc(lx, ly, Math.max(0.55, (1.15 - step * 0.14) * f.scale), f.finColor);
+            drawDisc(
+              tailTip.x + Math.cos(lobeAngle) * d,
+              tailTip.y + Math.sin(lobeAngle) * d,
+              Math.max(0.55, (1.15 - step * 0.14) * f.scale),
+              f.finColor
+            );
           }
         }
-        // Center tail webbing
         drawDisc(
           tailTip.x + Math.cos(tailAngle + tailFlick) * 2.1 * f.scale,
           tailTip.y + Math.sin(tailAngle + tailFlick) * 2.1 * f.scale,
@@ -412,16 +540,12 @@ export function KoiPondFooter() {
           f.finColor
         );
 
-        // E) Main koi torso (drawn tail -> head so head overlaps cleanly)
+        // E) Main koi torso (tail -> head)
         for (let i = f.spine.length - 1; i >= 0; i--) {
           const t = i / (f.spine.length - 1);
           const r = koiRadius(t, f.scale);
           const pt = f.spine[i];
-
-          // Base body color
           drawDisc(pt.x, pt.y, r, f.bodyColor);
-
-          // Authentic Nishikigoi dorsal pattern patches
           if (i === 1 || i === 2 || i === 5 || i === 6 || i === 10) {
             drawDisc(pt.x, pt.y, r * 0.78, f.spotColor);
           }
@@ -430,18 +554,15 @@ export function KoiPondFooter() {
           }
         }
 
-        // F) Crisp dark dorsal highlight line + two distinct eyes + tiny whiskers
+        // F) Eyes & barbels
         const head = f.spine[0];
         const neck = f.spine[1];
         const headAngle = Math.atan2(head.y - neck.y, head.x - neck.x);
         const hPerpX = -Math.sin(headAngle);
         const hPerpY = Math.cos(headAngle);
-
-        // Eyes
         const eyeDist = 1.55 * f.scale;
         const eyeBack = -0.35 * f.scale;
-        const eyeColor = "#18181b";
-        ctx.fillStyle = eyeColor;
+        ctx.fillStyle = "#18181b";
         ctx.fillRect(
           Math.round(head.x + Math.cos(headAngle) * eyeBack + hPerpX * eyeDist),
           Math.round(head.y + Math.sin(headAngle) * eyeBack + hPerpY * eyeDist),
@@ -455,7 +576,6 @@ export function KoiPondFooter() {
           1
         );
 
-        // Delicate barbels (whiskers)
         ctx.fillStyle = f.finColor;
         ctx.fillRect(
           Math.round(head.x + Math.cos(headAngle) * 1.9 * f.scale + hPerpX * 1.1),
@@ -481,7 +601,6 @@ export function KoiPondFooter() {
         if (p.life > 0) {
           nextPellets.push(p);
           const py = p.y + Math.sin(p.bob) * 0.45;
-          // Warm amber/ochre pixel bait
           ctx.fillStyle = isDark ? "#c27829" : "#9a5514";
           ctx.fillRect(Math.round(p.x), Math.round(py), 2, 2);
           ctx.fillStyle = isDark ? "#fbbf24" : "#d97706";
@@ -490,7 +609,7 @@ export function KoiPondFooter() {
       }
       pelletsRef.current = nextPellets;
 
-      // 4. Draw tiny splash bubbles when fish eat pellets
+      // 4. Draw tiny eating bubbles
       const nextBubbles: Bubble[] = [];
       for (const b of bubblesRef.current) {
         b.x += b.vx * dt;
@@ -505,10 +624,6 @@ export function KoiPondFooter() {
         }
       }
       bubblesRef.current = nextBubbles;
-
-      if (!reducedMotion) {
-        rafId = requestAnimationFrame(render);
-      }
     };
 
     rafId = requestAnimationFrame(render);
@@ -516,6 +631,7 @@ export function KoiPondFooter() {
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      io.disconnect();
     };
   }, []);
 
@@ -523,17 +639,24 @@ export function KoiPondFooter() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
-    const gx = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * canvas.width;
-    const gy = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * canvas.height;
+    const gx =
+      ((e.clientX - rect.left) / Math.max(rect.width, 1)) * canvas.width;
+    const gy =
+      ((e.clientY - rect.top) / Math.max(rect.height, 1)) * canvas.height;
 
-    // Drop a cluster of 5 golden fish pellets (umpan)
     for (let i = 0; i < 5; i++) {
       if (pelletsRef.current.length >= 32) {
         pelletsRef.current.shift();
       }
       pelletsRef.current.push({
-        x: Math.max(8, Math.min(canvas.width - 8, gx + (Math.random() - 0.5) * 12)),
-        y: Math.max(8, Math.min(canvas.height - 8, gy + (Math.random() - 0.5) * 9)),
+        x: Math.max(
+          10,
+          Math.min(canvas.width - 10, gx + (Math.random() - 0.5) * 12)
+        ),
+        y: Math.max(
+          8,
+          Math.min(canvas.height - 8, gy + (Math.random() - 0.5) * 9)
+        ),
         bob: Math.random() * Math.PI * 2,
         life: 20,
       });
@@ -558,7 +681,7 @@ export function KoiPondFooter() {
   return (
     <div
       ref={containerRef}
-      className="group relative w-full h-[182px] sm:h-[204px] rounded-xl overflow-hidden border border-[var(--border)] select-none"
+      className="relative w-full h-[186px] sm:h-[208px] rounded-xl overflow-hidden border border-[var(--border)] select-none"
     >
       <canvas
         ref={canvasRef}
@@ -566,23 +689,11 @@ export function KoiPondFooter() {
         style={{ imageRendering: "pixelated" }}
         aria-label={
           locale === "id"
-            ? "Kolam ikan koi pixel interaktif — klik di mana saja untuk melempar umpan ikan"
-            : "Interactive pixel koi pond — click anywhere to drop fish food"
+            ? "Kolam ikan koi interaktif — klik di mana saja untuk melempar umpan"
+            : "Interactive koi pond — click anywhere to drop fish food"
         }
         className="block h-full w-full cursor-pointer"
       />
-
-      {/* Quiet minimal counter in corner (daoho.dev inspired) */}
-      <div className="pointer-events-none absolute top-2.5 right-3 text-right font-code text-[10.5px] leading-[1.35] text-[var(--ink-muted)] tabular-nums">
-        <div>{KOI_CONFIGS.length} koi</div>
-        <div>{fedCount}</div>
-      </div>
-
-      <div className="pointer-events-none absolute left-3 bottom-2.5 font-code text-[10.5px] text-[var(--ink-muted)] opacity-75 group-hover:opacity-100 transition-opacity">
-        {locale === "id"
-          ? "klik air untuk lempar umpan"
-          : "click water to feed"}
-      </div>
     </div>
   );
 }

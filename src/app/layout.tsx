@@ -11,8 +11,8 @@ import { ViceAsciiSky } from "@/components/ViceAsciiSky";
 import { PROFILE } from "@/data/profile";
 
 export const metadata: Metadata = {
-  title: `${PROFILE.displayName} — IT Systems & Network Engineer`,
-  description: PROFILE.heroLead.id,
+  title: `${PROFILE.displayName} — IT Specialist & General Affairs`,
+  description: PROFILE.heroLead.en,
 };
 
 const themeInitScript = `
@@ -31,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

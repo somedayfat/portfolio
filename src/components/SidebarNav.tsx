@@ -41,50 +41,62 @@ export function SidebarNav() {
   const navItems = [
     {
       href: "/",
-      label: locale === "id" ? "Ringkasan" : "Overview",
+      label: locale === "id" ? "Beranda" : "Home",
       active: pathname === "/",
     },
     {
+      href: "/#work",
+      label: locale === "id" ? "Yang dikerjakan" : "Things I've done",
+      active: pathname.startsWith("/work"),
+    },
+    {
       href: "/diary",
-      label: locale === "id" ? "Diary IT Ops" : "IT Ops Diary",
+      label: locale === "id" ? "Keseharian IT" : "Day-to-day",
       active: pathname === "/diary" || pathname === "/now",
     },
     {
       href: "/photos",
-      label: locale === "id" ? "Foto" : "Photos",
+      label: locale === "id" ? "Foto & video" : "Photos",
       active: pathname === "/photos",
     },
     {
       href: "/books",
-      label: locale === "id" ? "Rak Buku" : "Bookshelf",
+      label: locale === "id" ? "Rak buku" : "Bookshelf",
       active: pathname === "/books",
     },
     {
-      href: "/#work",
-      label: locale === "id" ? "Karya" : "Projects",
-      active: pathname.startsWith("/work"),
+      href: "/resume",
+      label: "Resume",
+      active: pathname === "/resume",
     },
   ];
 
   return (
-    <aside className="w-full md:w-[186px] shrink-0 md:sticky md:top-14">
-      {/* Top identity block */}
+    <aside className="w-full md:w-[196px] shrink-0 md:sticky md:top-14">
+      {/* Identity block with monochrome portrait */}
       <div className="flex items-start justify-between md:block">
-        <div>
-          <Link
-            href="/"
-            className="inline-block font-display text-[17px] font-semibold text-[var(--ink)] tracking-[-0.025em] hover:opacity-75 transition-opacity"
-          >
-            {PROFILE.displayName}
+        <div className="flex items-center gap-3 md:block">
+          <Link href="/" className="inline-flex items-center gap-2.5 group">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={PROFILE.avatar}
+              alt={PROFILE.displayName}
+              className="h-9 w-9 rounded-full object-cover border border-[var(--border)] grayscale shrink-0"
+            />
+            <div className="min-w-0">
+              <div className="font-display text-[15px] font-semibold text-[var(--ink)] tracking-[-0.025em] leading-tight group-hover:opacity-75 transition-opacity">
+                {PROFILE.displayName}
+              </div>
+              <div className="text-[12px] leading-snug text-[var(--ink-secondary)]">
+                IT Specialist &amp; GA
+              </div>
+            </div>
           </Link>
-          <p className="mt-0.5 text-[13px] leading-snug text-[var(--ink-secondary)]">
-            IT Systems &amp; Network
-          </p>
           <p
-            className="mt-1.5 text-[12px] text-[var(--ink-muted)] tabular-nums"
+            className="hidden md:block mt-2.5 text-[12px] text-[var(--ink-muted)] tabular-nums"
             suppressHydrationWarning
           >
-            Cikarang{wibTime ? ` · ${wibTime} WIB` : ""}
+            Cikarang–Bekasi{wibTime ? ` · ${wibTime} WIB` : ""}
           </p>
         </div>
 
@@ -119,10 +131,10 @@ export function SidebarNav() {
         </div>
       </div>
 
-      {/* Navigation list (horizontal scrollable pills on mobile, calm vertical list on desktop) */}
+      {/* Navigation list */}
       <nav
         aria-label="Primary"
-        className="mt-5 md:mt-8 flex md:flex-col gap-1 overflow-x-auto no-scrollbar pb-1 md:pb-0 -mx-1 px-1 md:mx-0 md:px-0"
+        className="mt-5 md:mt-7 flex md:flex-col gap-1 overflow-x-auto no-scrollbar pb-1 md:pb-0 -mx-1 px-1 md:mx-0 md:px-0"
       >
         {navItems.map((item) => (
           <Link
@@ -153,19 +165,20 @@ export function SidebarNav() {
         </ExternalLink>
       </nav>
 
-      {/* Quiet current focus blurb (desktop only — gives sidebar personal warmth) */}
-      <div className="hidden md:block mt-8 pt-6 border-t border-[var(--border)]">
-        <div className="font-editorial-label text-[var(--ink-muted)]">
-          {locale === "id" ? "Sedang fokus" : "Currently"}
+      {/* Desktop subtle status + language/theme switcher */}
+      <div className="hidden md:block mt-7 pt-6 border-t border-[var(--border)] space-y-5">
+        <div>
+          <div className="font-editorial-label text-[var(--ink-muted)]">
+            {locale === "id" ? "Lagi ngapain" : "Lately"}
+          </div>
+          <p className="mt-2 text-[12.5px] leading-[1.6] text-[var(--ink-secondary)]">
+            {locale === "id"
+              ? "Ngelola IT Ops & GA di PT Daelim Indonesia sambil ngembangin PT Kalz Digital Studio."
+              : "Running IT Ops & GA at PT Daelim Indonesia and building on the side at Kalz Studio."}
+          </p>
         </div>
-        <p className="mt-2 text-[12.5px] leading-[1.6] text-[var(--ink-secondary)]">
-          {locale === "id"
-            ? "Merapikan ekosistem aplikasi internal, hardening FortiGate & VLAN, serta mengelola Kalz Studio."
-            : "Connecting internal factory apps, hardening FortiGate & VLANs, and running Kalz Studio."}
-        </p>
 
-        {/* Desktop controls */}
-        <div className="mt-6 flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={toggleLocale}

@@ -117,13 +117,13 @@ export function DiaryClient() {
       <header className="space-y-4">
         <div className="font-editorial-label text-[var(--ink-muted)]">
           {locale === "id"
-            ? "Catatan Kerja & Keseharian · /diary"
-            : "IT Operations Field Notes · /diary"}
+            ? "Keseharian IT · /diary"
+            : "Day-to-day · /diary"}
         </div>
         <h1 className="font-display text-[22px] sm:text-[24px] font-medium leading-[1.3] text-[var(--ink)]">
           {locale === "id"
-            ? "Apa yang biasa saya kerjakan sehari-hari sebagai IT Systems & Network Engineer."
-            : "What day-to-day life looks like as an IT Systems & Network Engineer."}
+            ? "Catatan kecil tentang apa yang biasanya saya kerjakan di kantor dan lapangan."
+            : "What day-to-day life looks like running IT Ops and building things."}
         </h1>
         <p className="text-[14.5px] leading-[1.7] text-[var(--ink-secondary)]">
           {locale === "id"

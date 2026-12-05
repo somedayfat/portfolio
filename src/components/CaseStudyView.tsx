@@ -32,7 +32,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
           className="inline-flex items-center gap-1.5 text-[13px] text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          {locale === "id" ? "Semua karya" : "All projects"}
+          {locale === "id" ? "Kembali ke daftar karya" : "Things I've done"}
         </Link>
       </div>
 
@@ -128,7 +128,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
       {/* Problem */}
       <section className="space-y-4">
         <div className="font-editorial-label text-[var(--ink-muted)]">
-          {locale === "id" ? "Masalah di lapangan" : "The problem"}
+          {locale === "id" ? "Masalah awalnya" : "What needed fixing"}
         </div>
         <h2 className="font-display text-[20px] font-medium leading-snug text-[var(--ink)]">
           {t(project.problem.headline)}
@@ -158,7 +158,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
       {/* Solution */}
       <section className="pt-10 border-t border-[var(--border)] space-y-4">
         <div className="font-editorial-label text-[var(--ink-muted)]">
-          {locale === "id" ? "Pendekatan & solusi" : "The solution"}
+          {locale === "id" ? "Cara saya membereskannya" : "How I built it"}
         </div>
         <h2 className="font-display text-[20px] font-medium leading-snug text-[var(--ink)]">
           {t(project.solution.headline)}
@@ -217,7 +217,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
       {/* Benefits & Outcomes */}
       <section className="pt-10 border-t border-[var(--border)] space-y-4">
         <div className="font-editorial-label text-[var(--ink-muted)]">
-          {locale === "id" ? "Dampak nyata" : "Outcomes"}
+          {locale === "id" ? "Hasil yang terasa" : "What changed"}
         </div>
         <h2 className="font-display text-[20px] font-medium leading-snug text-[var(--ink)]">
           {t(project.benefits.headline)}
