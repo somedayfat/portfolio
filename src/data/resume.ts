@@ -23,7 +23,7 @@ export interface ResumeProject {
 
 export const RESUME_DATA = {
   name: "SUTRISNO",
-  title: "IT Specialist & General Affairs",
+  title: "IT Infrastructure & Systems Specialist",
   location: "Cikarang–Bekasi, Indonesia",
   email: "sutrisnojunanta@gmail.com",
   phoneDisplay: "+62 895-3501-36245",
@@ -34,7 +34,7 @@ export const RESUME_DATA = {
   websiteHref: "https://ohemood.cloud",
   pdfPath: "/Sutrisno-CV.pdf",
   profile:
-    "IT Specialist with 5+ years of hands-on experience independently owning end-to-end manufacturing IT operations — covering Windows & Linux Servers, Virtual Machines, NAS, FortiGate 60F NGFW & IPsec/IKEv2 VPN, Huawei L2/L3 VLAN Switching, unified Mesh Wi-Fi, CCTV, and PABX — while building production internal applications and zero-CAPEX infrastructure solutions that delivered ~IDR 87,400,000/year in recurring savings and ~IDR 30,900,000+ in CAPEX avoidance.",
+    "IT Infrastructure & Systems Specialist with 5+ years of hands-on experience independently owning end-to-end manufacturing IT operations — covering Windows & Linux Servers, Virtual Machines, NAS, FortiGate 60F NGFW & IPsec/IKEv2 VPN, Huawei L2/L3 VLAN Switching, unified Mesh Wi-Fi, CCTV, and PABX — while building production internal applications and zero-CAPEX infrastructure solutions delivering ~14% catering PO savings (~IDR 87,400,000/year) and 99% CAPEX reduction (~IDR 30,900,000+ avoided).",
   experience: [
     {
       company: "PT Daelim Indonesia",
@@ -42,22 +42,22 @@ export const RESUME_DATA = {
       period: "Jan 2021 – Present",
       location: "Cikarang, Bekasi",
       bullets: [
-        "Solely own and maintain end-to-end manufacturing IT infrastructure — Windows & Linux Servers, Virtual Machines (VM), NAS storage, CCTV NVR/DVR (100% recording retention), and PABX telephony — alongside a 60+ user IT Service Desk, scheduled backup/DR verification, and weekly preventive checklists.",
+        "Solely own and maintain end-to-end plant IT infrastructure — Windows & Linux Servers, Virtual Machines (VM), NAS storage, CCTV NVR/DVR (100% recording retention), and PABX telephony — alongside a 60+ user IT Service Desk, scheduled backup/DR verification, and weekly preventive checklists.",
         "Re-architected factory networking from MikroTik, unmanaged switches, and disconnected per-router Wi-Fi to a FortiGate 60F NGFW (IPS, AntiVirus, DNS/App Control, SSL Inspection, 07:00–17:00 time-based policy, IPsec/IKEv2 FortiClient VPN), Huawei L2/L3 Managed Switches (802.1Q VLANs), and unified Mesh Wi-Fi.",
-        "Engineered and deployed a self-service RFID Digital Meal Coupon Kiosk on an internal Linux server, cutting daily catering PO waste by ~14% and delivering ~IDR 87,400,000/year in verified recurring savings across catering, paper elimination, and ~20 hrs/month of admin time.",
-        "Upcycled retired office PCs, monitors, and factory spare parts with internal Carpenter & Maintenance teams into a 24/7 Linux intranet server (~2% CPU load), custom canteen RFID kiosk, and CCTV-linked active gate alarm — avoiding ~IDR 30,900,000+ in CAPEX for just IDR 81,000 in actual cash spend.",
-        "Built Daelim EAM + Android Mobile Stock Opname unifying ~600+ machine records across Exim, Accounting, and Maintenance for Bonded Zone Customs compliance, plus a Dual-Panel Approval Form Builder (18+ official templates, automated PPN 11%/PPh 23 tax math, <10s audit search).",
-        "Lead technical vendor management (network, CCTV, telephony), hardware procurement, IT SOP & audit documentation, physical perimeter hardening, and General Affairs (GA) operational execution.",
+        "Engineered and deployed a self-service RFID Digital Meal Coupon Kiosk on an internal Linux server, cutting daily catering PO waste by ~14% and saving ~IDR 87,400,000/year across catering, paper elimination, and ~20 hrs/month of admin time.",
+        "Upcycled retired office PCs, monitors, and factory spare parts with internal teams into a 24/7 Linux intranet server (~2% CPU load), custom canteen RFID kiosk, and CCTV-linked active gate alarm — achieving a 99% CAPEX reduction (~IDR 30,900,000+ avoided for IDR 81,000 actual spend).",
+        "Built Daelim EAM + Android Mobile Stock Opname unifying ~600+ machine records across Exim, Accounting, and Maintenance for customs-regulated Bonded Zone compliance, plus a Dual-Panel Approval Form Builder (18+ official templates, automated VAT & withholding tax math, <10s audit search).",
+        "Lead technical vendor management (network, CCTV, telephony), hardware procurement, IT SOP & audit documentation, physical perimeter hardening, and cross-department General Affairs (GA) execution.",
       ],
     },
     {
       company: "PT Kalz Digital Studio (kalzstudio.com)",
-      role: "Founder, Digital Agency & IT Services",
+      role: "Founder — Digital Studio & IT Services",
       period: "Mar 2026 – Present",
       location: "Cikarang, Bekasi",
       bullets: [
-        "Founded and lead a registered digital agency (PT Perorangan, active NIB) delivering corporate websites, custom internal web apps, SEO, Google Business Profile optimization, branding, and onsite IT infrastructure services (CCTV, Server, PABX, and Networking).",
-        "Own the complete delivery lifecycle — client proposals, Next.js/TypeScript architecture, documentation, and Cloudflare Edge tuning consistently achieving 99–100 Google PageSpeed Insights scores.",
+        "Founded and lead a registered digital studio delivering corporate websites, bespoke internal web apps, SEO, Google Business Profile optimization, branding, and onsite IT infrastructure services (CCTV, Server, PABX, and Networking).",
+        "Own complete delivery from technical proposals and Next.js/TypeScript builds to Cloudflare Edge optimization, consistently achieving 99–100 Google PageSpeed Insights scores.",
       ],
     },
     {
@@ -88,7 +88,7 @@ export const RESUME_DATA = {
     },
   ] satisfies ResumeProject[],
   education: {
-    degree: "Bachelor of Informatics Engineering (S1 Teknik Informatika)",
+    degree: "Bachelor of Informatics Engineering",
     institution: "Universitas Pelita Bangsa",
     period: "2015 – 2019",
     note: "Lecturer Assistant — supported classroom sessions, student attendance tracking, and grading.",
@@ -121,11 +121,10 @@ export const RESUME_DATA = {
     "Web Development Path (Node.js) — Progate (May 2020)",
     "Digital Talent Scholarship: HTML, CSS & JavaScript (98 hrs) — Kominfo × Progate (May 2020)",
     "Front-End Web Development Fundamentals & Web Basics — Dicoding Indonesia (2020)",
-    "First Aid (P3K) Workplace Safety Training — PJK3 Citra Ardhita Medifarma (Nov 2024)",
   ],
   languages: [
     "Indonesian — Native",
-    "English — Intermediate (TOEFL ITP 496)",
+    "English — Working Proficiency",
   ],
   softSkills: [
     "End-to-End Ownership: Independently diagnoses, builds, and sustains servers, enterprise networks, and production internal apps.",
