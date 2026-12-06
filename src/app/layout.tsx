@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "@fontsource-variable/plus-jakarta-sans";
@@ -10,9 +10,79 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ViceAsciiSky } from "@/components/ViceAsciiSky";
 import { PROFILE } from "@/data/profile";
 
+const defaultTitle = `${PROFILE.displayName} — IT Specialist & General Affairs`;
+const defaultDescription =
+  "IT Specialist with 5+ years managing end-to-end manufacturing IT operations — FortiGate 60F NGFW, Huawei L2/L3 VLAN & Mesh Wi-Fi, internal web systems, and PT Kalz Digital Studio.";
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+};
+
 export const metadata: Metadata = {
-  title: `${PROFILE.displayName} — IT Specialist & General Affairs`,
-  description: PROFILE.heroLead.en,
+  metadataBase: new URL(PROFILE.siteUrl),
+  title: {
+    default: defaultTitle,
+    template: `%s — ${PROFILE.displayName}`,
+  },
+  description: defaultDescription,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    alternateLocale: ["id_ID"],
+    url: PROFILE.siteUrl,
+    siteName: PROFILE.displayName,
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `${PROFILE.displayName} — IT Specialist & General Affairs (${PROFILE.siteDomain})`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: defaultDescription,
+    images: ["/og-image.png"],
+  },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: PROFILE.fullName,
+  alternateName: "Emod",
+  jobTitle: PROFILE.role.en,
+  url: PROFILE.siteUrl,
+  image: `${PROFILE.siteUrl}${PROFILE.avatar}`,
+  email: `mailto:${PROFILE.primaryEmail}`,
+  worksFor: {
+    "@type": "Organization",
+    name: "PT Daelim Indonesia",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Cikarang, Bekasi",
+    addressCountry: "ID",
+  },
+  sameAs: [
+    "https://www.linkedin.com/in/iamsutrisno/",
+    "https://github.com/somedayfat",
+    "https://kalzstudio.com",
+  ],
 };
 
 const themeInitScript = `
@@ -34,6 +104,10 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
       </head>
       <body className="antialiased" suppressHydrationWarning>
         <AppProvider>

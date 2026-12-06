@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
 import { DiaryClient } from "@/components/DiaryClient";
-import { PROFILE } from "@/data/profile";
+
+const title = "Now & IT Ops Diary";
+const description =
+  "Current focus and day-to-day notes from Sutrisno (Emod) — IT Specialist & General Affairs.";
 
 export const metadata: Metadata = {
-  title: `Now & IT Ops Diary — ${PROFILE.displayName}`,
-  description:
-    "Catatan keseharian dan fokus terkini sebagai IT Systems & Network Engineer.",
+  title,
+  description,
+  alternates: { canonical: "/diary" },
+  robots: { index: false, follow: true },
+  openGraph: {
+    title,
+    description,
+    url: "/diary",
+  },
 };
 
 export default function NowPage() {

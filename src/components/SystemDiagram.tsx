@@ -35,8 +35,8 @@ const VLAN_ZONES = [
     zoneType: "Isolated Intranet Zone",
     wireless: false,
     policy: {
-      id: "Hosting server intranet Linux (Kupon RFID, Daelim EAM, Approval Form) & Wazuh SIEM. Hanya menerima port layanan terverifikasi dari VLAN Staff.",
-      en: "Hosts internal Linux servers (RFID Coupon, Daelim EAM, Approval Builder) & Wazuh SIEM. Accepts only explicit service ports from Staff VLAN.",
+      id: "Hosting server intranet Linux (Kupon RFID, Daelim EAM, Approval Form). Hanya menerima port layanan terverifikasi dari VLAN Staff.",
+      en: "Hosts internal Linux servers (RFID Coupon, Daelim EAM, Approval Builder). Accepts only explicit service ports from Staff VLAN.",
     },
   },
   {

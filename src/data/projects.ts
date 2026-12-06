@@ -513,7 +513,7 @@ export const PROJECTS: CaseStudy[] = [
   {
     index: "03",
     slug: "inventory-asset-system",
-    year: "2026",
+    year: "2025",
     category: "software",
     categoryLabel: {
       id: "Aset & Kepatuhan",
@@ -996,8 +996,8 @@ export const PROJECTS: CaseStudy[] = [
       en: "Lead Network & Security Engineer",
     },
     scope: {
-      id: "FortiGate 60F NGFW, Huawei L2/L3 VLAN, Mesh Wi-Fi, Wazuh SIEM, CCTV/PABX SOP",
-      en: "FortiGate 60F NGFW, Huawei L2/L3 VLANs, Unified Mesh Wi-Fi, Wazuh SIEM, CCTV/PABX SOP",
+      id: "FortiGate 60F NGFW, Huawei L2/L3 VLAN, Mesh Wi-Fi, IPsec/IKEv2 VPN, CCTV/PABX SOP",
+      en: "FortiGate 60F NGFW, Huawei L2/L3 VLANs, Unified Mesh Wi-Fi, IPsec/IKEv2 VPN, CCTV/PABX SOP",
     },
     screenshots: [
       {
@@ -1051,7 +1051,7 @@ export const PROJECTS: CaseStudy[] = [
       "802.1Q VLAN",
       "Unified Mesh Wi-Fi",
       "IPsec / IKEv2 VPN",
-      "Wazuh SIEM & CCTV SOP",
+      "CCTV & PABX Weekly SOP",
     ],
     problem: {
       headline: {
@@ -1116,8 +1116,8 @@ export const PROJECTS: CaseStudy[] = [
           en: "FortiGate 60F Router + NGFW with Time-Based Web & App Filtering: blocks social media, streaming & entertainment during 07:00–17:00 work hours and auto-opens during breaks and after 17:00.",
         },
         {
-          id: "Proteksi siber berlapis di FortiGate: IPS (Intrusion Prevention), AntiVirus, DNS Filter, Application Control, SSL Inspection, IPsec/IKEv2 VPN (FortiClient), plus visibilitas log di Wazuh SIEM.",
-          en: "Multi-layer cyber hardening on FortiGate: IPS, AntiVirus, DNS Filter, App Control, SSL Inspection, IPsec/IKEv2 FortiClient VPN, and Wazuh SIEM telemetry.",
+          id: "Proteksi siber berlapis di FortiGate: IPS (Intrusion Prevention), AntiVirus, DNS Filter, Application Control, SSL Inspection, serta IPsec/IKEv2 VPN (FortiClient).",
+          en: "Multi-layer cyber hardening on FortiGate: IPS, AntiVirus, DNS Filter, App Control, SSL Inspection, and IPsec/IKEv2 FortiClient VPN.",
         },
         {
           id: "Migrasi switch unmanaged → Huawei L2/L3 Managed Switch dengan segmentasi 802.1Q VLAN (Management, Server, Office Staff, Ops/IoT, CCTV, dan Guest terisolasi penuh).",
@@ -1184,8 +1184,8 @@ export const PROJECTS: CaseStudy[] = [
         layer: "01 · Edge Router & Next-Gen Firewall",
         tech: "FortiGate 60F (Replaced MikroTik)",
         detail: {
-          id: "Time-Based Web/App Filter (07.00–17.00), IPS, AntiVirus, DNS Filter, SSL Inspection, IPsec/IKEv2 VPN, dan log ke Wazuh SIEM.",
-          en: "Time-Based Web/App Filter (07:00–17:00), IPS, AntiVirus, DNS Filter, SSL Inspection, IPsec/IKEv2 VPN, and Wazuh SIEM logging.",
+          id: "Time-Based Web/App Filter (07.00–17.00), IPS, AntiVirus, DNS Filter, SSL Inspection, dan IPsec/IKEv2 VPN (FortiClient).",
+          en: "Time-Based Web/App Filter (07:00–17:00), IPS, AntiVirus, DNS Filter, SSL Inspection, and IPsec/IKEv2 FortiClient VPN.",
         },
       },
       {
@@ -1209,7 +1209,7 @@ export const PROJECTS: CaseStudy[] = [
   {
     index: "06",
     slug: "kalz-studio",
-    year: "2023—26",
+    year: "Mar 2026",
     category: "venture",
     categoryLabel: {
       id: "Usaha & Studio",

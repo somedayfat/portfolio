@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import { BooksClient } from "@/components/BooksClient";
-import { PROFILE } from "@/data/profile";
+
+const title = "Bookshelf";
+const description =
+  "Interactive bookshelf and short reading notes on systems, habits, business, philosophy, and engineering.";
 
 export const metadata: Metadata = {
-  title: `Bookshelf — ${PROFILE.displayName}`,
-  description:
-    "Rak buku interaktif dan catatan bacaan singkat seputar sistem, jaringan, desain, dan pengembangan produk.",
+  title,
+  description,
+  alternates: { canonical: "/books" },
+  openGraph: {
+    title,
+    description,
+    url: "/books",
+  },
 };
 
 export default function BooksPage() {

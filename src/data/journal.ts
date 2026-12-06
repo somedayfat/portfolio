@@ -70,8 +70,8 @@ export const DIARY_YEARS: DiaryYear[] = [
           {
             category: "network",
             text: {
-              id: "verifikasi ulang tunnel IPsec VPN (IKEv2 + FortiClient) di FortiGate 60F serta cek alert log harian di Wazuh SIEM biar trafik lintas VLAN tetap bersih dan terpantau.",
-              en: "verified FortiGate 60F IPsec/IKEv2 VPN tunnels with FortiClient and reviewed daily Wazuh SIEM alerts to keep inter-VLAN traffic clean and observable.",
+              id: "verifikasi ulang tunnel IPsec VPN (IKEv2 + FortiClient) dan kebijakan Time-Based Filter di FortiGate 60F biar trafik lintas VLAN tetap bersih dan terpantau.",
+              en: "verified FortiGate 60F IPsec/IKEv2 VPN tunnels with FortiClient and time-based web/app policies to keep inter-VLAN traffic clean and predictable.",
             },
           },
           {
@@ -84,8 +84,8 @@ export const DIARY_YEARS: DiaryYear[] = [
           {
             category: "ops",
             text: {
-              id: "jalankan skrip PowerShell rutin untuk cek kesehatan backup Windows Server, ruang NAS, dan status VM — sekaligus cek titik CCTV NVR & line PABX sebelum shift pagi penuh.",
-              en: "ran PowerShell automation checks across Windows Server backups, NAS capacity, and Virtual Machine health — plus routine CCTV NVR and PABX line verification before peak shift.",
+              id: "cek kesehatan backup Windows & Linux Server, kapasitas NAS, dan status VM — sekaligus inspeksi checklist mingguan rekaman NVR CCTV & line PABX sebelum shift pagi penuh.",
+              en: "verified Windows & Linux Server backups, NAS capacity, and Virtual Machine health — plus weekly preventive NVR CCTV recording and PABX line checks before peak shift.",
             },
           },
         ],

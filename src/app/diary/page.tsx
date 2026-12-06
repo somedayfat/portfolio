@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import { DiaryClient } from "@/components/DiaryClient";
-import { PROFILE } from "@/data/profile";
+
+const title = "Day-to-day in IT Ops";
+const description =
+  "Field notes from running manufacturing IT operations — FortiGate security checks, Huawei VLAN switching, internal apps, and Kalz Studio builds.";
 
 export const metadata: Metadata = {
-  title: `IT Ops Diary — ${PROFILE.displayName}`,
-  description:
-    "Catatan keseharian sebagai IT Systems & Network Engineer: jaringan, rak server, aplikasi internal, dan Kalz Studio.",
+  title,
+  description,
+  alternates: { canonical: "/diary" },
+  openGraph: {
+    title,
+    description,
+    url: "/diary",
+  },
 };
 
 export default function DiaryPage() {

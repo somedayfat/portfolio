@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import { PhotosClient } from "@/components/PhotosClient";
-import { PROFILE } from "@/data/profile";
+
+const title = "Photos & Clips";
+const description =
+  "Personal photographs and short reels captured between work and weekends — landscapes, monochrome studies, horse riding, and wedding frames.";
 
 export const metadata: Metadata = {
-  title: `Photos — ${PROFILE.displayName}`,
-  description:
-    "Arsip visual kecil dari meja kerja, ruang server, dan keseharian di Cikarang–Bekasi.",
+  title,
+  description,
+  alternates: { canonical: "/photos" },
+  openGraph: {
+    title,
+    description,
+    url: "/photos",
+  },
 };
 
 export default function PhotosPage() {
