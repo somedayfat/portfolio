@@ -54,7 +54,7 @@ export const PROFILE = {
   siteUrl: "https://ohemood.cloud",
   siteDomain: "ohemood.cloud",
   avatar: "/avatar.png",
-  resumePdfPath: "/Sutrisno-CV.pdf",
+  resumePdfPath: "/Sutrisno-CV.pdf?v=2026-ats",
   primaryEmail: "sutrisnojunanta@gmail.com",
   role: {
     id: "IT Specialist & General Affairs",

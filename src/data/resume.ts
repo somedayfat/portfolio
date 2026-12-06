@@ -32,7 +32,7 @@ export const RESUME_DATA = {
   linkedinHref: "https://www.linkedin.com/in/iamsutrisno/",
   websiteDisplay: "ohemood.cloud",
   websiteHref: "https://ohemood.cloud",
-  pdfPath: "/Sutrisno-CV.pdf",
+  pdfPath: "/Sutrisno-CV.pdf?v=2026-ats",
   profile:
     "IT Infrastructure & Systems Specialist with 5+ years of hands-on experience independently owning end-to-end manufacturing IT operations — covering Windows & Linux Servers, Virtual Machines, NAS, FortiGate 60F NGFW & IPsec/IKEv2 VPN, Huawei L2/L3 VLAN Switching, unified Mesh Wi-Fi, CCTV, and PABX — while building production internal applications and zero-CAPEX infrastructure solutions delivering ~14% catering PO savings (~IDR 87,400,000/year) and 99% CAPEX reduction (~IDR 30,900,000+ avoided).",
   experience: [
