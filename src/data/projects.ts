@@ -8,6 +8,7 @@ export type DiagramType =
   | "inventory"
   | "network"
   | "kalz"
+  | "photobooth"
   | "clientWeb";
 
 export interface ProjectScreenshot {
@@ -1416,6 +1417,253 @@ export const PROJECTS: CaseStudy[] = [
         detail: {
           id: "Alur pengiriman transparan, code review bersih, hingga dukungan onsite Cikarang–Bekasi.",
           en: "Transparent Git-driven delivery, clean handover, plus onsite availability across Cikarang–Bekasi.",
+        },
+      },
+    ],
+  },
+  {
+    index: "07",
+    slug: "tbm-photobooth",
+    year: "2026",
+    category: "venture",
+    categoryLabel: {
+      id: "Freelance · Akhir Pekan",
+      en: "Weekend Freelance",
+    },
+    diagramType: "photobooth",
+    title: {
+      id: "TBM Photobooth — Aplikasi Kiosk Photobooth Custom",
+      en: "TBM Photobooth — Custom Kiosk App",
+    },
+    subtitle: {
+      id: "Aplikasi desktop photobooth mandiri (Electron + Express + HTML5 Canvas) dengan kompensasi overspray cetak Canon G2730, Boomerang, dan QR sharing lokal — siap pakai untuk event panggilan maupun pop-up CFD/Pasar Pagi akhir pekan",
+      en: "Custom Electron desktop photobooth kiosk with Canon G2730 borderless 4R overspray compensation, Boomerang capture, and local QR sharing — run as a flexible weekend freelance booth for on-call events and CFD/morning-market pop-ups",
+    },
+    oneLiner: {
+      id: "Membangun software kiosk TBM Photobooth sendiri dari nol (Electron, LAN QR sharing, auto-crop 16:9, kalibrasi cetak 4R→2R Canon G2730) untuk layanan freelance akhir pekan — baik event panggilan maupun pop-up CFD/Pasar Pagi.",
+      en: "Built the TBM Photobooth kiosk app from scratch (Electron, LAN QR sharing, 16:9 auto-crop, Canon G2730 4R-to-2R print calibration) for weekend freelance bookings — on-call events and CFD/morning-market pop-ups.",
+    },
+    highlightTag: {
+      id: "Event Panggilan & Pop-Up CFD · Zero Lisensi SaaS",
+      en: "On-Call Events & Weekend Pop-Up · Zero SaaS Fee",
+    },
+    role: {
+      id: "Creator, Software Engineer & Weekend Operator",
+      en: "Creator, Software Engineer & Weekend Operator",
+    },
+    scope: {
+      id: "Electron Kiosk UI, DSLR/Webcam Capture, Canvas Customizer, Canon G2730 4R Print, Local QR Gallery",
+      en: "Electron Kiosk UI, DSLR/Webcam Capture, Canvas Customizer, Canon G2730 4R Print, Local QR Gallery",
+    },
+    screenshots: [
+      {
+        src: "/screenshots/photobooth-01-welcome.jpg",
+        label: { id: "01 · Layar Awal", en: "01 · Welcome" },
+        caption: {
+          id: "Sesi 01 — Layar pembuka kiosk TBM Photobooth layar penuh dengan tombol mulai cepat dan panel admin tersembunyi (PIN, pilih kamera, & editor posisi frame PNG).",
+          en: "Session 01 — Fullscreen TBM Photobooth attract screen with instant start CTA and PIN-protected operator panel (camera selector, QR toggle, custom PNG overlay coordinate editor).",
+        },
+        urlBar: "kiosk/index.html",
+        kind: "live",
+      },
+      {
+        src: "/screenshots/photobooth-02-layout.jpg",
+        label: { id: "02 · Pilih Layout", en: "02 · Choose Layout" },
+        caption: {
+          id: "Sesi 02 — Pengunjung memilih 4 format cetak: The Spotlight (3 pose), The Vibe (4 pose), Two of Us (2 pose), atau The Strip (6 pose 4R penuh).",
+          en: "Session 02 — Guests choose from 4 print layouts: The Spotlight (3-pose), The Vibe (4-pose), Two of Us (2-pose), or The Strip (6-pose full 4R grid).",
+        },
+        urlBar: "kiosk/chooseLayout.html",
+        kind: "live",
+      },
+      {
+        src: "/screenshots/photobooth-03-capture.jpg",
+        label: { id: "03 · Sesi Foto", en: "03 · Live Capture" },
+        caption: {
+          id: "Sesi 03 — Viewfinder 16:9 dengan penunjuk arah lensa, panduan audio countdown otomatis, auto center-crop, preview Polaroid real-time, serta modal review/retake.",
+          en: "Session 03 — Live 16:9 viewfinder with lens-director prompt, automatic voice countdown, 16:9 center-crop, real-time Polaroid preview sidebar, and review/retake modal.",
+        },
+        urlBar: "kiosk/canvas.html",
+        kind: "live",
+      },
+      {
+        src: "/screenshots/photobooth-04-customize.jpg",
+        label: { id: "04 · Kustomisasi", en: "04 · Customize Studio" },
+        caption: {
+          id: "Sesi 04 — Studio personalisasi strip: warna & pola bingkai, 16 filter warna, 11 bentuk frame, 22+ stiker, mode template PNG kustom, tanggal, dan 1-klik Cetak Foto.",
+          en: "Session 04 — Real-time strip customizer: frame colors & patterns, 16 color filters, 11 frame shapes, 22+ stickers, custom PNG event overlays, date stamp, and 1-click Print.",
+        },
+        urlBar: "kiosk/customize.html",
+        kind: "live",
+      },
+      {
+        src: "/screenshots/photobooth-05-qr.jpg",
+        label: { id: "05 · Cetak & QR", en: "05 · Print & QR Share" },
+        caption: {
+          id: "Sesi 05 — Cetak borderless 4R ke Canon G2730 dengan kompensasi overspray simetris, langsung memunculkan QR lokal (Express port 3000) agar pengunjung unduh strip, pose satuan, dan Boomerang ke HP.",
+          en: "Session 05 — Borderless 4R printing on Canon G2730 with symmetric overspray compensation, immediately showing a local Express LAN QR code so guests save strips, solo poses, and Boomerangs to their phone.",
+        },
+        urlBar: "192.168.x.x:3000/gallery",
+        kind: "live",
+      },
+    ],
+    stack: [
+      "Electron 28",
+      "Express.js (LAN QR Server)",
+      "HTML5 Canvas API",
+      "MediaRecorder (Boomerang)",
+      "digiCamControl (Canon DSLR)",
+      "Canon G2730 Borderless 4R",
+    ],
+    problem: {
+      headline: {
+        id: "Software photobooth komersial mengikat biaya langganan, sementara cetak borderless Canon G2730 memotong tepi luar dan merusak simetri strip 2R.",
+        en: "Commercial photobooth software adds recurring subscription drag, while borderless Canon G2730 overspray breaks 2R strip cut symmetry.",
+      },
+      narrative: {
+        id: "Saat membangun TBM Photobooth sebagai unit freelance akhir pekan — fleksibel untuk event panggilan maupun buka pop-up di CFD dan Pasar Pagi — software komersial seperti DSLRBooth atau LumaBooth menuntut biaya langganan rutin padahal jadwal pemakaiannya fleksibel mengikuti pesanan. Di sisi hardware, dua masalah teknis langsung muncul saat uji lapangan: virtual webcam 4:3 (DroidCam) sering menyelipkan kotak hitam letterbox, dan mode borderless 4R pada printer Canon G2730 melakukan overspray (zoom ~3–4%) sehingga pinggiran luar foto terpotong sementara garis belah tengah tetap lebar.",
+        en: "While setting up TBM Photobooth as a flexible weekend freelance rig — ready for on-call event bookings or casual pop-ups at Car Free Day (CFD) and weekend morning markets — commercial apps like DSLRBooth or LumaBooth required fixed recurring licenses that made little sense for flexible schedules. On real hardware, two engineering headaches surfaced immediately: 4:3 virtual webcam feeds (DroidCam) injected black letterbox bars, and borderless 4R printing on a Canon G2730 applied ~3–4% mechanical overspray that clipped outer edges while leaving the center seam untouched.",
+      },
+      painPoints: [
+        {
+          id: "Biaya langganan software photobooth global tidak efisien untuk operasional freelance yang fleksibel (event panggilan / pop-up akhir pekan) dan membatasi kustomisasi UI lokal.",
+          en: "Recurring global photobooth subscriptions are wasteful for flexible on-call and weekend pop-up setups while restricting tailored Indonesian guest UX.",
+        },
+        {
+          id: "Overspray 3–4% pada cetak borderless 4R Canon G2730 membuat margin luar strip 2R menyusut jauh lebih tipis daripada margin potongan tengah.",
+          en: "Canon G2730's 3–4% borderless overspray shaved outer paper borders, leaving split 2R strips visibly asymmetric next to the wider center cut.",
+        },
+        {
+          id: "Pengunjung di lokasi ramai (seperti CFD/Pasar Pagi atau event) ingin langsung mengunduh softcopy & Boomerang ke HP tanpa antre kabel atau menunggu sinyal internet stabil.",
+          en: "Guests at crowded venues (like CFD, morning markets, or private events) wanted instant phone downloads and Boomerangs without cables or patchy cellular uploads.",
+        },
+      ],
+    },
+    task: {
+      headline: {
+        id: "Membangun kiosk photobooth layar penuh yang ringan, mudah dibawa ke lokasi event atau CFD, simetris saat dicetak di Canon G2730, dan instan lewat QR lokal.",
+        en: "Build a portable, fullscreen photobooth kiosk easy to deploy at on-call events or CFD pop-ups, calibrated for symmetric Canon G2730 4R cuts and offline-ready QR sharing.",
+      },
+      narrative: {
+        id: "Targetnya membuat satu aplikasi Electron portabel yang bisa dijalankan hanya dengan laptop, kamera, dan printer Canon G2730: tamu bisa langsung mengoperasikan sendiri dari pilih layout hingga cetak, potongan 2R selalu rapi simetris, dan file digital langsung terkirim lewat Wi-Fi lokal.",
+        en: "The goal was one portable Electron app running cleanly on a laptop, camera, and Canon G2730 printer: self-service touch flow from layout pick to print, consistently symmetric 2R strip margins, and instant softcopy delivery over local Wi-Fi.",
+      },
+      goals: [
+        {
+          id: "Selesaikan alur 5 sesi lengkap (Welcome → Pilih Layout → Capture + Audio Guide → Customize Studio → Cetak + QR Sharing) dalam satu aplikasi Electron fullscreen.",
+          en: "Deliver a clean 5-stage guest flow (Welcome → Layout → Audio-Guided Capture → Customize Studio → Print & QR Share) inside one fullscreen Electron app.",
+        },
+        {
+          id: "Kalibrasi geometri tangkap 16:9 tanpa bar hitam dan kompensasi overspray borderless Canon G2730 agar hasil potong 4R→2R simetris.",
+          en: "Eliminate virtual-cam letterboxing via 16:9 center-crop and calibrate Canon G2730 borderless overspray so 4R-to-2R cuts come out even.",
+        },
+        {
+          id: "Tanamkan server lokal LAN untuk menyimpan strip ganda, single strip, pose satuan, dan Boomerang agar bisa diunduh instan via scan QR meski minim internet.",
+          en: "Embed a local LAN server saving print sheets, single strips, solo poses, and Boomerangs for instant offline-capable QR phone downloads.",
+        },
+      ],
+    },
+    solution: {
+      headline: {
+        id: "Kiosk Electron TBM Photobooth dengan 5 tahap sesi mulus, algoritma Shift + Texture Cloning khusus Canon G2730, dan server QR Express lokal.",
+        en: "TBM Photobooth Electron kiosk uniting a 5-stage guest UX, a Canon G2730 Shift + Texture Cloning print engine, and an embedded Express QR server.",
+      },
+      narrative: {
+        id: "Saya membangun TBM Photobooth di atas Electron 28 dengan pipeline HTML5 Canvas dan server Express.js tertanam di main process. Modul kamera menghitung center-crop 16:9 secara matematis untuk membuang area letterbox, dilengkapi keep-alive 25 menit via digiCamControl agar Canon 1200D tidak sleep di tengah sesi. Untuk mengatasi overspray Canon G2730, saya mengukur selisih margin fisik dengan kaliper lalu membangun kompensasi di print.js (geser 8px ke poros tengah + Texture Cloning pinggir tekstur tanpa stretch + clipping path X=600) serta margin luar asimetris (51px vs 21px) pada layout 4R penuh The Strip. Usai cetak, Express di port 3000 langsung menayangkan QR lokal untuk unduh foto & Boomerang.",
+        en: "I built TBM Photobooth on Electron 28 with a custom HTML5 Canvas pipeline and an embedded Express.js server in the main process. Capture modules compute exact 16:9 center-crops to drop letterbox bars, paired with a 25-minute digiCamControl keep-alive loop so a Canon 1200D never sleeps mid-session. To counter Canon G2730 borderless overspray, I measured real printed margins with a caliper and coded a calibrated print pass (8px inward shift + non-stretching edge Texture Cloning + X=600 center clip wall) alongside asymmetric outer padding (51px vs. 21px gap) for the uncut 6-pose 4R layout. Right after printing, Express on port 3000 pops up a local LAN QR code for instant downloads.",
+      },
+      keyDecisions: [
+        {
+          id: "Kalibrasi anti-overspray Canon G2730 berbasis kaliper: pergeseran 8px ke tengah, Texture Cloning pinggir background tanpa peregangan, dan clipping wall X=600 untuk layout belah 2R; serta border luar 51px vs gap tengah 21px untuk layout 4R utuh.",
+          en: "Caliper-tuned Canon G2730 overspray calibration: 8px inward shift, seamless non-stretching edge Texture Cloning, and an X=600 clip wall for split 2R strips; plus 51px outer border vs. 21px inner gap for uncut 4R grids.",
+        },
+        {
+          id: "Auto Center-Crop 16:9 di seluruh modul capture (2/3/4/6 pose) + kamera keep-alive 25 menit untuk Canon 1200D via digiCamControl.",
+          en: "Mathematical 16:9 center-crop across all capture layouts (2/3/4/6 poses) plus a 25-minute Canon 1200D keep-alive via digiCamControl.",
+        },
+        {
+          id: "Studio kustomisasi lengkap (16 filter, 11 bentuk frame, 22+ stiker, pola bingkai) plus Admin Modal ber-PIN dengan drag-and-resize editor koordinat untuk template PNG acara.",
+          en: "Full live customizer (16 filters, 11 shapes, 22+ stickers, frame patterns) plus a PIN-locked Admin Modal with a drag-and-resize coordinate editor for custom PNG event overlays.",
+        },
+        {
+          id: "Server Express lokal (port 3000) dengan deteksi otomatis IP Wi-Fi (melewati interface VPN/virtual) agar pengunjung CFD/event tetap bisa scan QR tanpa bergantung internet.",
+          en: "Embedded Express server (port 3000) with smart Wi-Fi IP detection (skipping VPN/virtual adapters) so CFD and event guests can scan QR codes reliably even offline.",
+        },
+      ],
+    },
+    benefits: {
+      headline: {
+        id: "Unit booth portabel siap jalan kapan pun di akhir pekan — baik untuk event panggilan maupun pop-up CFD/Pasar Pagi dengan nol biaya lisensi software.",
+        en: "A portable weekend photobooth rig ready whenever booked — serving on-call events and CFD/morning-market pop-ups with zero software license fees.",
+      },
+      narrative: {
+        id: "TBM Photobooth dijalankan secara fleksibel di akhir pekan di luar pekerjaan utama saya — siap dipanggil untuk acara ulang tahun, gathering, atau buka lapak pop-up santai di CFD dan Pasar Pagi. Karena 100% kode dan kalibrasi printer berada di kendali sendiri, template PNG kustom klien bisa dipasang dalam hitungan menit tanpa bayar langganan bulanan saat sedang tidak ada event.",
+        en: "TBM Photobooth runs flexibly on weekends outside my weekday IT role — available for on-call private events, gatherings, or casual pop-up sessions at Car Free Day (CFD) and weekend morning markets. Owning 100% of the code and Canon G2730 calibration means zero idle subscription burn between gigs and fast custom frame setup per client.",
+      },
+      metrics: [
+        {
+          value: "On-Call & CFD",
+          label: { id: "Mode Operasional", en: "Operating Mode" },
+          detail: {
+            id: "Fleksibel untuk freelance event panggilan dan pop-up santai CFD / Pasar Pagi di akhir pekan.",
+            en: "Flexible weekend freelance rig for on-call private events and CFD / morning-market pop-ups.",
+          },
+        },
+        {
+          value: "IDR 0 / bln",
+          label: { id: "Biaya Lisensi Software", en: "Software License Cost" },
+          detail: {
+            id: "100% dibangun sendiri tanpa langganan bulanan yang hangus saat sedang tidak ada event.",
+            en: "100% custom-built with zero idle monthly software fees between bookings.",
+          },
+        },
+        {
+          value: "Canon G2730 + QR",
+          label: { id: "Cetak & Distribusi", en: "Print & Sharing" },
+          detail: {
+            id: "Cetak 4R→2R terkalibrasi simetris + QR Wi-Fi lokal untuk strip, pose satuan, & Boomerang.",
+            en: "Symmetric calibrated 4R-to-2R printing + local Wi-Fi QR for strips, solo poses, and Boomerangs.",
+          },
+        },
+      ],
+      outcomes: [
+        {
+          id: "Siap menerima booking event panggilan maupun buka pop-up akhir pekan (CFD/Pasar Pagi) tanpa beban biaya langganan software.",
+          en: "Ready for on-call weekend event bookings or CFD/morning-market pop-ups with zero recurring software overhead.",
+        },
+        {
+          id: "Margin potongan strip 2R di printer borderless Canon G2730 konsisten simetris tanpa membuang kertas uji coba.",
+          en: "Consistent symmetric 2R strip margins off the borderless Canon G2730 without wasted calibration prints.",
+        },
+        {
+          id: "Pengunjung langsung memindai QR di layar untuk menyimpan strip foto, pose satuan, dan Boomerang ke HP dalam hitungan detik.",
+          en: "Guests scan the kiosk QR right after printing to save photo strips, solo shots, and Boomerangs to their phone within seconds.",
+        },
+      ],
+    },
+    architecture: [
+      {
+        layer: "01 · Fullscreen Electron Kiosk & Admin",
+        tech: "Electron 28 + HTML5 Canvas + Audio Guide",
+        detail: {
+          id: "Alur 5 sesi layar penuh (Welcome, 4 Layout, Capture + Countdown Audio, Customizer 16 Filter/Stiker, QR Modal) plus panel admin PIN & editor koordinat overlay PNG.",
+          en: "5-stage fullscreen guest flow (Welcome, 4 Layouts, Audio-Guided Capture, 16-Filter/Sticker Customizer, QR Modal) plus PIN admin panel & PNG overlay coordinate editor.",
+        },
+      },
+      {
+        layer: "02 · Hardware Bridge & Canon G2730 Calibration",
+        tech: "digiCamControl (Canon 1200D) + Canon G2730 4R Print",
+        detail: {
+          id: "Auto-crop 16:9 untuk virtual cam, keep-alive DSLR tiap 25 menit, serta kompensasi overspray Canon G2730 (shift 8px, Texture Cloning, & clip X=600).",
+          en: "16:9 virtual-cam center-crop, 25-min Canon DSLR keep-alive, and Canon G2730 overspray compensation (8px shift, edge Texture Cloning, and X=600 clipping).",
+        },
+      },
+      {
+        layer: "03 · Embedded LAN QR Gallery Server",
+        tech: "Express.js (Port 3000) + qrcode.js + MediaRecorder",
+        detail: {
+          id: "Menyimpan photo.jpg (4R ganda), photo_single.jpg, pose_1..4.jpg, dan boomerang.webm per timestamp lalu menyajikannya di /gallery/:timestamp via IP Wi-Fi lokal.",
+          en: "Saves 4R print sheet, single strip, individual poses, and .webm Boomerang per session timestamp and serves /gallery/:timestamp over local Wi-Fi.",
         },
       },
     ],
